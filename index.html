@@ -302,7 +302,7 @@ function verseHTML(v, vi){
   return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`;
     return `<span class="sg ${n?(u?'u':'d'):''}${hk(k)}" data-k="${k}" data-lg="${id}" data-src="${esc(s[0])}"${n?` data-note="${esc(n)}"`:''}>${esc(S.nik&&s[2]||s[1])}</span>`; }).join(' ')}</div>${orig}`;
 }
-const UNC_DEG = {};
+const UNC_DEG = {1:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 2:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 3:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.', 4:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.'};
 
 // rows of windows. Until the user moves something the rows are made automatically; after that the user's own arrangement is kept
 function getRows(){ const lay=L(), shown=V.map(v=>v.id).filter(id=>!S.hidden.includes(id));
