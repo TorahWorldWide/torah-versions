@@ -297,6 +297,7 @@ function verseHTML(v, vi){
         return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'במסורה אין מילה כזאת בפסוק':'במסורה: כתיב שונה'}"`:''}>${inner}</span>`; }).join(' ')).join('<br>')}</div>`; }
   const o=(D[id]||[])[vi]||'', t=TR[id]&&TR[id][vi];
   const orig=`<div class="orig ${v.oc}">${esc(o)}</div>`;
+  if(!t && !o) return `<div class="txt">${vn}<span class="none" data-tip="הטקסט של הנוסח הזה מוקלד מחדש מהמהדורה המודפסת ועוד לא מוכן">בהכנה</span></div>`;
   if(!t) return `<div class="txt">${vn}<span class="none" data-tip="התרגום העברי של הפסוק הזה עוד לא מוכן">העברית בהכנה</span></div><div class="orig ${v.oc}" style="display:block">${esc(o)}</div>`;
   const notes={}; (t.notes||[]).forEach(n=>notes[n.i]=n.note);
   return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`;
