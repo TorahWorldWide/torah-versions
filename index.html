@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark light">
-<title>נוסחי התורה · טיוטה</title>
+<title>נוסחי התורה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&family=Noto+Sans+Syriac&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -79,6 +79,7 @@ body.free .col{display:block;overflow-y:auto;grid-row:1}
 .name{font:inherit;font-weight:800;font-size:16.5px;line-height:1.2;color:var(--nm);background:none;border:0;padding:5px 0;cursor:pointer;text-align:right;flex:1;min-width:0}
 .x{font:inherit;font-size:15px;line-height:1;width:25px;height:25px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none;padding:0;display:grid;place-items:center}
 .x.tn i{display:block;width:13px;height:13px;border-radius:50%;border:2px solid var(--nm);background:transparent}
+.vn.nd{text-decoration:underline dotted;cursor:help}
 .trb{color:var(--red);font-size:20px;font-weight:800;letter-spacing:.5px;cursor:help;line-height:1.15;display:inline-block}
 .src{font-size:13px;font-weight:600}
 .yr{font-size:12.5px;color:var(--gold);line-height:1.35;margin-top:1px}
@@ -211,14 +212,14 @@ const V = [
 ];
 const UNC_TIP = 'אות מסופקת: העורכים שפענחו את המגילה לא בטוחים בקריאה שלה, כי הדיו או העור פגומים כאן.';
 const VM = Object.fromEntries(V.map(v=>[v.id,v]));
-const BOOK='בראשית', CH=4, REF='gen4';
+let BOOK='בראשית', CH=4, REF='gen4', IDX=[], loading=false;
 const LQ = {lxx:'ביוונית עתיקה', vul:'בלטינית', pes:'בסורית', onk:'בארמית של תרגום אונקלוס'};
 const TINTS = [['','בלי צבע'],['#e2b714','צהוב'],['#3d7fe0','כחול'],['#8a5a2b','חום'],['#3f9e4d','ירוק'],['#8a5cd6','סגול'],['#17a2a2','טורקיז'],['#e07b1a','כתום']];
 
 // saved on the device, same method as the Reader (localStorage + JSON)
 const KEY = 'torah-versions-settings';
 const S = Object.assign({bg:'night', hidden:[], shut:[], mark:false, orig:false, nik:true, lock:true, size:21,
-  a:8, z:8, marks:{}, bm:[], tint:{}, lay:{}},
+  b:'gen', c:4, a:8, z:8, marks:{}, bm:[], tint:{}, lay:{}},
   (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
 for (const k of ['p','d']){ const l=S.lay[k]||{}; S.lay[k] = {rows:Array.isArray(l.rows)?l.rows:null, wt:l.wt||{}, rh:Array.isArray(l.rh)?l.rh:[]}; }
 const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
@@ -276,7 +277,8 @@ function hebWords(id, vi, raw, cls, tipFor){
     return `<span class="w ${c}${hk(k)}" data-k="${k}"${c&&tipFor?` data-tip="${esc(tipFor(c))}"`:''}>${esc(w)}</span>`; }).join(' ');
 }
 function verseHTML(v, vi){
-  const id=v.id, vn=`<span class="vn">${heb(vi+1)}</span>`;
+  const id=v.id, nd=(D.numdiff||[]).includes(id);
+  const vn=`<span class="vn${nd?' nd':''}"${nd?` data-tip="בפרק הזה ${v.name} מחלק את הפסוקים אחרת מהמסורה. הטקסט מוצג לפי המספור שלו, ולכן הפסוק המקביל עשוי להיות פסוק אחד או יותר לפני או אחרי"`:''}>${heb(vi+1)}</span>`;
   if (id==='mt'){ const raw=D.mt[vi]; const [,cm]=cmp(words(raw), words(D.sp[vi]||''));
     const parts=raw.split(/\s+/); let wi=0; const out=parts.map((p,i)=>{ const n=words(p).length; const cs=cm.slice(wi,wi+n); wi+=n;
       const c=cs.includes('d')?'d':cs.includes('ds')?'ds':''; const k=`${REF}:${vi+1}:mt:${i}`;
@@ -296,7 +298,7 @@ function verseHTML(v, vi){
         return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'במסורה אין מילה כזאת בפסוק':'במסורה: כתיב שונה'}"`:''}>${inner}</span>`; }).join(' ')).join('<br>')}</div>`; }
   const o=(D[id]||[])[vi]||'', t=TR[id]&&TR[id][vi];
   const orig=`<div class="orig ${v.oc}">${esc(o)}</div>`;
-  if(!t && !o) return `<div class="txt">${vn}<span class="none" data-tip="הטקסט של הנוסח הזה מוקלד מחדש מהמהדורה המודפסת ועוד לא מוכן">בהכנה</span></div>`;
+  if(!t && !o) return `<div class="txt">${vn}<span class="none" data-tip="במקור של הנוסח הזה אין טקסט תחת מספר הפסוק הזה. ייתכן שהפסוק חסר בנוסח, וייתכן שהוא מופיע בו במקום אחר או במספר אחר">אין במספר הזה</span></div>`;
   if(!t) return `<div class="txt">${vn}<span class="none" data-tip="התרגום העברי של הפסוק הזה עוד לא מוכן">העברית בהכנה</span></div><div class="orig ${v.oc}" style="display:block">${esc(o)}</div>`;
   const notes={}; (t.notes||[]).forEach(n=>notes[n.i]=n.note);
   return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`;
@@ -342,11 +344,11 @@ function render(){
   $$('.rowg').forEach((r,i)=>{ if(keep[i]) r.scrollTop=keep[i]; });
   $('#versIn').innerHTML = V.map(v=>{ const on=!S.hidden.includes(v.id);
     return `<button class="vrow${on?' on':''}" data-chip="${v.id}" data-tip="${on?'מוצג עכשיו. לחיצה מסתירה':'לחיצה מוסיפה אותו ליד הנוסחים הפתוחים'}"><span class="st">${on?'✓':'+'}</span><span class="nm">${v.name}</span>${v.tr?'<span class="tg">תרגום</span>':''}<span class="y">${v.yr}</span></button>`; }).join('');
-  $('#placeIn').innerHTML = `<div class="arow"><span class="lbl">ספר</span><button class="btn sm on">בראשית</button>${['שמות','ויקרא','במדבר','דברים'].map(b=>`<button class="btn sm off" data-tip="עוד לא נטען. בטיוטה יש רק בראשית ד׳">${b}</button>`).join('')}</div>
-    <div class="arow"><span class="lbl">פרק</span><button class="btn sm on" data-tip="בטיוטה יש רק פרק ד׳">ד׳</button></div>
+  $('#placeIn').innerHTML = `<div class="arow"><span class="lbl">ספר</span>${IDX.map(b=>`<button class="btn sm${b.key===S.b?' on':''}" data-bk="${b.key}">${b.name}</button>`).join('')}</div>
+    <div class="arow"><span class="lbl">פרק</span>${((IDX.find(b=>b.key===S.b)||{}).ch||[]).map((_,i)=>`<button class="vb${i+1===S.c?' in':''}" data-ch="${i+1}">${heb(i+1)}</button>`).join('')}</div>
     <div class="arow"><span class="lbl" data-tip="נגיעה אחת: פסוק אחד. נגיעה בפסוק נוסף: כל הפסוקים שביניהם">פסוקים</span>${Array.from({length:N},(_,i)=>`<button class="vb${i+1>=a&&i+1<=z?' in':''}" data-v="${i+1}">${heb(i+1)}</button>`).join('')}
       <button class="btn sm${a===1&&z===N?' on':''}" data-act="all" data-tip="מציג את כל הפרק בכל הנוסחים">כל הפרק</button></div>
-    ${S.bm.length?`<div class="arow"><span class="lbl">סימניות</span>${S.bm.map((b,i)=>`<button class="btn sm" data-bm="${i}" data-tip="חוזר למקום ששמרתם">${BOOK} ${heb(CH)}׳, ${heb(b.a)}׳${b.z>b.a?` עד ${heb(b.z)}׳`:''}</button><button class="x" data-bmx="${i}" data-tip="מוחק את הסימנייה">×</button>`).join('')}</div>`:''}`;
+    ${S.bm.length?`<div class="arow"><span class="lbl">סימניות</span>${S.bm.map((b,i)=>`<button class="btn sm" data-bm="${i}" data-tip="חוזר למקום ששמרתם">${(IDX.find(x=>x.key===(b.b||'gen'))||{name:'בראשית'}).name} ${heb(b.c||4)}׳, ${heb(b.a)}׳${b.z>b.a?` עד ${heb(b.z)}׳`:''}</button><button class="x" data-bmx="${i}" data-tip="מוחק את הסימנייה">×</button>`).join('')}</div>`:''}`;
   $('#diffIn').innerHTML = D ? diffList(a,z) : '';
   $('#specIn').innerHTML = SF.length ? SF.map(f=>`<div class="sf"><h4>${esc(f.name)}</h4><div class="yr">${esc(f.yr)}</div><div>${esc(f.what)}</div>
     ${(f.texts||[]).map(t=>`<div class="tx">${t.label?`<div class="dimt">${esc(t.label)}</div>`:''}${esc(t.text).replace(/\n/g,'<br>')}</div>`).join('')}
@@ -358,7 +360,7 @@ function render(){
   $$('[data-act="nik"]').forEach(b=>b.classList.toggle('on', S.nik));
   $$('[data-act="foldall"]').forEach(b=>b.classList.toggle('on', !shown.every(id=>S.shut.includes(id))));
   $$('.sheet [data-act="rz"]').forEach(b=>b.classList.toggle('on', rz));
-  $$('[data-act="bm"]').forEach(b=>b.classList.toggle('on', S.bm.some(x=>x.a===a&&x.z===z)));
+  $$('[data-act="bm"]').forEach(b=>b.classList.toggle('on', S.bm.some(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===a&&x.z===z)));
   $$('[data-act="lock"]').forEach(b=>{b.classList.toggle('on', S.lock); b.textContent = S.lock?'נעול':'משוחרר'});
   $$('[data-act="bg"]').forEach(b=>b.textContent = S.bg==='klaf'?'רקע: קלף':'רקע: לילה');
   $$('[data-acc]').forEach(b=>b.classList.toggle('on', $('#'+b.dataset.acc).classList.contains('on')));
@@ -399,7 +401,9 @@ document.addEventListener('click', e=>{
   if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll(); if(!was){ el.classList.add('on'); $('#shade').classList.add('on'); } return; }
   if (t.dataset.acc){ const el=$('#'+t.dataset.acc), was=el.classList.contains('on'); closeAll(); closeAcc(); el.classList.toggle('on', !was); return render(); }
   if (t.dataset.v){ const v=+t.dataset.v; if(pend!==null && v!==pend){ go(Math.min(pend,v), Math.max(pend,v)); pend=null; } else { go(v,v); pend=v; } return render(); }
-  if (t.dataset.bm){ const b=S.bm[+t.dataset.bm]; go(b.a,b.z); closeAcc(); return render(); }
+  if (t.dataset.bm){ const b=S.bm[+t.dataset.bm]; closeAcc(); return load(b.b||'gen', b.c||4, b.a, b.z); }
+  if (t.dataset.bk){ pend=null; return load(t.dataset.bk, 1); }
+  if (t.dataset.ch){ pend=null; return load(S.b, +t.dataset.ch); }
   if (t.dataset.bmx){ S.bm.splice(+t.dataset.bmx,1); return render(); }
   if (t.dataset.fold){ const id=t.dataset.fold, i=S.shut.indexOf(id); i<0?S.shut.push(id):S.shut.splice(i,1); hideTip(); return render(); }
   if (t.dataset.x){ S.hidden.push(t.dataset.x); hideTip(); return render(); }
@@ -410,10 +414,10 @@ document.addEventListener('click', e=>{
   else if (a==='mm'){ mm=!mm; closeAll(); }
   else if (a==='rz'){ rz=!rz; closeAll(); }
   else if (a==='foldall'){ const sh=getRows().flat(); S.shut = sh.every(id=>S.shut.includes(id)) ? [] : V.map(v=>v.id); }
-  else if (a==='bm'){ const i=S.bm.findIndex(x=>x.a===S.a&&x.z===S.z); i<0?S.bm.push({a:S.a,z:S.z}):S.bm.splice(i,1); }
+  else if (a==='bm'){ const i=S.bm.findIndex(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===S.a&&x.z===S.z); i<0?S.bm.push({b:S.b,c:S.c,a:S.a,z:S.z}):S.bm.splice(i,1); }
   else if (a==='all'){ go(1,N); pend=null; }
-  else if (a==='prev'){ if(S.a>1) go(Math.max(1,S.a-len), Math.max(1,S.a-len)+len-1); }
-  else if (a==='next'){ if(S.z<N){ const na=Math.min(N-len+1,S.a+len); go(na, na+len-1); } }
+  else if (a==='prev'){ if(S.a>1) go(Math.max(1,S.a-len), Math.max(1,S.a-len)+len-1); else { const whole=S.z===N, w=step(-1); if(w) return load(w[0], w[1], whole?1:'end', whole?999:len); } }
+  else if (a==='next'){ if(S.z<N){ const na=Math.min(N-len+1,S.a+len); go(na, na+len-1); } else { const whole=S.a===1, w=step(1); if(w) return load(w[0], w[1], 1, whole?999:len); } }
   else if (a==='rzreset'){ S.lay[dev()]={rows:null,wt:{},rh:[]}; }
   else if (a==='bg') S.bg = S.bg==='klaf'?'night':'klaf';
   else if (a==='plus') S.size=Math.min(34,S.size+2); else if (a==='minus') S.size=Math.max(15,S.size-2);
@@ -535,8 +539,20 @@ selbar.addEventListener('mousedown', e=>e.preventDefault());
 let st; document.addEventListener('selectionchange', ()=>{ clearTimeout(st); st=setTimeout(selCheck, touch?450:180); });
 
 render();
-Promise.all([fetch('data/gen4.json').then(r=>r.json()), fetch('data/gen4_tr.json').then(r=>r.ok?r.json():{}).catch(()=>({})), fetch('data/special.json').then(r=>r.ok?r.json():[]).catch(()=>[])])
-  .then(([d,t,sf])=>{ D=d; TR=t; SF=sf; N=d.mt.length; go(S.a,S.z); render(); });
+// the chapter before / after this one, also across books
+function step(d){ const bi=IDX.findIndex(b=>b.key===S.b); if(bi<0) return null; let c=S.c+d, i=bi;
+  if(c<1){ i--; if(i<0) return null; c=IDX[i].ch.length; } else if(c>IDX[i].ch.length){ i++; if(i>=IDX.length) return null; c=1; }
+  return [IDX[i].key, c]; }
+// loads one chapter: the originals, and the Hebrew of the translations where it is ready
+function load(bk, ch, a, z){ if(loading) return; loading=true;
+  const j=(u,dflt)=>fetch(u).then(r=>r.ok?r.json():dflt).catch(()=>dflt);
+  return Promise.all([j(`data/${bk}/${ch}.json`,null), (((IDX.find(x=>x.key===bk)||{}).tr||[]).includes(ch) ? j(`data/${bk}/${ch}_tr.json`,{}) : {})]).then(([d,t])=>{ loading=false;
+    if(!d) return;
+    D=d; TR=t||{}; N=d.n||d.mt.length; S.b=bk; S.c=ch; CH=ch; REF=bk+ch; BOOK=(IDX.find(x=>x.key===bk)||{name:''}).name;
+    if(a==='end'){ const len=Math.min(N, z||1); go(N-len+1, N); } else if(a) go(a, z||a); else go(1, N);
+    render(); $$('.rowg').forEach(r=>r.scrollTop=0); scrollTo(0,0); }); }
+Promise.all([fetch('data/index.json').then(r=>r.json()), fetch('data/special.json').then(r=>r.ok?r.json():[]).catch(()=>[])])
+  .then(([ix,sf])=>{ IDX=ix; SF=sf; const bk=IDX.find(b=>b.key===S.b)?S.b:'gen', ch=Math.max(1, Math.min(S.c||1, IDX.find(b=>b.key===bk).ch.length)); return load(bk, ch, S.a, S.z); });
 </script>
 </body>
 </html>
