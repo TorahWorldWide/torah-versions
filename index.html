@@ -122,7 +122,8 @@ body.rz .hy{display:block;inset:1px 20%;height:auto;background:var(--gold);opaci
 body.rz #rzbar{display:flex}
 /* moving a window */
 #ghost{position:fixed;z-index:98;pointer-events:none;display:none;background:var(--hd);color:var(--nm);border:2px solid var(--gold);border-radius:6px;padding:4px 10px;font-weight:800;font-size:14px;transform:translate(-50%,-130%)}
-#drop{position:fixed;z-index:97;pointer-events:none;display:none;background:rgba(212,168,67,.35);border:2px solid var(--gold);border-radius:4px}
+#drop{position:fixed;z-index:97;pointer-events:none;display:none;background:var(--gold);border-radius:4px;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px var(--gold)}
+.col.mvsrc{opacity:.35}
 body.mvg{cursor:grabbing;user-select:none;-webkit-user-select:none}
 body.mvg #ghost{display:block}
 
@@ -221,7 +222,7 @@ const KEY = 'torah-versions-settings';
 const S = Object.assign({bg:'night', hidden:[], shut:[], mark:false, orig:false, nik:true, lock:true, size:21,
   a:8, z:8, marks:{}, bm:[], tint:{}, lay:{}},
   (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
-for (const k of ['p','d']){ const l=S.lay[k]||{}; S.lay[k] = Array.isArray(l.rows) ? {rows:l.rows, wt:l.wt||{}, rh:l.rh||[]} : {rows:null, wt:{}, rh:[]}; }
+for (const k of ['p','d']){ const l=S.lay[k]||{}; S.lay[k] = {rows:Array.isArray(l.rows)?l.rows:null, wt:l.wt||{}, rh:Array.isArray(l.rh)?l.rh:[]}; }
 const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -319,15 +320,14 @@ function render(){
   document.documentElement.style.setProperty('--toph', $('#top').offsetHeight+'px');
   const rows = getRows(), a=S.a, z=S.z, n=z-a+1, lay=L();
   const avail = innerHeight - $('#top').offsetHeight - (rz?44:0);
-  const fit = dev()==='d' ? Math.max(180, Math.floor(avail/Math.max(1,rows.length))-3) : 0;
+  const desk = dev()==='d', defW = Math.max(110, Math.round(avail/Math.max(1,rows.length)));
   $('#loc').textContent = `${BOOK} ${heb(CH)}׳ · ` + (a===1&&z===N ? 'כל הפרק' : a===z ? `${heb(a)}׳` : `${heb(a)}׳ עד ${heb(z)}׳`);
   $('#wall').style.setProperty('--fs', S.size+'px');
-  $('#wall').style.height = (fit && S.lock && !lay.rh.some(Boolean)) ? avail+'px' : '';
+  $('#wall').style.height = desk ? avail+'px' : '';
   $('#wall').innerHTML = !D ? '' : rows.map((row,ri)=>{
     const uh = lay.rh[ri]; let hs='';
-    if(S.lock) hs = uh ? `height:${uh}px` : fit ? `flex:1 1 0;min-height:180px` : '';
-    else hs = `height:${uh || fit || Math.round(innerHeight*.6)}px`;
-    if(hs.startsWith('height')) hs+=';flex:1 0 auto';
+    if(desk) hs = `flex:${uh||defW} 1 0;min-height:110px`;   // computer: the rows always share exactly one screen
+    else { hs = S.lock ? (uh ? `height:${uh}px` : '') : `height:${uh || Math.round(innerHeight*.6)}px`; if(hs) hs+=';flex:1 0 auto'; }
     return `<div class="rowg" data-ri="${ri}" style="grid-template-columns:${row.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' ')};grid-template-rows:max-content max-content repeat(${n},max-content) 1fr;${hs}">`+
     row.map((id,ci)=>{ const v=VM[id], tn=S.tint[id]; return `<section class="col${S.shut.includes(id)?' shut':''}" data-id="${id}"${tn?` data-tint style="--tint:${tn}"`:''}>
       <div class="head"><span class="grip" data-tip="גוררים מכאן כדי להעביר את החלון למקום אחר: ליד חלון אחר או מתחתיו">⠿</span>
@@ -340,7 +340,7 @@ function render(){
         <div class="info"><b>מוצג כאן:</b> ${v.info[0]}<br><b>העתיק ששרד:</b> ${v.info[1]}<br><b>חובר:</b> ${v.info[2]}</div></div></div>
       ${Array.from({length:n},(_,i)=>`<div class="vc">${verseHTML(v,a-1+i)}</div>`).join('')}
       ${ci<row.length-1?`<div class="hx" data-hx="${id}" data-nx="${row[ci+1]}"></div>`:''}
-    </section>`; }).join('') + `</div><div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`; }).join('');
+    </section>`; }).join('') + `</div>` + (desk && ri===rows.length-1 ? '' : `<div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`); }).join('');
   $$('.rowg').forEach((r,i)=>{ if(keep[i]) r.scrollTop=keep[i]; });
   $('#versIn').innerHTML = V.map(v=>{ const on=!S.hidden.includes(v.id);
     return `<button class="vrow${on?' on':''}" data-chip="${v.id}" data-tip="${on?'מוצג עכשיו. לחיצה מסתירה':'לחיצה מוסיפה אותו ליד הנוסחים הפתוחים'}"><span class="st">${on?'✓':'+'}</span><span class="nm">${v.name}</span>${v.tr?'<span class="tg">תרגום</span>':''}<span class="y">${v.yr}</span></button>`; }).join('');
@@ -377,9 +377,10 @@ function diffList(a,z){ const out=[];
 function closeAll(){ $$('.sheet.on').forEach(s=>s.classList.remove('on')); $('#shade').classList.remove('on'); $('#pal').classList.remove('on'); }
 function closeAcc(except){ $$('.acc.on').forEach(s=>{ if(s.id!==except) s.classList.remove('on') }); pend=null; }
 function go(a,z){ S.a=Math.max(1,Math.min(N,a)); S.z=Math.max(S.a,Math.min(N,z)); }
-function moveWin(id,t,z){ const rows=getRows().map(r=>r.filter(x=>x!==id)); const ri=rows.findIndex(r=>r.includes(t)); if(ri<0) return; const ci=rows[ri].indexOf(t);
-  if(z==='b') rows.splice(ri+1,0,[id]); else rows[ri].splice(z==='r'?ci:ci+1,0,id);   // right-to-left page: the first in a row is the rightmost
-  const lay=L(); lay.rows=rows.filter(r=>r.length); lay.rh=[]; }
+function planMove(id,t,z){ const rows=getRows().map(r=>r.filter(x=>x!==id)); const ri=rows.findIndex(r=>r.includes(t)); if(ri<0) return null; const ci=rows[ri].indexOf(t);
+  if(z==='b') rows.splice(ri+1,0,[id]); else if(z==='a') rows.splice(ri,0,[id]); else rows[ri].splice(z==='r'?ci:ci+1,0,id);   // right-to-left page: the first in a row is the rightmost
+  const out=rows.filter(r=>r.length); return JSON.stringify(out)===JSON.stringify(getRows()) ? null : out; }
+function moveWin(id,t,z){ const rows=planMove(id,t,z); if(!rows) return; const lay=L(); lay.rows=rows; lay.rh=[]; }
 
 let noClick=false, selCtx=null;
 document.addEventListener('click', e=>{
@@ -437,7 +438,9 @@ document.addEventListener('pointerdown', e=>{ const hx=e.target.closest('.hx'), 
   if(hx||hy){ e.preventDefault(); e.target.setPointerCapture(e.pointerId);
     if(hx){ const c1=hx.closest('.col'), c2=c1.nextElementSibling, lay=L();
       drag={t:'x', x:e.clientX, row:c1.parentElement, a:hx.dataset.hx, b:hx.dataset.nx, pa:c1.offsetWidth, pb:c2.offsetWidth, tot:(lay.wt[hx.dataset.hx]||1)+(lay.wt[hx.dataset.nx]||1)}; }
-    else { const row=$(`.rowg[data-ri="${hy.dataset.hy}"]`); drag={t:'y', y:e.clientY, row, ri:+hy.dataset.hy, h:row.offsetHeight}; }
+    else { const rs=$$('.rowg'), ri=+hy.dataset.hy, row=rs[ri], nx=rs[ri+1];
+      if(dev()==='d' && nx){ L().rh = rs.map(r=>r.offsetHeight); drag={t:'y2', y:e.clientY, ri, row, nx, ha:row.offsetHeight, hb:nx.offsetHeight}; }
+      else drag={t:'y', y:e.clientY, row, ri, h:row.offsetHeight}; }
     return; }
   const h=e.target.closest('.head'); if(!h || e.button || e.target.closest('.x')) return;
   mv={id:h.parentElement.dataset.id, x:e.clientX, y:e.clientY, on:false, t:null}; });
@@ -446,17 +449,25 @@ document.addEventListener('pointermove', e=>{ const lay=L();
     if(drag.t==='x'){ const dx=drag.x-e.clientX, sum=drag.pa+drag.pb, na=Math.max(96,Math.min(sum-96,drag.pa+dx));   // right-to-left: pulling left widens the first one
       lay.wt[drag.a]=+(drag.tot*na/sum).toFixed(3); lay.wt[drag.b]=+(drag.tot-lay.wt[drag.a]).toFixed(3);
       const ids=$$('.col',drag.row).map(c=>c.dataset.id); drag.row.style.gridTemplateColumns=ids.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' '); }
+    else if(drag.t==='y2'){ const sum=drag.ha+drag.hb, na = sum<220 ? drag.ha : Math.round(Math.max(110, Math.min(sum-110, drag.ha+(e.clientY-drag.y))));   // the line between two rows: one grows, the other shrinks
+      lay.rh[drag.ri]=na; lay.rh[drag.ri+1]=sum-na; drag.row.style.flex=`${na} 1 0`; drag.nx.style.flex=`${sum-na} 1 0`; }
     else { const h=Math.max(110, drag.h+(e.clientY-drag.y)); lay.rh[drag.ri]=Math.round(h); drag.row.style.maxHeight='none'; drag.row.style.height=h+'px'; }
     return; }
   if(!mv) return;
-  if(!mv.on){ if(Math.hypot(e.clientX-mv.x, e.clientY-mv.y)<8) return; mv.on=true; document.body.classList.add('mvg'); ghost.textContent=VM[mv.id].name; hideTip(); getSelection().removeAllRanges(); }
+  if(!mv.on){ if(Math.hypot(e.clientX-mv.x, e.clientY-mv.y)<8) return; mv.on=true; document.body.classList.add('mvg'); ghost.textContent=VM[mv.id].name; const sc=$(`.col[data-id="${mv.id}"]`); if(sc) sc.classList.add('mvsrc'); hideTip(); getSelection().removeAllRanges(); }
   ghost.style.left=e.clientX+'px'; ghost.style.top=e.clientY+'px';
-  const el=document.elementFromPoint(e.clientX,e.clientY), col=el&&el.closest('.col'); mv.t=null; drop.style.display='none';
-  if(col && col.dataset.id!==mv.id){ const r=col.getBoundingClientRect(), rr=col.parentElement.getBoundingClientRect();
-    const top=Math.max(rr.top,0), bot=Math.min(rr.bottom,innerHeight), fy=(e.clientY-top)/Math.max(1,bot-top), fx=(e.clientX-r.left)/r.width;
-    mv.t=col.dataset.id; mv.z = fy>.72 ? 'b' : fx<.5 ? 'l' : 'r';
-    const box = mv.z==='b' ? [rr.left, bot-22, rr.width, 22] : mv.z==='l' ? [r.left, top, r.width/2, bot-top] : [r.left+r.width/2, top, r.width/2, bot-top];
-    Object.assign(drop.style, {display:'block', left:box[0]+'px', top:box[1]+'px', width:box[2]+'px', height:box[3]+'px'}); } });
+  // where it would land: worked out from the positions of the windows, so the mark never flickers
+  mv.t=null; let box=null; const rs=$$('.rowg'); let row=null, bd=1e9;
+  for(const r of rs){ const q=r.getBoundingClientRect(), d = e.clientY<q.top ? q.top-e.clientY : e.clientY>q.bottom ? e.clientY-q.bottom : 0; if(d<bd){ bd=d; row=r; } }
+  if(row){ const rr=row.getBoundingClientRect(), top=Math.max(rr.top,$('#top').offsetHeight), bot=Math.min(rr.bottom,innerHeight), fy=(e.clientY-top)/Math.max(1,bot-top);
+    const cols=$$('.col',row); let col=cols[0], cd=1e9;
+    for(const c of cols){ const q=c.getBoundingClientRect(), d = e.clientX<q.left ? q.left-e.clientX : e.clientX>q.right ? e.clientX-q.right : 0; if(d<cd){ cd=d; col=c; } }
+    const r=col.getBoundingClientRect(), tid=col.dataset.id;
+    const z = fy>.75 ? 'b' : (fy<.12 && row===rs[0]) ? 'a' : (e.clientX-r.left)/r.width<.5 ? 'l' : 'r';
+    const t = tid!==mv.id ? tid : (z==='b'||z==='a') ? (cols.find(c=>c.dataset.id!==mv.id)||{dataset:{}}).dataset.id : null;
+    if(t && planMove(mv.id,t,z)){ mv.t=t; mv.z=z;
+      box = z==='b' ? [rr.left, bot-4, rr.width, 8] : z==='a' ? [rr.left, top-4, rr.width, 8] : [(z==='l'?r.left:r.right)-4, top, 8, bot-top]; } }
+  if(box) Object.assign(drop.style, {display:'block', left:box[0]+'px', top:box[1]+'px', width:box[2]+'px', height:box[3]+'px'}); else drop.style.display='none'; });
 function endDrag(){ if(drag){ drag=null; render(); }
   if(mv){ if(mv.on){ noClick=true; setTimeout(()=>noClick=false, 60); document.body.classList.remove('mvg'); drop.style.display='none'; if(mv.t){ moveWin(mv.id, mv.t, mv.z); } mv=null; render(); } mv=null; } }
 document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
