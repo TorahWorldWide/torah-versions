@@ -15,7 +15,7 @@
 :root{--gold:#d4a843;--gold-l:#e8c872;--navy:#0a0e1a;--red:#d81e1e;--mark:#1f9e8f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;overflow-x:clip}
-body{font-family:'Heebo',system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+body{font-family:'Heebo',system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body.night{background:radial-gradient(ellipse at 50% 0%,rgb(8,11,28) 0%,rgb(4,6,15) 55%,rgb(1,2,6) 100%) fixed;color:#f3e9d2;
   --ink:#f3e9d2;--dim:rgba(243,233,210,.6);--bd:rgba(255,255,255,.15);--bg:rgba(255,255,255,.05);--panel:#0d1222;--line:rgba(212,168,67,.25);--torah:'Rubik'}
 body.klaf{background:#d4c4a0 url('reader-bg-tile.webp') top center/100% auto repeat-y;color:#000;
@@ -35,21 +35,28 @@ body.klaf{background:#d4c4a0 url('reader-bg-tile.webp') top center/100% auto rep
 .top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .top .sp{flex:1}
 .loc{font-weight:600}
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--line)}
 .chip{font:inherit;font-size:13px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--dim);padding:5px 11px;cursor:pointer;min-height:32px}
 .chip.on{color:var(--ink);background:var(--bg);border-color:var(--gold)}
 
-.grid{display:grid;gap:10px;padding:12px 10px 110px;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));align-items:start}
-.col{border:1px solid var(--line);border-radius:10px;padding:8px 10px 12px;background:var(--bg);position:relative;min-width:0}
-.tag{height:26px;display:flex;align-items:center;justify-content:center}
-.tag b{color:var(--red);font-size:21px;font-weight:800;letter-spacing:.5px;cursor:help;line-height:1}
-.head{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
-.name{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;text-align:right;flex:1;min-width:0}
-.x{font:inherit;font-size:20px;line-height:1;width:32px;height:32px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
-.info{font-size:12.5px;color:var(--dim);margin:-2px 0 8px;display:none}
-.col.open .info{display:block}
-.yr{font-size:12.5px;color:var(--gold);margin:-2px 0 8px;line-height:1.4}
+.grid{display:grid;gap:0;padding:0;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));flex:1;grid-auto-rows:max-content max-content auto}
+.col,.add{grid-row:span 3;display:grid;grid-template-rows:subgrid;min-width:0;position:relative;
+  border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 8px 10px}
+.head{display:flex;align-items:center;gap:4px;padding-top:2px}
+.name{font:inherit;font-weight:700;font-size:15px;line-height:1.25;color:var(--ink);background:none;border:0;padding:5px 0;cursor:pointer;text-align:right;flex:1;min-width:0}
+.x{font:inherit;font-size:18px;line-height:1;width:28px;height:28px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none;padding:0}
+.trb{color:var(--red);font-size:20px;font-weight:800;letter-spacing:.5px;cursor:help;line-height:1.15;display:inline-block}
+.src{font-size:13px;font-weight:600;color:var(--ink)}
+.yr{font-size:12.5px;color:var(--gold);line-height:1.35;margin-top:1px}
 body.klaf .yr{color:#4a3206;font-weight:500}
+.info{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.4;display:none}
+.col.open .info{display:block}
+.col.shut .mi{display:none}
+/* the little line that folds the details away */
+.fold{display:block;width:100%;height:16px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.fold::before{content:'';position:absolute;inset:50% 0 auto 0;border-top:1px solid var(--line)}
+.fold::after{content:'';position:absolute;top:calc(50% - 2px);left:calc(50% - 20px);width:40px;height:4px;border-radius:2px;background:var(--gold)}
+.col.shut .fold::after{opacity:.45}
 .txt{font-family:var(--torah),'Heebo',serif;font-size:21px;line-height:1.75;overflow-wrap:anywhere}
 .vn{font-family:'Heebo';font-size:12px;color:var(--gold);margin-inline-end:6px;vertical-align:.25em}
 .ai{font-size:11.5px;color:var(--dim);margin-top:6px;cursor:help;display:inline-block;border-bottom:1px dotted var(--dim)}
@@ -59,7 +66,7 @@ body.showorig .orig{display:block}
 .orig.syr{font-family:'Noto Sans Syriac',serif}
 .gap{color:var(--dim);letter-spacing:2px;cursor:help}
 body.mark .d{background:color-mix(in srgb,var(--mark) 38%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--mark) 38%,transparent)}
-.add{border:1px dashed var(--bd);border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:10px;color:var(--dim)}
+.add{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:10px;color:var(--dim)}
 .add .chip{color:var(--ink)}
 
 /* bottom bar (layout B) */
@@ -83,17 +90,7 @@ body[data-l="a"] .only-b, body[data-l="a"] .only-c,
 body[data-l="b"] .only-a, body[data-l="b"] .only-c,
 body[data-l="c"] .only-a, body[data-l="c"] .only-b{display:none!important}
 body[data-l="b"] .bbar{display:flex}
-body[data-l="a"] .grid, body[data-l="c"] .grid{padding-bottom:40px}
-
-/* computer: the versions stand as one wall of rectangles, thin line between, no gaps */
-@media(min-width:900px){
-  body{display:flex;flex-direction:column}
-  .grid, body[data-l="a"] .grid, body[data-l="c"] .grid{flex:1;gap:0;padding:0;align-items:stretch}
-  body[data-l="b"] .grid{margin-bottom:60px}
-  .col,.add{border:0;border-radius:0;background:transparent;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px 20px}
-  .add{min-height:0}
-  .yr{min-height:4.2em}
-}
+body[data-l="b"] .grid{margin-bottom:calc(59px + env(safe-area-inset-bottom))}
 
 #tip{position:fixed;z-index:99;max-width:min(300px,86vw);background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #tip.on{opacity:1}
@@ -177,7 +174,7 @@ const V = [
 
 // saved on the device, same method as the Reader (localStorage + JSON)
 const KEY = 'torah-versions-settings';
-const S = Object.assign({layout:'a', bg:'night', hidden:[], mark:false, orig:false, lock:true, size:21},
+const S = Object.assign({layout:'a', bg:'night', hidden:[], shut:[], mark:false, orig:false, lock:true, size:21},
   (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
 const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -204,14 +201,14 @@ function render(){
   const extra = S.layout!=='a' && S.hidden.length ? 1 : 0;
   $('#grid').style.setProperty('--cols', Math.max(1, Math.min(max, shown.length+extra)));
   $('#grid').innerHTML = shown.map(v=>`
-    <section class="col" data-id="${v.id}">
-      <div class="tag">${v.tr?`<b data-tip="${TR_TIP}">תרגום</b>`:''}</div>
-      <div class="head"><button class="name" data-info>${v.name}</button><button class="x" data-x="${v.id}" data-tip="סוגר את הנוסח הזה. אפשר להחזיר אותו בכל רגע" aria-label="סגור">×</button></div>
-      <div class="yr">${v.yr}</div>
-      <div class="info">${v.info}</div>
-      <div class="txt" style="font-size:${S.size}px"><span class="vn">ח</span>${v.he}</div>
+    <section class="col${S.shut.includes(v.id)?' shut':''}" data-id="${v.id}">
+      <div class="head"><button class="name" data-info data-tip="לחיצה פותחת פירוט על הנוסח">${v.name}</button><button class="x" data-x="${v.id}" data-tip="סוגר את הנוסח הזה. אפשר להחזיר אותו בכל רגע" aria-label="סגור">×</button></div>
+      <div class="meta"><div class="mi">${v.tr?`<b class="trb" data-tip="${TR_TIP}">תרגום</b>`:'<span class="src">מקור עברי</span>'}
+        <div class="yr">${v.yr}</div><div class="info">${v.info}</div></div>
+        <button class="fold" data-fold="${v.id}" data-tip="מסתיר או מציג את השנה ואת סוג הנוסח" aria-label="הסתר או הצג מידע"></button></div>
+      <div class="body"><div class="txt" style="font-size:${S.size}px"><span class="vn">ח</span>${v.he}</div>
       ${v.tr?`<span class="ai" data-tip="${AI_TIP}">תרגום בינה מלאכותית</span>`:''}
-      ${v.orig?`<div class="orig ${v.oc}">${v.orig}</div>`:''}
+      ${v.orig?`<div class="orig ${v.oc}">${v.orig}</div>`:''}</div>
     </section>`).join('') +
     (extra?`<div class="add"><span>להחזיר נוסח</span><div class="row" style="justify-content:center;display:flex;gap:6px;flex-wrap:wrap">${
       V.filter(v=>S.hidden.includes(v.id)).map(v=>`<button class="chip on" data-chip="${v.id}">+ ${v.name}</button>`).join('')}</div></div>`:'');
@@ -232,6 +229,7 @@ document.addEventListener('click', e=>{
   if (t.dataset.layout){ S.layout=t.dataset.layout; closeAll(); return render(); }
   if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll();
     if(!was){ el.classList.add('on'); if(!el.classList.contains('drop')) $('#shade').classList.add('on'); } return; }
+  if (t.dataset.fold){ const id=t.dataset.fold, i=S.shut.indexOf(id); i<0?S.shut.push(id):S.shut.splice(i,1); hideTip(); return render(); }
   if (t.dataset.x){ S.hidden.push(t.dataset.x); hideTip(); return render(); }
   if (t.dataset.chip){ const id=t.dataset.chip, i=S.hidden.indexOf(id); i<0?S.hidden.push(id):S.hidden.splice(i,1); hideTip(); return render(); }
   if (t.hasAttribute('data-info')){ t.closest('.col').classList.toggle('open'); return; }
