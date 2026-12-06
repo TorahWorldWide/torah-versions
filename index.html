@@ -322,11 +322,12 @@ function render(){
   const fit = dev()==='d' ? Math.max(180, Math.floor(avail/Math.max(1,rows.length))-3) : 0;
   $('#loc').textContent = `${BOOK} ${heb(CH)}׳ · ` + (a===1&&z===N ? 'כל הפרק' : a===z ? `${heb(a)}׳` : `${heb(a)}׳ עד ${heb(z)}׳`);
   $('#wall').style.setProperty('--fs', S.size+'px');
+  $('#wall').style.height = (fit && S.lock && !lay.rh.some(Boolean)) ? avail+'px' : '';
   $('#wall').innerHTML = !D ? '' : rows.map((row,ri)=>{
     const uh = lay.rh[ri]; let hs='';
-    if(S.lock) hs = uh ? `height:${uh}px` : fit ? `max-height:${fit}px` : '';
+    if(S.lock) hs = uh ? `height:${uh}px` : fit ? `flex:1 1 0;min-height:180px` : '';
     else hs = `height:${uh || fit || Math.round(innerHeight*.6)}px`;
-    if(hs.startsWith('height')) hs+=';flex:none';
+    if(hs.startsWith('height')) hs+=';flex:1 0 auto';
     return `<div class="rowg" data-ri="${ri}" style="grid-template-columns:${row.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' ')};grid-template-rows:max-content max-content repeat(${n},max-content) 1fr;${hs}">`+
     row.map((id,ci)=>{ const v=VM[id], tn=S.tint[id]; return `<section class="col${S.shut.includes(id)?' shut':''}" data-id="${id}"${tn?` data-tint style="--tint:${tn}"`:''}>
       <div class="head"><span class="grip" data-tip="גוררים מכאן כדי להעביר את החלון למקום אחר: ליד חלון אחר או מתחתיו">⠿</span>
