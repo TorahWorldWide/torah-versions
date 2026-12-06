@@ -48,6 +48,8 @@ body.klaf{background:#d4c4a0 url('reader-bg-tile.webp') top center/100% auto rep
 .x{font:inherit;font-size:20px;line-height:1;width:32px;height:32px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
 .info{font-size:12.5px;color:var(--dim);margin:-2px 0 8px;display:none}
 .col.open .info{display:block}
+.yr{font-size:12.5px;color:var(--gold);margin:-2px 0 8px;line-height:1.4}
+body.klaf .yr{color:#4a3206;font-weight:500}
 .txt{font-family:var(--torah),'Heebo',serif;font-size:21px;line-height:1.75;overflow-wrap:anywhere}
 .vn{font-family:'Heebo';font-size:12px;color:var(--gold);margin-inline-end:6px;vertical-align:.25em}
 .ai{font-size:11.5px;color:var(--dim);margin-top:6px;cursor:help;display:inline-block;border-bottom:1px dotted var(--dim)}
@@ -82,6 +84,16 @@ body[data-l="b"] .only-a, body[data-l="b"] .only-c,
 body[data-l="c"] .only-a, body[data-l="c"] .only-b{display:none!important}
 body[data-l="b"] .bbar{display:flex}
 body[data-l="a"] .grid, body[data-l="c"] .grid{padding-bottom:40px}
+
+/* computer: the versions stand as one wall of rectangles, thin line between, no gaps */
+@media(min-width:900px){
+  body{display:flex;flex-direction:column}
+  .grid, body[data-l="a"] .grid, body[data-l="c"] .grid{flex:1;gap:0;padding:0;align-items:stretch}
+  body[data-l="b"] .grid{margin-bottom:60px}
+  .col,.add{border:0;border-radius:0;background:transparent;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px 20px}
+  .add{min-height:0}
+  .yr{min-height:4.2em}
+}
 
 #tip{position:fixed;z-index:99;max-width:min(300px,86vw);background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #tip.on{opacity:1}
@@ -140,25 +152,25 @@ body[data-l="a"] .grid, body[data-l="c"] .grid{padding-bottom:40px}
 const TR_TIP = 'קשה להעביר עברית מקראית לשפה אחרת בלי לאבד משהו, גם כשהשפה עתיקה וקרובה, ולכן תרגום הוא עדות חלשה יותר מנוסח עברי.';
 const AI_TIP = 'תרגום לעברית שנעשה בבינה מלאכותית ונבדק מול המקור. זו טיוטה לדוגמה.';
 const V = [
- {id:'mt', name:'נוסח המסורה', info:'עברית · המקור · הנוסח המקובל בישראל',
+ {id:'mt', name:'נוסח המסורה', yr:'לפי המסורת: מסיני, לפני כ-3,300 שנה', info:'עברית · המקור · הנוסח המקובל בישראל. לפי המסורת: מתן תורה, שנת 2448 לבריאה. ניקוד וטעמים נכתבו בידי בעלי המסורה בטבריה, המאות 7 עד 10 לספירה. כתבי היד השלמים העתיקים: כתר ארם צובא, בערך 930; לנינגרד, 1008',
   he:'וַיֹּאמֶר קַיִן אֶל־הֶבֶל אָחִיו וַיְהִי בִּהְיוֹתָם בַּשָּׂדֶה וַיָּקׇם קַיִן אֶל־הֶבֶל אָחִיו וַיַּהַרְגֵהוּ׃'},
- {id:'sp', name:'התורה השומרונית', info:'עברית · מקור · כתב יד מהמאה ה-13, מסורת עתיקה',
+ {id:'sp', name:'התורה השומרונית', yr:'השומרונים: לפני כ-3,400 שנה · חוקרים: המאה ה-2 לפנה״ס בערך', info:'עברית · מקור. השומרונים: מגילת אבישע נכתבה 13 שנה אחרי הכניסה לארץ. חוקרים: המגילה עצמה מהמאות 12 עד 14 לספירה, וסוג הנוסח מוכר כבר ממגילות קומראן. כתב היד שמוצג כאן: דבלין 751, בערך 1225 לספירה',
   he:'ויאמר קין אל הבל אחיו <span class="d">נלכה השדה</span> ויהי בהיותם בשדה ויקם קין אל הבל אחיו ויהרגהו'},
- {id:'dss', name:'מגילות קומראן', info:'עברית · מקור · קרעים, המאה ה-3 לפנה״ס עד המאה ה-1 לספירה · כאן מגילה 4Q2',
+ {id:'dss', name:'מגילות קומראן', yr:'בערך 250 לפנה״ס עד 68 לספירה', info:'עברית · מקור · קרעים. כתבי היד העתיקים ביותר של התורה ששרדו. כאן מגילה 4Q2',
   he:'<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">· · ·</span>ל אחיו ויה<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span> בהיותם בשד<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span> <span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span>יקם <span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">· · ·</span>הו'},
- {id:'lxx', tr:1, name:'תרגום השבעים', info:'יוונית · תרגום · המאה ה-3 לפנה״ס',
+ {id:'lxx', tr:1, name:'תרגום השבעים', yr:'בערך 250 לפנה״ס', info:'יוונית · תרגום מעברית, נעשה באלכסנדריה. קרעים עתיקים: המאה ה-2 לפנה״ס. כתבי היד הגדולים: המאות 4 עד 5 לספירה',
   he:'ויאמר קין אל הבל אחיו: <span class="d">נעבור אל השדה</span>. ויהי בהיותם בשדה, ויקם קין על הבל אחיו ויהרגהו.',
   orig:'καὶ εἶπεν Κάιν πρὸς Ἅβελ τὸν ἀδελφὸν αὐτοῦ Διέλθωμεν εἰς τὸ πεδίον. καὶ ἐγένετο ἐν τῷ εἶναι αὐτοὺς ἐν τῷ πεδίῳ καὶ ἀνέστη Κάιν ἐπὶ Ἅβελ τὸν ἀδελφὸν αὐτοῦ καὶ ἀπέκτεινεν αὐτόν.', oc:'ltr'},
- {id:'gez', tr:1, name:'התנ״ך האתיופי', info:'געז · תרגום, בעיקרו מהיווני · המאות 4 עד 6 לספירה',
+ {id:'gez', tr:1, name:'התנ״ך האתיופי', yr:'המאות 4 עד 6 לספירה, בערך', info:'געז · תרגום, בעיקרו מהיווני. התאריך לא ודאי: כתבי היד העתיקים ששרדו הם מהמאה ה-13 ואילך. המהדורה כאן: דילמן, 1853',
   he:'ויאמר לו קין להבל אחיו: <span class="d">בוא נלך, נתהלך בשדה</span>. ויהי בהיותם בשדה, קם קין על הבל אחיו ויהרגהו.',
   orig:'ወይቤሎ ፡ ቃየን ፡ ለአቤል ፡ እኁሁ ፡ ነዓ ፡ ንሑር ፡ ናንሶሱ ፡ ሐቅለ ፡ ወኮነ ፡ እንዘ ፡ ሀለዉ ፡ ገዳመ ፡ ተንሥአ ፡ ቃየን ፡ ላዕለ ፡ አቤል ፡ እኁሁ ፡ ወቀተሎ ።', oc:'ltr'},
- {id:'pes', tr:1, name:'פשיטתא', info:'סורית · תרגום · המאה ה-2 לספירה',
+ {id:'pes', tr:1, name:'פשיטתא', yr:'המאה ה-2 לספירה, בערך', info:'סורית · תרגום מעברית. זמן התרגום הוא הערכה של חוקרים. כתב היד המתוארך העתיק: שנת 463 או 464 לספירה',
   he:'ויאמר קין להבל אחיו: <span class="d">נלך אל הבקעה</span>. ויהי כאשר היו בשדה, קם קין על הבל אחיו ויהרגהו.',
   orig:'ܘܐܡܪ ܩܐܝܢ ܠܗܒܝܠ ܐܚܘܗܝ. ܢܪܕܐ ܠܦܩܥܬܐ. ܘܗܘܐ ܕܟܕ ܗܢܘܢ ܒܚܩܠܐ. ܩܡ ܩܐܝܢ ܥܠ ܗܒܝܠ ܐܚܘܗܝ ܘܩܛܠܗ.', oc:'syr'},
- {id:'vul', tr:1, name:'וולגטה', info:'לטינית · תרגום · סוף המאה ה-4 לספירה',
+ {id:'vul', tr:1, name:'וולגטה', yr:'בערך 390 עד 405 לספירה', info:'לטינית · תרגום של הירונימוס מעברית. כתב היד השלם העתיק: אמיאטינוס, בערך שנת 700. המהדורה כאן: הקלמנטינית, 1592',
   he:'ויאמר קין אל הבל אחיו: <span class="d">נצא החוצה</span>. ויהי בהיותם בשדה, קם קין על אחיו הבל ויהרגהו.',
   orig:'Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.', oc:'ltr'},
- {id:'onk', tr:1, name:'תרגום אונקלוס', info:'ארמית · תרגום · המאות 1 עד 3 לספירה',
+ {id:'onk', tr:1, name:'תרגום אונקלוס', yr:'המאות 1 עד 5 לספירה', info:'ארמית · תרגום. חוקרים: נוצר בארץ ישראל במאות 1 עד 2 ונערך סופית בבבל במאות 3 עד 5. התלמוד (מגילה ג ע״א) מייחס אותו לאונקלוס הגר, בערך שנת 100. כתבי היד ששרדו: מימי הביניים',
   he:'ויאמר קין להבל אחיו; ויהי בהיותם בשדה, ויקם קין על הבל אחיו ויהרגהו.',
   orig:'וַאֲמַר קַיִן לְהֶבֶל אֲחוּהִי וַהֲוָה בְּמִהְוֵיהוֹן בְּחַקְלָא וְקָם קַיִן עַל הֶבֶל אֲחוּהִי וְקַטְלֵיהּ׃', oc:''},
 ];
@@ -195,6 +207,7 @@ function render(){
     <section class="col" data-id="${v.id}">
       <div class="tag">${v.tr?`<b data-tip="${TR_TIP}">תרגום</b>`:''}</div>
       <div class="head"><button class="name" data-info>${v.name}</button><button class="x" data-x="${v.id}" data-tip="סוגר את הנוסח הזה. אפשר להחזיר אותו בכל רגע" aria-label="סגור">×</button></div>
+      <div class="yr">${v.yr}</div>
       <div class="info">${v.info}</div>
       <div class="txt" style="font-size:${S.size}px"><span class="vn">ח</span>${v.he}</div>
       ${v.tr?`<span class="ai" data-tip="${AI_TIP}">תרגום בינה מלאכותית</span>`:''}
