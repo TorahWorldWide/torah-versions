@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>נוסחי התורה · סידורי כפתורים לבחירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&family=Noto+Sans+Syriac&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'ShmulikCLM';src:url('fonts/ShmulikCLM.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';src:url('fonts/Rubik.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Heebo';src:url('fonts/Heebo.woff2') format('woff2');font-display:swap}
+:root{--gold:#d4a843;--gold-l:#e8c872;--navy:#0a0e1a;--red:#d81e1e;--mark:#1f9e8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:clip}
+body{font-family:'Heebo',system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+body.night{background:radial-gradient(ellipse at 50% 0%,rgb(8,11,28) 0%,rgb(4,6,15) 55%,rgb(1,2,6) 100%) fixed;color:#f3e9d2;
+  --ink:#f3e9d2;--dim:rgba(243,233,210,.6);--bd:rgba(255,255,255,.15);--bg:rgba(255,255,255,.05);--panel:#0d1222;--line:rgba(212,168,67,.25);--torah:'Rubik'}
+body.klaf{background:#d4c4a0 url('reader-bg-tile.webp') top center/100% auto repeat-y;color:#000;
+  --ink:#000;--dim:rgba(26,16,8,.62);--bd:rgba(150,110,30,.55);--bg:rgba(212,168,67,.14);--panel:#e4d6b4;--line:rgba(120,90,30,.35);--torah:'ShmulikCLM'}
+@media(max-width:640px){body.klaf{background-image:url('reader-bg-tile-m.webp')}}
+
+/* the Reader's button: small, rounded, thin border, faint fill */
+.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:6px;
+  padding:7px 12px;min-height:36px;cursor:pointer;transition:filter .2s,background-color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.25)}
+.btn.on{border-color:var(--gold);background:rgba(212,168,67,.22)}
+.btn.sm{padding:4px 9px;min-height:30px;font-size:13px}
+
+/* draft chooser (not part of the site) */
+.draft{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--dim)}
+
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top .sp{flex:1}
+.loc{font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}
+.chip{font:inherit;font-size:13px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--dim);padding:5px 11px;cursor:pointer;min-height:32px}
+.chip.on{color:var(--ink);background:var(--bg);border-color:var(--gold)}
+
+.grid{display:grid;gap:10px;padding:12px 10px 110px;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));align-items:start}
+.col{border:1px solid var(--line);border-radius:10px;padding:8px 10px 12px;background:var(--bg);position:relative;min-width:0}
+.tag{height:26px;display:flex;align-items:center;justify-content:center}
+.tag b{color:var(--red);font-size:21px;font-weight:800;letter-spacing:.5px;cursor:help;line-height:1}
+.head{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.name{font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;text-align:right;flex:1;min-width:0}
+.x{font:inherit;font-size:20px;line-height:1;width:32px;height:32px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+.info{font-size:12.5px;color:var(--dim);margin:-2px 0 8px;display:none}
+.col.open .info{display:block}
+.txt{font-family:var(--torah),'Heebo',serif;font-size:21px;line-height:1.75;overflow-wrap:anywhere}
+.vn{font-family:'Heebo';font-size:12px;color:var(--gold);margin-inline-end:6px;vertical-align:.25em}
+.ai{font-size:11.5px;color:var(--dim);margin-top:6px;cursor:help;display:inline-block;border-bottom:1px dotted var(--dim)}
+.orig{display:none;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:18px;line-height:1.8;color:var(--dim)}
+body.showorig .orig{display:block}
+.orig.ltr{direction:ltr;text-align:left;font-family:'Noto Serif','Noto Sans Ethiopic',serif}
+.orig.syr{font-family:'Noto Sans Syriac',serif}
+.gap{color:var(--dim);letter-spacing:2px;cursor:help}
+body.mark .d{background:color-mix(in srgb,var(--mark) 38%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--mark) 38%,transparent)}
+.add{border:1px dashed var(--bd);border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:10px;color:var(--dim)}
+.add .chip{color:var(--ink)}
+
+/* bottom bar (layout B) */
+.bbar{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--panel);border-top:1px solid var(--line);display:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}
+.bbar .btn{flex:1;padding:8px 4px;min-height:46px;font-size:14px}
+/* sheets / drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .22s}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;background:var(--panel);color:var(--ink);border:1px solid var(--line);transition:transform .25s ease;overflow:auto}
+.sheet h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.5px}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sheet.bottom{inset:auto 0 0 0;border-radius:16px 16px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);max-height:75vh}
+.sheet.side{inset:0 0 0 auto;width:min(86vw,330px);padding:18px 14px;transform:translateX(105%)}
+.sheet.drop{position:absolute;top:calc(100% + 6px);border-radius:10px;padding:12px;min-width:230px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sheet.on{transform:none}
+.sheet.drop.on{display:block}
+.grp{position:relative}
+
+/* which layout shows what */
+body[data-l="a"] .only-b, body[data-l="a"] .only-c,
+body[data-l="b"] .only-a, body[data-l="b"] .only-c,
+body[data-l="c"] .only-a, body[data-l="c"] .only-b{display:none!important}
+body[data-l="b"] .bbar{display:flex}
+body[data-l="a"] .grid, body[data-l="c"] .grid{padding-bottom:40px}
+
+#tip{position:fixed;z-index:99;max-width:min(300px,86vw);background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#tip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="night" data-l="a">
+
+<div class="draft">טיוטה לבחירה:
+  <button class="btn sm" data-layout="a">סידור א׳</button>
+  <button class="btn sm" data-layout="b">סידור ב׳</button>
+  <button class="btn sm" data-layout="c">סידור ג׳</button>
+</div>
+
+<!-- ============ top bar ============ -->
+<div class="top">
+  <button class="btn only-c" data-open="drawer" data-tip="כל הכפתורים במקום אחד">תפריט</button>
+  <button class="btn loc" data-tip="בוחרים ספר, פרק ופסוק ועוברים לשם">בראשית ד׳, ח׳</button>
+  <button class="btn sm" data-tip="הפסוק הקודם">‹</button>
+  <button class="btn sm" data-tip="הפסוק הבא">›</button>
+  <span class="sp"></span>
+  <span class="grp only-a">
+    <button class="btn" data-open="dropTools" data-tip="מרקר וסימניות">כלים</button>
+    <div class="sheet drop" id="dropTools" style="left:0"></div>
+  </span>
+  <span class="grp only-a">
+    <button class="btn" data-open="dropView" data-tip="נעילה, שפת מקור, רקע וגודל">תצוגה</button>
+    <div class="sheet drop" id="dropView" style="left:0"></div>
+  </span>
+  <button class="btn only-c" data-act="lock" data-tip="נעול: כל הנוסחים מדפדפים יחד. משוחרר: כל נוסח גולל לבד">נעול</button>
+</div>
+
+<!-- layout A: version chips always visible -->
+<div class="chips only-a" id="chipsA"></div>
+
+<div class="grid" id="grid"></div>
+
+<!-- layout B: thumb bar -->
+<div class="bbar">
+  <button class="btn" data-open="sheetVers" data-tip="אילו נוסחים מוצגים עכשיו">נוסחים</button>
+  <button class="btn" data-open="sheetTools" data-tip="מרקר וסימניות">כלים</button>
+  <button class="btn" data-open="sheetView" data-tip="נעילה, שפת מקור, רקע וגודל">תצוגה</button>
+</div>
+
+<div class="shade" id="shade"></div>
+<div class="sheet bottom" id="sheetVers"><h3>נוסחים</h3><div class="row" id="chipsB"></div></div>
+<div class="sheet bottom" id="sheetTools"></div>
+<div class="sheet bottom" id="sheetView"></div>
+<div class="sheet side" id="drawer"><h3>נוסחים</h3><div class="row" id="chipsC"></div><div id="drawerTools"></div><div id="drawerView"></div></div>
+
+<div id="tip"></div>
+
+<script>
+// Real text of Genesis 4:8 from the chosen sources (Greek here from Swete's file; Hebrew
+// renderings of 4-8 are AI drafts for this layout sample only).
+const TR_TIP = 'קשה להעביר עברית מקראית לשפה אחרת בלי לאבד משהו, גם כשהשפה עתיקה וקרובה, ולכן תרגום הוא עדות חלשה יותר מנוסח עברי.';
+const AI_TIP = 'תרגום לעברית שנעשה בבינה מלאכותית ונבדק מול המקור. זו טיוטה לדוגמה.';
+const V = [
+ {id:'mt', name:'נוסח המסורה', info:'עברית · המקור · הנוסח המקובל בישראל',
+  he:'וַיֹּאמֶר קַיִן אֶל־הֶבֶל אָחִיו וַיְהִי בִּהְיוֹתָם בַּשָּׂדֶה וַיָּקׇם קַיִן אֶל־הֶבֶל אָחִיו וַיַּהַרְגֵהוּ׃'},
+ {id:'sp', name:'התורה השומרונית', info:'עברית · מקור · כתב יד מהמאה ה-13, מסורת עתיקה',
+  he:'ויאמר קין אל הבל אחיו <span class="d">נלכה השדה</span> ויהי בהיותם בשדה ויקם קין אל הבל אחיו ויהרגהו'},
+ {id:'dss', name:'מגילות קומראן', info:'עברית · מקור · קרעים, המאה ה-3 לפנה״ס עד המאה ה-1 לספירה · כאן מגילה 4Q2',
+  he:'<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">· · ·</span>ל אחיו ויה<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span> בהיותם בשד<span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span> <span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">·</span>יקם <span class="gap" data-tip="כאן המגילה קרועה. לא משלימים מניחוש.">· · ·</span>הו'},
+ {id:'lxx', tr:1, name:'תרגום השבעים', info:'יוונית · תרגום · המאה ה-3 לפנה״ס',
+  he:'ויאמר קין אל הבל אחיו: <span class="d">נעבור אל השדה</span>. ויהי בהיותם בשדה, ויקם קין על הבל אחיו ויהרגהו.',
+  orig:'καὶ εἶπεν Κάιν πρὸς Ἅβελ τὸν ἀδελφὸν αὐτοῦ Διέλθωμεν εἰς τὸ πεδίον. καὶ ἐγένετο ἐν τῷ εἶναι αὐτοὺς ἐν τῷ πεδίῳ καὶ ἀνέστη Κάιν ἐπὶ Ἅβελ τὸν ἀδελφὸν αὐτοῦ καὶ ἀπέκτεινεν αὐτόν.', oc:'ltr'},
+ {id:'gez', tr:1, name:'התנ״ך האתיופי', info:'געז · תרגום, בעיקרו מהיווני · המאות 4 עד 6 לספירה',
+  he:'ויאמר לו קין להבל אחיו: <span class="d">בוא נלך, נתהלך בשדה</span>. ויהי בהיותם בשדה, קם קין על הבל אחיו ויהרגהו.',
+  orig:'ወይቤሎ ፡ ቃየን ፡ ለአቤል ፡ እኁሁ ፡ ነዓ ፡ ንሑር ፡ ናንሶሱ ፡ ሐቅለ ፡ ወኮነ ፡ እንዘ ፡ ሀለዉ ፡ ገዳመ ፡ ተንሥአ ፡ ቃየን ፡ ላዕለ ፡ አቤል ፡ እኁሁ ፡ ወቀተሎ ።', oc:'ltr'},
+ {id:'pes', tr:1, name:'פשיטתא', info:'סורית · תרגום · המאה ה-2 לספירה',
+  he:'ויאמר קין להבל אחיו: <span class="d">נלך אל הבקעה</span>. ויהי כאשר היו בשדה, קם קין על הבל אחיו ויהרגהו.',
+  orig:'ܘܐܡܪ ܩܐܝܢ ܠܗܒܝܠ ܐܚܘܗܝ. ܢܪܕܐ ܠܦܩܥܬܐ. ܘܗܘܐ ܕܟܕ ܗܢܘܢ ܒܚܩܠܐ. ܩܡ ܩܐܝܢ ܥܠ ܗܒܝܠ ܐܚܘܗܝ ܘܩܛܠܗ.', oc:'syr'},
+ {id:'vul', tr:1, name:'וולגטה', info:'לטינית · תרגום · סוף המאה ה-4 לספירה',
+  he:'ויאמר קין אל הבל אחיו: <span class="d">נצא החוצה</span>. ויהי בהיותם בשדה, קם קין על אחיו הבל ויהרגהו.',
+  orig:'Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.', oc:'ltr'},
+ {id:'onk', tr:1, name:'תרגום אונקלוס', info:'ארמית · תרגום · המאות 1 עד 3 לספירה',
+  he:'ויאמר קין להבל אחיו; ויהי בהיותם בשדה, ויקם קין על הבל אחיו ויהרגהו.',
+  orig:'וַאֲמַר קַיִן לְהֶבֶל אֲחוּהִי וַהֲוָה בְּמִהְוֵיהוֹן בְּחַקְלָא וְקָם קַיִן עַל הֶבֶל אֲחוּהִי וְקַטְלֵיהּ׃', oc:''},
+];
+
+// saved on the device, same method as the Reader (localStorage + JSON)
+const KEY = 'torah-versions-settings';
+const S = Object.assign({layout:'a', bg:'night', hidden:[], mark:false, orig:false, lock:true, size:21},
+  (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
+const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+const toolsHTML = `<h3>כלים</h3><div class="row">
+  <button class="btn" data-act="mark" data-tip="צובע כל מקום שבו הנוסחים שונים זה מזה">מרקר אוטומטי</button>
+  <button class="btn" data-tip="מסמנים מילים בעצמכם. נשמר במכשיר שלכם">מרקר ידני</button>
+  <button class="btn" data-tip="שומרים את המקום הזה כדי לחזור אליו">סימנייה</button>
+  <button class="btn" data-tip="רשימת המקומות ששמרתם">הסימניות שלי</button></div>`;
+const viewHTML = `<h3>תצוגה</h3><div class="row">
+  <button class="btn" data-act="lock" data-tip="נעול: כל הנוסחים מדפדפים יחד. משוחרר: כל נוסח גולל לבד">נעול</button>
+  <button class="btn" data-act="orig" data-tip="מציג גם את השפה המקורית של כל תרגום">שפת המקור</button>
+  <button class="btn" data-act="bg" data-tip="מחליף בין רקע לילה לרקע קלף">רקע</button>
+  <button class="btn sm" data-act="minus" data-tip="אותיות קטנות יותר">א-</button>
+  <button class="btn sm" data-act="plus" data-tip="אותיות גדולות יותר">א+</button></div>`;
+for (const id of ['dropTools','sheetTools','drawerTools']) $('#'+id).innerHTML = toolsHTML;
+for (const id of ['dropView','sheetView','drawerView']) $('#'+id).innerHTML = viewHTML;
+
+function render(){
+  document.body.className = (S.bg==='klaf'?'klaf':'night') + (S.mark?' mark':'') + (S.orig?' showorig':'');
+  document.body.dataset.l = S.layout;
+  const shown = V.filter(v=>!S.hidden.includes(v.id)), w = innerWidth;
+  const max = w<560?2 : w<900?3 : w<1300?4 : 8;
+  const extra = S.layout!=='a' && S.hidden.length ? 1 : 0;
+  $('#grid').style.setProperty('--cols', Math.max(1, Math.min(max, shown.length+extra)));
+  $('#grid').innerHTML = shown.map(v=>`
+    <section class="col" data-id="${v.id}">
+      <div class="tag">${v.tr?`<b data-tip="${TR_TIP}">תרגום</b>`:''}</div>
+      <div class="head"><button class="name" data-info>${v.name}</button><button class="x" data-x="${v.id}" data-tip="סוגר את הנוסח הזה. אפשר להחזיר אותו בכל רגע" aria-label="סגור">×</button></div>
+      <div class="info">${v.info}</div>
+      <div class="txt" style="font-size:${S.size}px"><span class="vn">ח</span>${v.he}</div>
+      ${v.tr?`<span class="ai" data-tip="${AI_TIP}">תרגום בינה מלאכותית</span>`:''}
+      ${v.orig?`<div class="orig ${v.oc}">${v.orig}</div>`:''}
+    </section>`).join('') +
+    (extra?`<div class="add"><span>להחזיר נוסח</span><div class="row" style="justify-content:center;display:flex;gap:6px;flex-wrap:wrap">${
+      V.filter(v=>S.hidden.includes(v.id)).map(v=>`<button class="chip on" data-chip="${v.id}">+ ${v.name}</button>`).join('')}</div></div>`:'');
+  const chips = V.map(v=>`<button class="chip ${S.hidden.includes(v.id)?'':'on'}" data-chip="${v.id}" data-tip="${S.hidden.includes(v.id)?'להציג':'להסתיר'} את ${v.name}">${v.name}</button>`).join('');
+  for (const id of ['chipsA','chipsB','chipsC']) $('#'+id).innerHTML = chips;
+  $$('[data-layout]').forEach(b=>b.classList.toggle('on', b.dataset.layout===S.layout));
+  $$('[data-act="mark"]').forEach(b=>b.classList.toggle('on', S.mark));
+  $$('[data-act="orig"]').forEach(b=>b.classList.toggle('on', S.orig));
+  $$('[data-act="lock"]').forEach(b=>{b.classList.toggle('on', S.lock); b.textContent = S.lock?'נעול':'משוחרר'});
+  $$('[data-act="bg"]').forEach(b=>b.textContent = S.bg==='klaf'?'רקע: קלף':'רקע: לילה');
+  save();
+}
+function closeAll(){ $$('.sheet.on').forEach(s=>s.classList.remove('on')); $('#shade').classList.remove('on'); }
+
+document.addEventListener('click', e=>{
+  const t = e.target.closest('button');
+  if (!t){ if(!e.target.closest('.sheet')) closeAll(); return; }
+  if (t.dataset.layout){ S.layout=t.dataset.layout; closeAll(); return render(); }
+  if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll();
+    if(!was){ el.classList.add('on'); if(!el.classList.contains('drop')) $('#shade').classList.add('on'); } return; }
+  if (t.dataset.x){ S.hidden.push(t.dataset.x); hideTip(); return render(); }
+  if (t.dataset.chip){ const id=t.dataset.chip, i=S.hidden.indexOf(id); i<0?S.hidden.push(id):S.hidden.splice(i,1); hideTip(); return render(); }
+  if (t.hasAttribute('data-info')){ t.closest('.col').classList.toggle('open'); return; }
+  const a=t.dataset.act;
+  if (a==='mark') S.mark=!S.mark; else if (a==='orig') S.orig=!S.orig; else if (a==='lock') S.lock=!S.lock;
+  else if (a==='bg') S.bg = S.bg==='klaf'?'night':'klaf';
+  else if (a==='plus') S.size=Math.min(34,S.size+2); else if (a==='minus') S.size=Math.max(15,S.size-2);
+  else { if(!e.target.closest('.sheet')) closeAll(); return; }
+  render();
+});
+$('#shade').addEventListener('click', closeAll);
+addEventListener('resize', render);
+
+// explanations: only while the mouse is on the thing, or while a thumb touched it
+const tip = $('#tip'); let tipFor=null;
+function showTip(el){ tipFor=el; tip.textContent=el.dataset.tip; tip.classList.add('on');
+  const r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+  let x=r.left+r.width/2-tw/2; x=Math.max(8,Math.min(innerWidth-tw-8,x));
+  let y=r.bottom+8; if(y+th>innerHeight-8) y=r.top-th-8;
+  tip.style.left=x+'px'; tip.style.top=Math.max(8,y)+'px'; }
+function hideTip(){ tipFor=null; tip.classList.remove('on'); }
+const touch = matchMedia('(hover: none)').matches;
+if (!touch){
+  document.addEventListener('mouseover', e=>{ const el=e.target.closest('[data-tip]'); if(el) showTip(el); else if(tipFor) hideTip(); });
+} else {
+  document.addEventListener('touchstart', e=>{ const el=e.target.closest('[data-tip]'); if(el && el!==tipFor) showTip(el); else hideTip(); }, {passive:true});
+  addEventListener('scroll', hideTip, {passive:true});
+}
+render();
+</script>
+</body>
+</html>
