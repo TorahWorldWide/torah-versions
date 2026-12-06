@@ -66,7 +66,7 @@ body.klaf .dl b{color:#4a3206}
 
 /* the wall: rows of windows one above the other, like a building; no gaps */
 #wall{flex:1;display:flex;flex-direction:column}
-.rowg{display:grid;position:relative;border-bottom:2px solid var(--sep);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.rowg{flex:1 1 auto;display:grid;position:relative;border-bottom:2px solid var(--sep);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 .col{grid-row:1/-1;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0;position:relative;border-inline-end:2px solid var(--sep);padding:0 8px 8px}
 .col[data-tint]{background:color-mix(in srgb,var(--tint) 18%,transparent);color:color-mix(in srgb,var(--tint) 32%,var(--ink))}
 .col:last-of-type{border-inline-end:0}
@@ -326,6 +326,7 @@ function render(){
     const uh = lay.rh[ri]; let hs='';
     if(S.lock) hs = uh ? `height:${uh}px` : fit ? `max-height:${fit}px` : '';
     else hs = `height:${uh || fit || Math.round(innerHeight*.6)}px`;
+    if(hs.startsWith('height')) hs+=';flex:none';
     return `<div class="rowg" data-ri="${ri}" style="grid-template-columns:${row.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' ')};grid-template-rows:max-content max-content repeat(${n},max-content) 1fr;${hs}">`+
     row.map((id,ci)=>{ const v=VM[id], tn=S.tint[id]; return `<section class="col${S.shut.includes(id)?' shut':''}" data-id="${id}"${tn?` data-tint style="--tint:${tn}"`:''}>
       <div class="head"><span class="grip" data-tip="גוררים מכאן כדי להעביר את החלון למקום אחר: ליד חלון אחר או מתחתיו">⠿</span>
