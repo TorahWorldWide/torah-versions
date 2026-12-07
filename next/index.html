@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>נוסחי התורה · ניסיון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&family=Noto+Sans+Syriac&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'ShmulikCLM';src:url('../fonts/ShmulikCLM.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Rubik';src:url('../fonts/Rubik.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo.woff2') format('woff2');font-display:swap}
+:root{--gold:#d4a843;--gold-l:#e8c872;--navy:#0a0e1a;--red:#d81e1e;--mark:#1f9e8f;--hand:#7a6cf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:clip}
+body{font-family:'Heebo',system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+/* the Reader's two backgrounds; the windows are see-through, so the background runs unbroken behind all of them however they are arranged */
+body.night{background:radial-gradient(ellipse at 50% 0%,rgb(8,11,28) 0%,rgb(4,6,15) 55%,rgb(1,2,6) 100%) fixed;color:#f3e9d2;
+  --ink:#f3e9d2;--dim:rgba(243,233,210,.6);--bd:rgba(255,255,255,.15);--bg:rgba(255,255,255,.05);--panel:#0d1222;--line:rgba(212,168,67,.25);--sep:rgba(212,168,67,.7);--torah:'Rubik';--hd:#1a2340;--nm:#f0d488}
+body.klaf{background:#d4c4a0 url('../reader-bg-tile.webp') top center/100% auto repeat-y fixed;color:#000;
+  --ink:#000;--dim:rgba(26,16,8,.62);--bd:rgba(150,110,30,.55);--bg:rgba(212,168,67,.14);--panel:#e4d6b4;--line:rgba(120,90,30,.35);--sep:rgba(74,50,6,.75);--torah:'ShmulikCLM';--hd:#c8ae74;--nm:#231402}
+@media(max-width:640px){body.klaf{background-image:url('../reader-bg-tile-m.webp');background-attachment:scroll}}
+
+.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:6px;
+  padding:7px 12px;min-height:36px;cursor:pointer;transition:filter .2s,background-color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.25)}
+.btn.on{border-color:var(--gold);background:rgba(212,168,67,.22)}
+.btn.sm{padding:4px 9px;min-height:30px;font-size:13px}
+.btn.off{opacity:.38;cursor:default}
+
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:2px solid var(--sep);padding:3px 8px;display:flex;gap:6px;align-items:center}
+.top .btn{min-height:30px;padding:2px 10px;font-size:13.5px}
+.top .sp{flex:1}
+.loc{font-weight:600}
+
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease;background:var(--panel);position:sticky;top:var(--toph,38px);z-index:19}
+.acc>div{overflow:hidden;min-height:0}
+.acc.on{grid-template-rows:1fr;border-bottom:2px solid var(--sep)}
+.acc .in{padding:10px;max-height:62vh;overflow:auto}
+#diffIn{max-height:38vh}
+.arow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.arow:last-child{margin-bottom:0}
+.lbl{font-size:13px;color:var(--gold);min-width:48px;font-weight:600}
+body.klaf .lbl{color:#4a3206}
+.vb{font:inherit;font-size:14px;min-width:36px;height:36px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 4px}
+.vb.in{background:rgba(212,168,67,.28);border-color:var(--gold)}
+.vrow{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:right;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;cursor:pointer;min-height:44px}
+.vrow:last-child{border-bottom:0}
+.vrow .st{flex:none;width:26px;height:26px;border-radius:6px;border:1px solid var(--bd);display:grid;place-items:center;font-size:16px;line-height:1}
+.vrow.on .st{background:rgba(212,168,67,.3);border-color:var(--gold)}
+.vrow .nm{font-weight:700;font-size:15px}
+.vrow .tg{font-size:12px;color:var(--red);font-weight:800}
+.vrow .y{font-size:12px;color:var(--dim);margin-inline-start:auto;text-align:left}
+.dl{font-size:14px;line-height:1.55;padding:7px 2px;border-bottom:1px solid var(--line)}
+.dl:last-child{border-bottom:0}
+.dl b{color:var(--gold)}
+body.klaf .dl b{color:#4a3206}
+.sf{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+.sf:last-child{border-bottom:0}
+.sf h4{margin:0;font-size:16px;font-weight:800;color:var(--nm)}
+.sf .yr{margin-bottom:4px}
+.sf .tx{font-family:var(--torah),'Heebo',serif;font-size:19px;line-height:1.7;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.sf .dimt{color:var(--dim);font-size:12.5px}
+
+/* the wall: rows of windows one above the other, like a building; no gaps */
+#wall{flex:1;display:flex;flex-direction:column}
+.rowg{flex:1 1 auto;display:grid;position:relative;border-bottom:2px solid var(--sep);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.col{grid-row:1/-1;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0;position:relative;border-inline-end:2px solid var(--sep);padding:0 8px 8px}
+.col[data-tint]{background:color-mix(in srgb,var(--tint) 18%,transparent);color:color-mix(in srgb,var(--tint) 32%,var(--ink))}
+.col:last-of-type{border-inline-end:0}
+body.free .rowg{grid-template-rows:minmax(0,1fr)!important;overflow:hidden}
+body.free .col{display:block;overflow-y:auto;grid-row:1}
+/* the title band: seen at a glance, and the handle for moving the window */
+.head{position:sticky;top:0;z-index:3;touch-action:none;display:flex;align-items:center;gap:3px;margin:0 -8px;padding:1px 6px;background:var(--hd);border-bottom:2px solid var(--gold);cursor:grab;user-select:none;-webkit-user-select:none}
+.col[data-tint] .head{background:color-mix(in srgb,var(--tint) 38%,var(--panel))}
+.grip{flex:none;width:18px;text-align:center;font-size:15px;line-height:1;color:var(--nm);opacity:.7;touch-action:none;cursor:grab}
+.name{font:inherit;font-weight:800;font-size:16.5px;line-height:1.2;color:var(--nm);background:none;border:0;padding:5px 0;cursor:pointer;text-align:right;flex:1;min-width:0}
+.x{font:inherit;font-size:15px;line-height:1;width:25px;height:25px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);cursor:pointer;flex:none;padding:0;display:grid;place-items:center}
+.x.tn i{display:block;width:13px;height:13px;border-radius:50%;border:2px solid var(--nm);background:transparent}
+.vn.nd{text-decoration:underline dotted;cursor:help}
+.trb{color:var(--red);font-size:20px;font-weight:800;letter-spacing:.5px;cursor:help;line-height:1.15;display:inline-block}
+.src{font-size:13px;font-weight:600}
+.yr{font-size:12.5px;color:var(--gold);line-height:1.35;margin-top:1px}
+body.klaf .yr{color:#4a3206;font-weight:500}
+.info{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.45;display:none}
+.info b{color:var(--ink);font-weight:600}
+.col.open .info{display:block}
+.col.shut .mi{display:none}
+.meta{border-bottom:1px solid var(--line);padding:3px 0 4px;margin-bottom:4px}
+.col.shut .meta{padding:0;margin-bottom:2px;border-bottom:0}
+.vc{padding:2px 0 6px}
+.txt{font-family:var(--torah),'Heebo',serif;font-size:var(--fs,21px);line-height:1.75;overflow-wrap:anywhere}
+.vn{font-family:'Heebo';font-size:12px;color:var(--gold);margin-inline-end:6px;vertical-align:.25em}
+body.klaf .vn{color:#4a3206}
+.ai{font-size:11.5px;color:var(--dim);cursor:help;display:inline-block;border-bottom:1px dotted var(--dim)}
+.orig{display:none;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-size:calc(var(--fs,21px)*.82);line-height:1.7;color:var(--dim)}
+body.showorig .orig{display:block}
+.ltr{direction:ltr;text-align:left;font-family:'Noto Serif','Noto Sans Ethiopic',serif}
+.syr{font-family:'Noto Sans Syriac',serif}
+.gap{color:var(--dim);cursor:help}
+.none{color:var(--dim);font-family:'Heebo';font-size:13px;cursor:help}
+.scr{font-family:'Heebo';font-size:11px;color:var(--dim);margin-inline-end:5px;cursor:help}
+.uq{opacity:.6;text-decoration:underline dotted;text-underline-offset:5px;cursor:help}
+.uq.u3{opacity:.42}
+.sg{cursor:pointer}
+.sg.u{border-bottom:1px dotted var(--dim)}
+body.mark .d{background:color-mix(in srgb,var(--mark) 38%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--mark) 38%,transparent)}
+body.mark .ds{border-bottom:2px solid color-mix(in srgb,var(--mark) 70%,transparent)}
+.hm{background:color-mix(in srgb,var(--hand) 45%,transparent)!important;border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--hand) 45%,transparent)!important}
+body.mm [data-k]{cursor:pointer}
+
+/* sizes: with a mouse the dividing lines can always be dragged; on a phone gold bars appear in the size mode */
+.hx{position:absolute;top:0;bottom:0;inset-inline-end:-6px;width:10px;z-index:5;cursor:col-resize;touch-action:none}
+.hyw{height:0;position:relative}
+.hy{position:absolute;inset:-6px 0 auto 0;height:10px;z-index:6;cursor:row-resize;touch-action:none}
+@media(hover:none){.hx,.hy{display:none}}
+body.rz .hx{display:block;background:var(--gold);opacity:.85;border-radius:4px;width:14px;inset-inline-end:-8px}
+body.rz .hyw{height:16px}
+body.rz .hy{display:block;inset:1px 20%;height:auto;background:var(--gold);opacity:.85;border-radius:4px}
+#rzbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 10px;background:var(--panel);border-bottom:2px solid var(--sep);font-size:13px}
+body.rz #rzbar{display:flex}
+/* moving a window */
+#ghost{position:fixed;z-index:98;pointer-events:none;display:none;background:var(--hd);color:var(--nm);border:2px solid var(--gold);border-radius:6px;padding:4px 10px;font-weight:800;font-size:14px;transform:translate(-50%,-130%)}
+#drop{position:fixed;z-index:97;pointer-events:none;display:none;background:var(--gold);border-radius:4px;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 14px var(--gold)}
+.col.mvsrc{opacity:.35}
+body.mvg{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.mvg #ghost{display:block}
+
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .22s}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;background:var(--panel);color:var(--ink);border:1px solid var(--line);transition:transform .25s ease;overflow:auto}
+.sheet h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.5px}
+body.klaf .sheet h3{color:#4a3206}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sheet.side{inset:0 0 0 auto;width:min(86vw,330px);padding:18px 14px;transform:translateX(105%)}
+.sheet.on{transform:none}
+
+#tip{position:fixed;z-index:99;max-width:min(340px,90vw);background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.5;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:pre-line}
+#tip.on{opacity:1;visibility:visible}
+#tip.lk{pointer-events:auto;white-space:normal}
+#tip a,#selbar a{color:var(--gold-l);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#tip .tsrc{font-size:17px;line-height:1.6;margin-bottom:3px}
+#tip .tsrc a{text-decoration:none;border-bottom:1px dotted var(--gold-l)}
+#tip .tl{margin-top:6px;padding-top:5px;border-top:1px solid rgba(212,168,67,.3);font-size:13px}
+#selbar{position:fixed;z-index:96;display:none;max-width:min(420px,94vw);background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:13.5px}
+#selbar.on{display:block}
+#selbar .ssrc{font-size:15.5px;line-height:1.55;margin-bottom:7px;max-height:30vh;overflow:auto}
+#selbar .bts{display:flex;gap:6px;flex-wrap:wrap}
+#selbar .btn{color:#f3e9d2;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.07);min-height:30px;padding:3px 9px;font-size:13px}
+#pal{position:fixed;z-index:96;display:none;gap:6px;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:7px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#pal{flex-direction:column;min-width:190px}
+#pal.on{display:flex}
+#pal .btn{text-align:right}
+#pal .tc{display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}
+#pal .tc button{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0;font-size:14px;line-height:1;color:var(--ink);background:transparent}
+/* the word bar: appears only after a word is touched; it opens into the word study */
+#wb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);color:var(--ink);border-top:2px solid var(--gold);display:none;flex-direction:column;max-height:46vh;padding-bottom:env(safe-area-inset-bottom)}
+#wb.on{display:flex}
+#wb .wh{display:flex;align-items:center;gap:8px;padding:5px 10px;min-height:44px}
+#wb .wd{font-family:var(--torah),'Heebo',serif;font-size:21px;font-weight:700;color:var(--nm);flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wb .ws{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#wb .wbody{display:none;overflow:auto;padding:2px 12px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+#wb.open .wbody{display:block}
+#wb details{border-bottom:1px solid var(--line);padding:6px 0}
+#wb summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--gold)}
+body.klaf #wb summary{color:#4a3206}
+#wb .vl{display:flex;gap:10px;padding:4px 0;align-items:baseline}
+#wb .vl i{font-style:normal;font-size:12.5px;color:var(--dim);flex:none;width:112px}
+#wb .vl span{font-family:var(--torah),'Heebo',serif;font-size:18px}
+#wb .vl span.no{font-family:'Heebo';font-size:13px;color:var(--dim)}
+#wb .sw{font-size:19px;line-height:1.7}
+#wb a{color:var(--gold-l);text-underline-offset:3px}
+body.klaf #wb a{color:#4a3206}
+#wb .dimt{font-size:12.5px;color:var(--dim)}
+#wb .acts{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+.sel{outline:2px solid var(--gold);outline-offset:1px;border-radius:3px}
+.same{background:color-mix(in srgb,var(--gold) 34%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 34%,transparent)}
+#wall [data-k]{cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--wbh,0px) + 14px);z-index:99;background:#11172b;color:#f3e9d2;border:1px solid var(--gold);border-radius:8px;padding:8px 14px;font-size:14px;max-width:92vw;text-align:center;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#toast.on{display:block}
+.btn.q{min-width:34px;font-weight:800}
+.accx{padding:0 10px 8px;text-align:left}
+@media(min-width:700px){#wb{max-height:38vh}}
+body.help .top{border-bottom-color:var(--gold)}
+body.help [data-tip]{cursor:help}
+.vrow .lg{font-size:12.5px;color:var(--dim)}
+body.klaf .col[data-tint]{background:color-mix(in srgb,var(--tint) 26%,transparent);color:color-mix(in srgb,var(--tint) 22%,#000)}
+@media(max-width:640px){.name{font-size:14.5px}.x{width:23px;height:23px;font-size:13px}.grip{width:14px}.head{padding:1px 4px;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="night">
+
+<div class="top" id="top">
+  <button class="btn" data-open="drawer" data-tip="כל הכלים וההגדרות, מסודרים בקבוצות">תפריט</button>
+  <button class="btn loc" data-acc="accPlace" id="loc" data-tip="בוחרים פרק ופסוקים: פסוק אחד, כמה פסוקים או פרק שלם"></button>
+  <button class="btn" data-act="prev" data-tip="הפסוקים הקודמים">‹</button>
+  <button class="btn" data-act="next" data-tip="הפסוקים הבאים">›</button>
+  <span class="sp"></span>
+  <button class="btn q" data-act="help" data-tip="מצב עזרה: מדליקים, ואז כל כפתור שנוגעים בו מסביר את עצמו במקום לפעול. נגיעה נוספת כאן מכבה" aria-label="מצב עזרה">?</button>
+</div>
+
+<div class="acc" id="accPlace"><div><div class="in" id="placeIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
+<div class="acc" id="accVers"><div><div class="in" id="versIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
+<div class="acc" id="accDiff"><div><div class="in" id="diffIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
+<div class="acc" id="accSpec"><div><div class="in" id="specIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
+<div id="rzbar">
+  <b data-tip="גוררים את הפסים הזהובים: פס עומד משנה רוחב, פס שוכב משנה גובה. הכול נשמר במכשיר">גודל חלונות</b>
+  <button class="btn sm" data-act="rzreset" data-tip="מחזיר את כל החלונות לגודל ולסדר הרגילים">סידור רגיל</button>
+  <button class="btn sm on" data-act="rz">סיום</button>
+</div>
+
+<div id="wall"></div>
+
+<div class="shade" id="shade"></div>
+<div class="sheet side" id="drawer"></div>
+<div class="sheet side" id="sett"></div>
+<div id="wb"></div>
+<div id="toast"></div>
+<div id="tip"></div>
+<div id="selbar"></div>
+<div id="pal"></div>
+<div id="ghost"></div>
+<div id="drop"></div>
+
+<script>
+const TR_TIP = 'קשה להעביר עברית מקראית לשפה אחרת בלי לאבד משהו, גם כשהשפה עתיקה וקרובה, ולכן תרגום הוא עדות חלשה יותר מנוסח עברי.';
+const AI_TIP = 'העברית כאן היא תרגום של בינה מלאכותית, מילה במילה לפי סדר המקור. נגיעה במילה מראה את מילת המקור שממנה תורגמה.';
+const GAP_TIP = 'כאן המגילה קרועה. לא משלימים מניחוש.';
+// yr = when the manuscript shown here was physically written. info = shown / oldest surviving / composed.
+const V = [
+ {id:'mt', name:'נוסח המסורה', yr:'כתבי יד: המאות 9 עד 11 לספירה',
+  info:['עברית, מקור. הנוסח המקובל (מהדורת מקרא על פי המסורה). אותיות: לפי ספרי התורה של תימן. ניקוד וטעמים: כתב יד לנינגרד, בבדיקה מול שישה כתבי יד קרובים לכתר ארם צובא מהמאות 9 עד 11. פרשיות: לפי רשימת הרמב״ם. מדברים כח 17: הכתר עצמו','מגילת ויקרא מעין גדי, המאות 1 עד 4 לספירה, זהה למסורה באותיות. קרעים ממדבר יהודה: עד 135 לספירה','אין תאריך מוסכם במחקר. ניקוד וטעמים: בעלי המסורה בטבריה, המאות 7 עד 10']},
+ {id:'sp', name:'התורה השומרונית', yr:'כתב יד: בערך 1225 לספירה',
+  info:['עברית, מקור. כתב יד דבלין 751, בערך 1225','כתב יד קיימברידג׳ 1846: היה קיים ב-1149, לפי רישום מכירה שבתוכו. ספר אבישע שבשכם: השומרונים מייחסים אותו לשנה ה-13 לכניסה לארץ. הוא מוזכר לראשונה ב-1346, מורכב מקרעים של 8 או 9 סופרים, והחוקרים מתארכים את חלקו העתיק למאות 11 עד 12','חוקרים: המאות 2 עד 1 לפנה״ס, לפי מגילות דומות מקומראן. יש מאחרים את קביעת הנוסח למאה ה-3 לספירה']},
+ {id:'dss', name:'מגילות קומראן', yr:'בערך 250 לפנה״ס עד 68 לספירה',
+  info:['עברית, מקור, קרעים בלבד. מוצג רק דיו שנקרא בפועל, בלי השלמות של עורכים','אלה כתבי היד העתיקים ביותר של התורה שנמצאו','המגילות עצמן הן העותק: כל אחת נכתבה בין המאה ה-3 לפנה״ס ל-68 לספירה']},
+ {id:'lxx', tr:1, lang:'יוונית', oc:'ltr', name:'תרגום השבעים', yr:'כתבי יד: המאות 4 עד 5 לספירה',
+  info:['יוונית, תרגום מעברית. מהדורת רלפס 1935, מורכבת בעיקר משלושה כתבי יד מהמאות 4 עד 5','קרעי פפירוס של ספר דברים, המאה ה-2 לפנה״ס','בערך 250 לפנה״ס, באלכסנדריה']},
+ {id:'pes', tr:1, lang:'סורית', oc:'syr', name:'פשיטתא', yr:'כתב יד: המאות 6 עד 7 לספירה',
+  info:['סורית, תרגום מעברית. מהדורת ליידן, לפי כתב יד מילאנו מהמאות 6 עד 7','כתב יד לונדון 14425, שנת 464 לספירה לפי חתימת הסופר (בלי ויקרא)','הערכת חוקרים: בערך 150 לספירה, באדסה']},
+ {id:'vul', tr:1, lang:'לטינית', oc:'ltr', name:'וולגטה', yr:'דפוס 1592 · כתב יד שלם: בערך 700',
+  info:['לטינית, תרגום של הירונימוס מעברית. המהדורה הקלמנטינית, דפוס 1592','קודקס אמיאטינוס, בערך שנת 700','390 עד 405 לספירה, ידוע ממכתבי המתרגם']},
+ {id:'onk', tr:1, lang:'ארמית', oc:'', name:'תרגום אונקלוס', yr:'כתבי יד: מהמאות 11 עד 12 לספירה',
+  info:['ארמית, תרגום מעברית. נוסח התאג׳ התימני','כתב יד לונדון 2363, המאות 11 עד 12. כתב יד וטיקן 448: המאה ה-11, ויש מאחרים למאות 12 עד 13','חוקרים: עריכה סופית במאה ה-3 לספירה, ויש מאחרים עד תחילת המאה ה-5']},
+];
+const UNC_TIP = 'אות מסופקת: העורכים שפענחו את המגילה לא בטוחים בקריאה שלה, כי הדיו או העור פגומים כאן.';
+const VM = Object.fromEntries(V.map(v=>[v.id,v]));
+let BOOK='בראשית', CH=4, REF='gen4', IDX=[], loading=false;
+const LQ = {lxx:'ביוונית עתיקה', vul:'בלטינית', pes:'בסורית', onk:'בארמית של תרגום אונקלוס'};
+const TINTS = [['','בלי צבע'],['#e2b714','צהוב'],['#3d7fe0','כחול'],['#8a5a2b','חום'],['#3f9e4d','ירוק'],['#8a5cd6','סגול'],['#17a2a2','טורקיז'],['#e07b1a','כתום']];
+
+// saved on the device, same method as the Reader (localStorage + JSON)
+const KEY = 'torah-versions-settings';
+const S = Object.assign({bg:'night', hidden:[], shut:[], mark:false, orig:false, nik:true, lock:true, size:21,
+  b:'gen', c:4, a:8, z:8, marks:{}, bm:[], tint:{}, lay:{}},
+  (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
+for (const k of ['p','d']){ const l=S.lay[k]||{}; S.lay[k] = {rows:Array.isArray(l.rows)?l.rows:null, wt:l.wt||{}, rh:Array.isArray(l.rh)?l.rh:[]}; }
+const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
+const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const heb = n => { const o='אבגדהוזחט', t='יכלמנסעפצ'; if(n===15)return 'טו'; if(n===16)return 'טז'; return (n>=10?t[Math.floor(n/10)-1]:'')+(n%10?o[n%10-1]:''); };
+const dev = () => innerWidth<700 ? 'p' : 'd';
+const L = () => S.lay[dev()];
+const touch = matchMedia('(hover: none)').matches;
+let D=null, TR={}, SF=[], N=26, pend=null, rz=false, mm=false;
+
+$('#drawer').innerHTML = `<h3>כלים</h3><div class="row">
+  <button class="btn" data-act="mark" data-tip="צובע כל מקום שבו הנוסחים שונים זה מזה. קו דק: רק כתיב שונה">מרקר אוטומטי</button>
+  <button class="btn" data-act="mm" data-tip="מדליקים, ואז כל נגיעה במילה מסמנת אותה. נשמר במכשיר שלכם">מרקר ידני</button>
+  <button class="btn" data-acc="accDiff" data-tip="רשימה קצרה: מה שונה בין הנוסחים בפסוקים שעל המסך">הבדלים</button>
+  <button class="btn" data-acc="accSpec" data-tip="כתבים עתיקים מיוחדים שאינם אחד משבעת הנוסחים">ממצאים מיוחדים</button></div>
+  <h3>שלי</h3><div class="row">
+  <button class="btn" data-act="bm" data-tip="שומר את המקום הזה כדי לחזור אליו">סימנייה</button>
+  <button class="btn" data-acc="accPlace" data-tip="רשימת המקומות ששמרתם">הסימניות שלי</button></div>
+  <h3>נוסחים</h3><div class="row">
+  <button class="btn" data-acc="accVers" data-tip="בוחרים אילו נוסחים מוצגים. ליד כל שם כתובה השפה שלו">בחירת נוסחים</button></div>
+  <h3>עוד</h3><div class="row">
+  <button class="btn" data-open="sett" data-tip="חלון אחד לכל ההגדרות: רקע, גודל אותיות, שפת המקור, ניקוד וחלונות">הגדרות</button></div>`;
+$('#sett').innerHTML = `<h3>תצוגה</h3><div class="row">
+  <button class="btn" data-act="bg" data-tip="מחליף בין רקע לילה לרקע קלף">רקע</button>
+  <button class="btn sm" data-act="minus" data-tip="אותיות קטנות יותר">א-</button>
+  <button class="btn sm" data-act="plus" data-tip="אותיות גדולות יותר">א+</button>
+  <button class="btn" data-act="orig" data-tip="מציג גם את השפה המקורית של כל תרגום">שפת המקור</button>
+  <button class="btn" data-act="nik" data-tip="ניקוד בעברית של התרגומים, כדי שיהיה ברור לאיזו מילה התכוון המתרגם">ניקוד בתרגום</button></div>
+  <h3>חלונות</h3><div class="row">
+  <button class="btn" data-act="lock" data-tip="נעול: כל הנוסחים גוללים יחד. משוחרר: כל נוסח גולל לבד">נעול</button>
+  <button class="btn" data-act="foldall" data-tip="מסתיר או מציג את השנה ואת סוג הנוסח בכל החלונות יחד">פרטי הנוסחים</button>
+  <button class="btn" data-act="rz" data-tip="משנים רוחב וגובה של כל חלון בגרירת פסים זהובים. נשמר במכשיר">גודל חלונות</button>
+  <button class="btn" data-act="rzreset" data-tip="מחזיר את כל החלונות לגודל ולסדר הרגילים">סידור רגיל</button></div>`;
+
+const strip = t => t.normalize('NFD').replace(/[־׀׃]/g,' ').replace(/[֑-ׇ]/g,'').replace(/[.:,]/g,' ');
+const words = t => strip(t).split(/\s+/).filter(Boolean);
+const skel = w => w.replace(/[וי]/g,'');
+function lcs(a,b){ const m=a.length,n=b.length,t=Array.from({length:m+1},()=>new Uint16Array(n+1));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const A=new Array(m).fill(-1),B=new Array(n).fill(-1);let i=0,j=0;
+  while(i<m&&j<n){ if(a[i]===b[j]){A[i]=j;B[j]=i;i++;j++} else if(t[i+1][j]>=t[i][j+1])i++; else j++; }
+  return [A,B]; }
+// per-word class for x ('' same, 'ds' spelling only, 'd' different) and for the Masoretic side
+function cmp(mtW, xW){ const [A,B]=lcs(mtW,xW); const cx=xW.map(()=>''), cm=mtW.map(()=>'');
+  const freeM = mtW.map((w,i)=>A[i]<0?i:-1).filter(i=>i>=0);
+  xW.forEach((w,j)=>{ if(B[j]>=0) return; const k=freeM.findIndex(i=>skel(mtW[i])===skel(w));
+    if(k>=0){ cx[j]='ds'; cm[freeM[k]]='ds'; freeM.splice(k,1); } else cx[j]='d'; });
+  freeM.forEach(i=>cm[i]='d'); return [cx,cm]; }
+
+const clean = w => w.replace(/[.,;:·፡።()\[\]«»]/g,' ').replace(/\s+/g,' ').trim();
+const gUrl = (id,w) => 'https://www.google.com/search?q='+encodeURIComponent(`מה פירוש ${clean(w)} ${LQ[id]||'במקרא'}`);
+const dUrl = (id,w) => { const c=clean(w).split(' ')[0]; if(!c) return '';
+  if(id==='lxx') return 'https://www.perseus.tufts.edu/hopper/morph?la=greek&l='+encodeURIComponent(c);
+  if(id==='vul') return 'https://www.perseus.tufts.edu/hopper/morph?la=la&l='+encodeURIComponent(c.toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ë/g,'e'));
+  return ''; };
+
+function hk(k){ return S.marks[k] ? ' hm' : ''; }
+function hebWords(id, vi, raw, cls, tipFor){
+  return raw.split(/\s+/).filter(Boolean).map((w,i)=>{ const k=`${REF}:${vi+1}:${id}:${i}`, c=cls&&cls[i]||'';
+    return `<span class="w ${c}${hk(k)}" data-k="${k}"${c&&tipFor?` data-tip="${esc(tipFor(c))}"`:''}>${esc(w)}</span>`; }).join(' ');
+}
+function verseHTML(v, vi){
+  const id=v.id, nd=(D.numdiff||[]).includes(id);
+  const vn=`<span class="vn${nd?' nd':''}"${nd?` data-tip="בפרק הזה ${v.name} מחלק את הפסוקים אחרת מהמסורה. הטקסט מוצג לפי המספור שלו, ולכן הפסוק המקביל עשוי להיות פסוק אחד או יותר לפני או אחרי"`:''}>${heb(vi+1)}</span>`;
+  if (id==='mt'){ const raw=D.mt[vi]; const [,cm]=cmp(words(raw), words(D.sp[vi]||''));
+    const parts=raw.split(/\s+/); let wi=0; const out=parts.map((p,i)=>{ const n=words(p).length; const cs=cm.slice(wi,wi+n); wi+=n;
+      const c=cs.includes('d')?'d':cs.includes('ds')?'ds':''; const k=`${REF}:${vi+1}:mt:${i}`;
+      return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'בשומרוני המילה הזאת שונה או חסרה':'בשומרוני: כתיב שונה'}"`:''}>${esc(p)}</span>`; }).join(' ');
+    return `<div class="txt">${vn}${out}</div>`; }
+  if (id==='sp'){ const raw=D.sp[vi]||''; const [cx]=cmp(words(D.mt[vi]), words(raw));
+    return `<div class="txt">${vn}${hebWords(id,vi,strip(raw),cx,c=>c==='d'?'במסורה המילה הזאת שונה או חסרה':'במסורה: כתיב שונה')}</div>`; }
+  if (id==='dss'){ const ls=D.dss[vi]||[];
+    if(!ls.length) return `<div class="txt">${vn}<span class="none" data-tip="הפסוק הזה לא שרד באף מגילה">לא שרד</span></div>`;
+    const mtW=words(D.mt[vi]);
+    return `<div class="txt">${vn}${ls.map(l=>`<span class="scr" data-tip="שם המגילה שבה שרד הקטע">${esc(l.scroll)}</span>`+
+      l.text.split(' ').map((w,i)=>{ if(w==='…') return `<span class="gap" data-tip="${GAP_TIP}">· · ·</span>`;
+        const k=`${REF}:${vi+1}:dss:${l.scroll}:${i}`, pl=w.replace(/\d/g,''); const whole=!pl.includes('·') && pl.length>1;
+        const c = whole ? (mtW.includes(pl)?'':(mtW.some(m=>skel(m)===skel(pl))?'ds':'d')) : '';
+        // a digit after a letter = the editors' degree of doubt about that letter
+        const inner = w.replace(/(.)(\d)|(·)|(.)/gu, (m,ch,dg,gp,pl1)=> ch ? `<span class="uq${dg>=3?' u3':''}" data-tip="${UNC_TIP}${UNC_DEG[dg]?'\n'+UNC_DEG[dg]:''}">${ch}</span>` : gp ? `<span class="gap" data-tip="${GAP_TIP}">·</span>` : pl1);
+        return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'במסורה אין מילה כזאת בפסוק':'במסורה: כתיב שונה'}"`:''}>${inner}</span>`; }).join(' ')).join('<br>')}</div>`; }
+  const o=(D[id]||[])[vi]||'', t=TR[id]&&TR[id][vi];
+  const orig=`<div class="orig ${v.oc}">${esc(o)}</div>`;
+  if(!t && !o) return `<div class="txt">${vn}<span class="none" data-tip="במקור של הנוסח הזה אין טקסט תחת מספר הפסוק הזה. ייתכן שהפסוק חסר בנוסח, וייתכן שהוא מופיע בו במקום אחר או במספר אחר">אין במספר הזה</span></div>`;
+  if(!t) return `<div class="txt">${vn}<span class="none" data-tip="התרגום העברי של הפסוק הזה עוד לא מוכן">העברית בהכנה</span></div><div class="orig ${v.oc}" style="display:block">${esc(o)}</div>`;
+  const notes={}; (t.notes||[]).forEach(n=>notes[n.i]=n.note);
+  return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`;
+    return `<span class="sg ${n?(u?'u':'d'):''}${hk(k)}" data-k="${k}" data-lg="${id}" data-src="${esc(s[0])}"${n?` data-note="${esc(n)}"`:''}>${esc(S.nik&&s[2]||s[1])}</span>`; }).join(' ')}</div>${orig}`;
+}
+const UNC_DEG = {1:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 2:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 3:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.', 4:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.'};
+
+// rows of windows. Until the user moves something the rows are made automatically; after that the user's own arrangement is kept
+function getRows(){ const lay=L(), shown=V.map(v=>v.id).filter(id=>!S.hidden.includes(id));
+  const per = innerWidth<560?2 : innerWidth<900?3 : 4;
+  if(!lay.rows){ const rows=[]; for(let i=0;i<shown.length;i+=per) rows.push(shown.slice(i,i+per)); return rows; }
+  const seen=new Set(); const rows = lay.rows.map(r=>r.filter(id=>shown.includes(id) && !seen.has(id) && seen.add(id))).filter(r=>r.length);
+  for(const id of shown) if(!seen.has(id)){ const last=rows[rows.length-1]; if(last && last.length<per) last.push(id); else rows.push([id]); }
+  return rows; }
+
+function render(){
+  const keep = $('.rowg') ? $$('.rowg').map(r=>r.scrollTop) : [];
+  document.body.className = (S.bg==='klaf'?'klaf':'night') + (S.mark?' mark':'') + (S.orig?' showorig':'') + (S.lock?'':' free') + (rz?' rz':'') + (mm?' mm':'') + (help?' help':'');
+  document.documentElement.style.setProperty('--toph', $('#top').offsetHeight+'px');
+  const rows = getRows(), a=S.a, z=S.z, n=z-a+1, lay=L();
+  const avail = innerHeight - $('#top').offsetHeight - (rz?44:0);
+  const desk = dev()==='d', defW = Math.max(110, Math.round(avail/Math.max(1,rows.length)));
+  $('#loc').textContent = `${BOOK} ${heb(CH)}׳ · ` + (a===1&&z===N ? 'כל הפרק' : a===z ? `${heb(a)}׳` : `${heb(a)}׳ עד ${heb(z)}׳`);
+  $('#wall').style.setProperty('--fs', S.size+'px');
+  $('#wall').innerHTML = !D ? '' : rows.map((row,ri)=>{
+    const uh = lay.rh[ri]; let hs='';
+    if(desk) hs = `flex:${uh||defW} 1 0;min-height:110px`;   // computer: the rows always share exactly one screen
+    else { hs = S.lock ? (uh ? `height:${uh}px` : '') : `height:${uh || Math.round(innerHeight*.6)}px`; if(hs) hs+=';flex:1 0 auto'; }
+    return `<div class="rowg" data-ri="${ri}" style="grid-template-columns:${row.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' ')};grid-template-rows:max-content max-content repeat(${n},max-content) 1fr;${hs}">`+
+    row.map((id,ci)=>{ const v=VM[id], tn=S.tint[id]; return `<section class="col${S.shut.includes(id)?' shut':''}" data-id="${id}"${tn?` data-tint style="--tint:${tn}"`:''}>
+      <div class="head"><span class="grip" data-tip="גוררים מכאן כדי להעביר את החלון למקום אחר: ליד חלון אחר או מתחתיו">⠿</span>
+        <button class="name" data-info data-tip="לחיצה פותחת פירוט: מה מוצג, מה הכתב העתיק ביותר ומתי חובר. גרירה מעבירה את החלון">${v.name}</button>
+        <button class="x" data-tn="${id}" data-tip="פעולות על החלון הזה: העתקה, הסתרת הפרטים וצבע" aria-label="פעולות על החלון">⋯</button>
+        <button class="x" data-x="${id}" data-tip="סוגר את הנוסח הזה. מחזירים אותו מהכפתור נוסחים" aria-label="סגור">×</button></div>
+      <div class="meta"><div class="mi">${v.tr?`<b class="trb" data-tip="${TR_TIP}">תרגום</b>`:'<span class="src">מקור עברי</span>'}
+        <div class="yr">${v.yr}</div>${v.tr?`<span class="ai" data-tip="${AI_TIP}">עברית: בינה מלאכותית</span>`:''}
+        <div class="info"><b>מוצג כאן:</b> ${v.info[0]}<br><b>העתיק ששרד:</b> ${v.info[1]}<br><b>חובר:</b> ${v.info[2]}</div></div></div>
+      ${Array.from({length:n},(_,i)=>`<div class="vc">${verseHTML(v,a-1+i)}</div>`).join('')}
+      ${ci<row.length-1?`<div class="hx" data-hx="${id}" data-nx="${row[ci+1]}"></div>`:''}
+    </section>`; }).join('') + `</div>` + (desk && ri===rows.length-1 ? '' : `<div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`); }).join('');
+  fitWall();
+  $$('.rowg').forEach((r,i)=>{ if(keep[i]) r.scrollTop=keep[i]; });
+  $('#versIn').innerHTML = V.map(v=>{ const on=!S.hidden.includes(v.id);
+    return `<button class="vrow${on?' on':''}" data-chip="${v.id}" data-tip="${on?'מוצג עכשיו. לחיצה מסתירה':'לחיצה מוסיפה אותו ליד הנוסחים הפתוחים'}"><span class="st">${on?'✓':'+'}</span><span class="nm">${v.name}</span><span class="lg">${v.lang||'עברית'}</span>${v.tr?'<span class="tg">תרגום</span>':''}<span class="y">${v.yr}</span></button>`; }).join('');
+  $('#placeIn').innerHTML = `<div class="arow"><span class="lbl">ספר</span>${IDX.map(b=>`<button class="btn sm${b.key===S.b?' on':''}" data-bk="${b.key}">${b.name}</button>`).join('')}</div>
+    <div class="arow"><span class="lbl">פרק</span>${((IDX.find(b=>b.key===S.b)||{}).ch||[]).map((_,i)=>`<button class="vb${i+1===S.c?' in':''}" data-ch="${i+1}">${heb(i+1)}</button>`).join('')}</div>
+    <div class="arow"><span class="lbl" data-tip="נגיעה אחת: פסוק אחד. נגיעה בפסוק נוסף: כל הפסוקים שביניהם">פסוקים</span>${Array.from({length:N},(_,i)=>`<button class="vb${i+1>=a&&i+1<=z?' in':''}" data-v="${i+1}">${heb(i+1)}</button>`).join('')}
+      <button class="btn sm${a===1&&z===N?' on':''}" data-act="all" data-tip="מציג את כל הפרק בכל הנוסחים">כל הפרק</button></div>
+    ${S.bm.length?`<div class="arow"><span class="lbl">סימניות</span>${S.bm.map((b,i)=>`<button class="btn sm" data-bm="${i}" data-tip="חוזר למקום ששמרתם">${(IDX.find(x=>x.key===(b.b||'gen'))||{name:'בראשית'}).name} ${heb(b.c||4)}׳, ${heb(b.a)}׳${b.z>b.a?` עד ${heb(b.z)}׳`:''}</button><button class="x" data-bmx="${i}" data-tip="מוחק את הסימנייה">×</button>`).join('')}</div>`:''}`;
+  $('#diffIn').innerHTML = D ? diffList(a,z) : '';
+  $('#specIn').innerHTML = SF.length ? SF.map(f=>`<div class="sf"><h4>${esc(f.name)}</h4><div class="yr">${esc(f.yr)}</div><div>${esc(f.what)}</div>
+    ${(f.texts||[]).map(t=>`<div class="tx">${t.label?`<div class="dimt">${esc(t.label)}</div>`:''}${esc(t.text).replace(/\n/g,'<br>')}</div>`).join('')}
+    <div>${esc(f.cmp||'')}</div><div class="dimt">${esc(f.src||'')}</div></div>`).join('') : '<div class="dl">בהכנה.</div>';
+  const shown = rows.flat();
+  $$('[data-act="help"]').forEach(b=>b.classList.toggle('on', help));
+  if(SELK){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===SELK); w ? pickWord(w, true) : closeWord(); }
+  $$('[data-act="mark"]').forEach(b=>b.classList.toggle('on', S.mark));
+  $$('[data-act="mm"]').forEach(b=>b.classList.toggle('on', mm));
+  $$('[data-act="orig"]').forEach(b=>b.classList.toggle('on', S.orig));
+  $$('[data-act="nik"]').forEach(b=>b.classList.toggle('on', S.nik));
+  $$('[data-act="foldall"]').forEach(b=>b.classList.toggle('on', !shown.every(id=>S.shut.includes(id))));
+  $$('.sheet [data-act="rz"]').forEach(b=>b.classList.toggle('on', rz));
+  $$('[data-act="bm"]').forEach(b=>b.classList.toggle('on', S.bm.some(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===a&&x.z===z)));
+  $$('[data-act="lock"]').forEach(b=>{b.classList.toggle('on', S.lock); b.textContent = S.lock?'נעול':'משוחרר'});
+  $$('[data-act="bg"]').forEach(b=>b.textContent = S.bg==='klaf'?'רקע: קלף':'רקע: לילה');
+  $$('[data-acc]').forEach(b=>b.classList.toggle('on', $('#'+b.dataset.acc).classList.contains('on')));
+  save();
+}
+function diffList(a,z){ const out=[];
+  for(let vi=a-1; vi<z; vi++){ const mtW=words(D.mt[vi]), spW=words(D.sp[vi]||''); const [cx,cm]=cmp(mtW,spW);
+    const add=spW.filter((w,i)=>cx[i]==='d'), mis=mtW.filter((w,i)=>cm[i]==='d');
+    if(add.length||mis.length) out.push(`<div class="dl"><b>${heb(vi+1)}׳ · התורה השומרונית:</b> ${add.length?`בשומרוני: ${esc(add.join(' '))}`:''}${add.length&&mis.length?' · ':''}${mis.length?`במסורה: ${esc(mis.join(' '))}`:''}</div>`);
+    for(const v of V) if(v.tr && TR[v.id] && TR[v.id][vi]) for(const n of (TR[v.id][vi].notes||[])) if(!n.note.startsWith('לא ודאי'))
+      out.push(`<div class="dl"><b>${heb(vi+1)}׳ · ${v.name}:</b> ${esc(n.note)}</div>`); }
+  return out.join('') || '<div class="dl">בפסוקים האלה לא נמצא הבדל של משמעות. הבדלי כתיב מסומנים במרקר האוטומטי.</div>'; }
+
+function closeAll(){ $$('.sheet.on').forEach(s=>s.classList.remove('on')); $('#shade').classList.remove('on'); $('#pal').classList.remove('on'); }
+function closeAcc(except){ $$('.acc.on').forEach(s=>{ if(s.id!==except) s.classList.remove('on') }); pend=null; }
+function go(a,z){ S.a=Math.max(1,Math.min(N,a)); S.z=Math.max(S.a,Math.min(N,z)); }
+function planMove(id,t,z){ const rows=getRows().map(r=>r.filter(x=>x!==id)); const ri=rows.findIndex(r=>r.includes(t)); if(ri<0) return null; const ci=rows[ri].indexOf(t);
+  if(z==='b') rows.splice(ri+1,0,[id]); else if(z==='a') rows.splice(ri,0,[id]); else rows[ri].splice(z==='r'?ci:ci+1,0,id);   // right-to-left page: the first in a row is the rightmost
+  const out=rows.filter(r=>r.length); return JSON.stringify(out)===JSON.stringify(getRows()) ? null : out; }
+function moveWin(id,t,z){ const rows=planMove(id,t,z); if(!rows) return; const lay=L(); lay.rows=rows; lay.rh=[]; }
+
+let noClick=false, selCtx=null;
+let tT; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>e.classList.remove('on'), 3200); }
+function copyText(t){ const ok=()=>toast('הועתק'), no=()=>toast('ההעתקה לא הצליחה');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no(); }
+const place = () => `${BOOK} ${heb(CH)}׳` + (S.a===1&&S.z===N ? '' : S.a===S.z ? `, ${heb(S.a)}׳` : `, ${heb(S.a)}׳ עד ${heb(S.z)}׳`);
+// the text of the verses on the screen from one window: its name, the place, and the exact original text
+function copyVerses(id, withHeb){ const v=VM[id], out=[`${v.name}${v.tr?' ('+v.lang+')':''} · ${place()}`];
+  for(let vi=S.a-1; vi<S.z; vi++){ let o;
+    if(id==='dss') o=(D.dss[vi]||[]).map(l=>`[${l.scroll}] `+l.text.replace(/\d/g,'')).join(' / ') || 'לא שרד';
+    else o=(D[id]||[])[vi] || 'אין במספר הזה';
+    out.push(`${heb(vi+1)} ${o}`);
+    if(withHeb){ const t=TR[id]&&TR[id][vi]; if(t) out.push('   '+t.seg.map(s=>s[1]).join(' ')); } }
+  if(withHeb) out.push('העברית: תרגום של בינה מלאכותית');
+  copyText(out.join('\n')); }
+
+// the word bar. It shows the touched word; "חקר המילה" opens it into the study of that word
+let SELK=null;
+const bareW = t => words(t.replace(/\d/g,'')).filter(x=>!/[·…]/.test(x));
+function fitWall(){ const wb=$('#wb'), h=wb.classList.contains('on')?wb.offsetHeight:0, desk=dev()==='d';
+  document.documentElement.style.setProperty('--wbh', h+'px');
+  $('#wall').style.height = desk ? (innerHeight - $('#top').offsetHeight - (rz?44:0) - h)+'px' : '';
+  document.body.style.paddingBottom = desk ? '' : h+'px'; }
+function closeWord(){ SELK=null; $('#wb').classList.remove('on','open'); $$('#wall .sel,#wall .same').forEach(x=>x.classList.remove('sel','same')); fitWall(); }
+function pickWord(w, again){ const p=w.dataset.k.split(':'), vn=p[1], id=p[2], v=VM[id], mine=bareW(w.textContent);
+  SELK=w.dataset.k; $$('#wall .sel,#wall .same').forEach(x=>x.classList.remove('sel','same')); w.classList.add('sel');
+  let rows='';
+  for(const col of $$('#wall .col')){ const oid=col.dataset.id; if(oid===id) continue;
+    const sp=$$('[data-k]',col).filter(x=>x.dataset.k.split(':')[1]===vn);
+    const hit=sp.filter(x=>{ const ws=bareW(x.textContent); return mine.some(m=>ws.includes(m)); });
+    const near=hit.length?[]:sp.filter(x=>{ const ws=bareW(x.textContent); return mine.some(m=>m.length>1 && ws.some(y=>skel(y)===skel(m))); });
+    [...hit,...near].forEach(x=>x.classList.add('same'));
+    const txt = !sp.length ? '<span class="no">אין כאן טקסט עברי לפסוק הזה</span>' : hit.length ? `<span>${esc(hit.map(x=>x.textContent.replace(/\d/g,'')).join(' · '))}</span>`
+      : near.length ? `<span>${esc(near.map(x=>x.textContent.replace(/\d/g,'')).join(' · '))} <span class="no">(כתיב שונה)</span></span>` : '<span class="no">המילה הזאת לא נמצאת כאן</span>';
+    rows+=`<div class="vl"><i>${VM[oid].name}</i>${txt}</div>`; }
+  const src=w.dataset.src||'', note=w.dataset.note||'', tipEl=w.dataset.tip||'';
+  const sws=src.split(/\s+/).filter(x=>clean(x)), du=src?dUrl(id,src):'';
+  const sub = v.name + (src?` · ${v.lang}: ${src}`:'') + (tipEl?` · ${tipEl}`:'') + (note?` · ${note}`:'');
+  const wb=$('#wb'), open=wb.classList.contains('open');
+  wb.innerHTML = `<div class="wh"><span class="wd">${esc(w.textContent.replace(/\d/g,''))}</span><span class="ws${v.oc==='syr'?' syr':''}">${esc(sub)}</span>
+    <button class="btn sm" data-act="wopen" data-tip="פותח את חקר המילה: אותה מילה בשאר הנוסחים, מילת המקור, העתקה וסימון">${open?'סגירת החקר':'חקר המילה'}</button>
+    <button class="x" data-act="wclose" data-tip="סוגר את פס המילה" aria-label="סגור">×</button></div>
+    <div class="wbody">
+    <details open><summary>אותה מילה בשאר הנוסחים, ${BOOK} ${heb(CH)}׳ ${heb(+vn)}׳</summary>${rows||'<div class="dimt">אין עוד נוסחים פתוחים.</div>'}
+      <div class="dimt">ההשוואה היא לפי אותיות המילה, בפסוק הזה ובנוסחים הפתוחים בלבד.</div></details>
+    ${src?`<details open><summary>מילת המקור, ${v.lang}</summary><div class="sw ${v.oc}">${sws.map(x=>`<a href="${gUrl(id,x)}" target="_blank" rel="noopener">${esc(x)}</a>`).join(' ')}</div>
+      ${note?`<div>${esc(note)}</div>`:''}<div class="dimt">נגיעה במילה מחפשת את פירושה בגוגל.${du?` <a href="${du}" target="_blank" rel="noopener">ניתוח המילה באתר פרסאוס</a>`:''} העברית היא תרגום של בינה מלאכותית.</div></details>`:''}
+    ${!src&&tipEl?`<details open><summary>הבדל</summary><div>${esc(tipEl)}</div></details>`:''}
+    <div class="acts"><button class="btn sm" data-act="wcopy" data-tip="מעתיק את המילה עם שם הנוסח והמקום">העתקה</button>
+      <button class="btn sm${S.marks[SELK]?' on':''}" data-act="wmark" data-tip="מסמן את המילה הזאת במרקר שלכם. נשמר במכשיר">סימון במרקר</button></div></div>`;
+  wb.classList.add('on'); hideTip(); fitWall(); }
+function copyWord(){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===SELK); if(!w) return; const p=SELK.split(':'), v=VM[p[2]];
+  copyText(`${w.textContent.replace(/\d/g,'')}${w.dataset.src?' ('+v.lang+': '+w.dataset.src+')':''} · ${v.name} · ${BOOK} ${heb(CH)}׳ ${heb(+p[1])}׳`); }
+let help=false;
+document.addEventListener('click', e=>{
+  if (noClick) return;
+  if (mm){ const w=e.target.closest('#wall [data-k]'); if(w){ const k=w.dataset.k; S.marks[k]?delete S.marks[k]:S.marks[k]=1; w.classList.toggle('hm'); save(); return; } }
+  const t = e.target.closest('button');
+  if (!t){
+    // a touch on a word puts it in the word bar at the bottom
+    const w=e.target.closest('#wall [data-k]');
+    if(w && getSelection().isCollapsed){ closeAll(); return pickWord(w); }
+    if(e.target.closest('#wb')) return;
+    if(!e.target.closest('.sheet')) closeAll(); return; }
+  if (t.classList.contains('off')) return;
+  if (t.dataset.sel) return selAct(t.dataset.sel);
+  if (t.dataset.tc!==undefined){ const id=$('#pal').dataset.id; t.dataset.tc ? S.tint[id]=t.dataset.tc : delete S.tint[id]; closeAll(); return render(); }
+  if (t.dataset.tn){ const pal=$('#pal'), was=pal.classList.contains('on') && pal.dataset.id===t.dataset.tn; closeAll(); hideTip(); if(was) return;
+    const pid=t.dataset.tn, pv=VM[pid]; pal.dataset.id=pid;
+    pal.innerHTML = `<button class="btn sm" data-cp="o" data-tip="מעתיק את הפסוקים שעל המסך מהחלון הזה, עם שם הנוסח והמקום">${pv.tr?'העתקה: '+pv.lang:'העתקת הפסוקים'}</button>`+
+      (pv.tr&&TR[pid]?`<button class="btn sm" data-cp="h" data-tip="מעתיק את שפת המקור ומתחתיה את התרגום העברי">העתקה: ${pv.lang} ועברית</button>`:'')+
+      `<button class="btn sm" data-fold="${pid}" data-tip="מסתיר או מציג את השנה ואת סוג הנוסח">${S.shut.includes(pid)?'הצגת הפרטים':'הסתרת הפרטים'}</button>`+
+      `<div class="tc">`+TINTS.map(([c,nm])=>`<button data-tc="${c}" data-tip="צבע החלון: ${nm}" style="${c?`background:${c}`:''}">${c?'':'×'}</button>`).join('')+`</div>`; pal.classList.add('on');
+    const r=t.getBoundingClientRect(), w=pal.offsetWidth; pal.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px'; pal.style.top=(r.bottom+6)+'px'; return; }
+  if (t.dataset.cp){ const id=$('#pal').dataset.id; closeAll(); return copyVerses(id, t.dataset.cp==='h'); }
+  if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll(); if(!was){ el.classList.add('on'); $('#shade').classList.add('on'); } return; }
+  if (t.dataset.acc){ const el=$('#'+t.dataset.acc), was=el.classList.contains('on'); closeAll(); closeAcc(); el.classList.toggle('on', !was); return render(); }
+  if (t.dataset.v){ const v=+t.dataset.v; if(pend!==null && v!==pend){ go(Math.min(pend,v), Math.max(pend,v)); pend=null; } else { go(v,v); pend=v; } return render(); }
+  if (t.dataset.bm){ const b=S.bm[+t.dataset.bm]; closeAcc(); return load(b.b||'gen', b.c||4, b.a, b.z); }
+  if (t.dataset.bk){ pend=null; return load(t.dataset.bk, 1); }
+  if (t.dataset.ch){ pend=null; return load(S.b, +t.dataset.ch); }
+  if (t.dataset.bmx){ S.bm.splice(+t.dataset.bmx,1); return render(); }
+  if (t.dataset.fold){ const id=t.dataset.fold, i=S.shut.indexOf(id); i<0?S.shut.push(id):S.shut.splice(i,1); hideTip(); closeAll(); return render(); }
+  if (t.dataset.x){ S.hidden.push(t.dataset.x); hideTip(); return render(); }
+  if (t.dataset.chip){ const id=t.dataset.chip, i=S.hidden.indexOf(id); i<0 ? S.hidden.push(id) : S.hidden.splice(i,1); hideTip(); return render(); }
+  if (t.hasAttribute('data-info')){ t.closest('.col').classList.toggle('open'); return; }
+  const a=t.dataset.act, len=S.z-S.a+1;
+  if (a==='mark') S.mark=!S.mark; else if (a==='orig') S.orig=!S.orig; else if (a==='lock') S.lock=!S.lock; else if (a==='nik') S.nik=!S.nik;
+  else if (a==='mm'){ mm=!mm; closeAll(); }
+  else if (a==='help'){ help=!help; hideTip(); toast(help?'מצב עזרה פועל. כל כפתור שנוגעים בו מסביר את עצמו. נגיעה ב-? מכבה.':'מצב עזרה כבוי.'); }
+  else if (a==='wopen'){ $('#wb').classList.toggle('open'); t.textContent = $('#wb').classList.contains('open')?'סגירת החקר':'חקר המילה'; return fitWall(); }
+  else if (a==='wclose') return closeWord();
+  else if (a==='accx') closeAcc();
+  else if (a==='wcopy') return copyWord();
+  else if (a==='wmark'){ if(SELK){ S.marks[SELK]?delete S.marks[SELK]:S.marks[SELK]=1; } }
+  else if (a==='rz'){ rz=!rz; closeAll(); }
+  else if (a==='foldall'){ const sh=getRows().flat(); S.shut = sh.every(id=>S.shut.includes(id)) ? [] : V.map(v=>v.id); }
+  else if (a==='bm'){ const i=S.bm.findIndex(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===S.a&&x.z===S.z); i<0?S.bm.push({b:S.b,c:S.c,a:S.a,z:S.z}):S.bm.splice(i,1); }
+  else if (a==='all'){ go(1,N); pend=null; }
+  else if (a==='prev'){ if(S.a>1) go(Math.max(1,S.a-len), Math.max(1,S.a-len)+len-1); else { const whole=S.z===N, w=step(-1); if(w) return load(w[0], w[1], whole?1:'end', whole?999:len); } }
+  else if (a==='next'){ if(S.z<N){ const na=Math.min(N-len+1,S.a+len); go(na, na+len-1); } else { const whole=S.a===1, w=step(1); if(w) return load(w[0], w[1], 1, whole?999:len); } }
+  else if (a==='rzreset'){ S.lay[dev()]={rows:null,wt:{},rh:[]}; }
+  else if (a==='bg') S.bg = S.bg==='klaf'?'night':'klaf';
+  else if (a==='plus') S.size=Math.min(34,S.size+2); else if (a==='minus') S.size=Math.max(15,S.size-2);
+  else { if(!e.target.closest('.sheet')) closeAll(); return; }
+  render();
+});
+$('#shade').addEventListener('click', closeAll);
+let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(render,120); });
+
+// locked: the rows of the building scroll together
+let syncing=false;
+$('#wall').addEventListener('scroll', e=>{ const r=e.target; if(!S.lock||syncing||!r.classList||!r.classList.contains('rowg')) return;
+  const m=r.scrollHeight-r.clientHeight; if(m<=0) return; const f=r.scrollTop/m; syncing=true;
+  $$('.rowg').forEach(o=>{ if(o!==r){ const mo=o.scrollHeight-o.clientHeight; if(mo>0) o.scrollTop=f*mo; } });
+  requestAnimationFrame(()=>syncing=false); }, true);
+
+// dragging: the dividing lines change sizes; the title band moves a window to another place
+let drag=null, mv=null; const ghost=$('#ghost'), drop=$('#drop');
+document.addEventListener('pointerdown', e=>{ const hx=e.target.closest('.hx'), hy=e.target.closest('.hy');
+  if(hx||hy){ e.preventDefault(); e.target.setPointerCapture(e.pointerId);
+    if(hx){ const c1=hx.closest('.col'), c2=c1.nextElementSibling, lay=L();
+      drag={t:'x', x:e.clientX, row:c1.parentElement, a:hx.dataset.hx, b:hx.dataset.nx, pa:c1.offsetWidth, pb:c2.offsetWidth, tot:(lay.wt[hx.dataset.hx]||1)+(lay.wt[hx.dataset.nx]||1)}; }
+    else { const rs=$$('.rowg'), ri=+hy.dataset.hy, row=rs[ri], nx=rs[ri+1];
+      if(dev()==='d' && nx){ L().rh = rs.map(r=>r.offsetHeight); drag={t:'y2', y:e.clientY, ri, row, nx, ha:row.offsetHeight, hb:nx.offsetHeight}; }
+      else drag={t:'y', y:e.clientY, row, ri, h:row.offsetHeight}; }
+    return; }
+  const h=e.target.closest('.head'); if(!h || e.button || e.target.closest('.x')) return;
+  mv={id:h.parentElement.dataset.id, x:e.clientX, y:e.clientY, on:false, t:null}; });
+document.addEventListener('pointermove', e=>{ const lay=L();
+  if(drag){
+    if(drag.t==='x'){ const dx=drag.x-e.clientX, sum=drag.pa+drag.pb, na=Math.max(96,Math.min(sum-96,drag.pa+dx));   // right-to-left: pulling left widens the first one
+      lay.wt[drag.a]=+(drag.tot*na/sum).toFixed(3); lay.wt[drag.b]=+(drag.tot-lay.wt[drag.a]).toFixed(3);
+      const ids=$$('.col',drag.row).map(c=>c.dataset.id); drag.row.style.gridTemplateColumns=ids.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' '); }
+    else if(drag.t==='y2'){ const sum=drag.ha+drag.hb, na = sum<220 ? drag.ha : Math.round(Math.max(110, Math.min(sum-110, drag.ha+(e.clientY-drag.y))));   // the line between two rows: one grows, the other shrinks
+      lay.rh[drag.ri]=na; lay.rh[drag.ri+1]=sum-na; drag.row.style.flex=`${na} 1 0`; drag.nx.style.flex=`${sum-na} 1 0`; }
+    else { const h=Math.max(110, drag.h+(e.clientY-drag.y)); lay.rh[drag.ri]=Math.round(h); drag.row.style.maxHeight='none'; drag.row.style.height=h+'px'; }
+    return; }
+  if(!mv) return;
+  if(!mv.on){ if(Math.hypot(e.clientX-mv.x, e.clientY-mv.y)<8) return; mv.on=true; document.body.classList.add('mvg'); ghost.textContent=VM[mv.id].name; const sc=$(`.col[data-id="${mv.id}"]`); if(sc) sc.classList.add('mvsrc'); hideTip(); getSelection().removeAllRanges(); }
+  ghost.style.left=e.clientX+'px'; ghost.style.top=e.clientY+'px';
+  // where it would land: worked out from the positions of the windows, so the mark never flickers
+  mv.t=null; let box=null; const rs=$$('.rowg'); let row=null, bd=1e9;
+  for(const r of rs){ const q=r.getBoundingClientRect(), d = e.clientY<q.top ? q.top-e.clientY : e.clientY>q.bottom ? e.clientY-q.bottom : 0; if(d<bd){ bd=d; row=r; } }
+  if(row){ const rr=row.getBoundingClientRect(), top=Math.max(rr.top,$('#top').offsetHeight), bot=Math.min(rr.bottom,innerHeight), fy=(e.clientY-top)/Math.max(1,bot-top);
+    const cols=$$('.col',row); let col=cols[0], cd=1e9;
+    for(const c of cols){ const q=c.getBoundingClientRect(), d = e.clientX<q.left ? q.left-e.clientX : e.clientX>q.right ? e.clientX-q.right : 0; if(d<cd){ cd=d; col=c; } }
+    const r=col.getBoundingClientRect(), tid=col.dataset.id;
+    const z = fy>.75 ? 'b' : (fy<.12 && row===rs[0]) ? 'a' : (e.clientX-r.left)/r.width<.5 ? 'l' : 'r';
+    const t = tid!==mv.id ? tid : (z==='b'||z==='a') ? (cols.find(c=>c.dataset.id!==mv.id)||{dataset:{}}).dataset.id : null;
+    if(t && planMove(mv.id,t,z)){ mv.t=t; mv.z=z;
+      box = z==='b' ? [rr.left, bot-4, rr.width, 8] : z==='a' ? [rr.left, top-4, rr.width, 8] : [(z==='l'?r.left:r.right)-4, top, 8, bot-top]; } }
+  if(box) Object.assign(drop.style, {display:'block', left:box[0]+'px', top:box[1]+'px', width:box[2]+'px', height:box[3]+'px'}); else drop.style.display='none'; });
+function endDrag(){ if(drag){ drag=null; render(); }
+  if(mv){ if(mv.on){ noClick=true; setTimeout(()=>noClick=false, 60); document.body.classList.remove('mvg'); drop.style.display='none'; if(mv.t){ moveWin(mv.id, mv.t, mv.z); } mv=null; render(); } mv=null; } }
+document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', endDrag);
+
+// explanations: only while the mouse is on the thing, or while a thumb touched it.
+// the little window of a translated word has links, so it stays while the mouse is inside it
+const tip = $('#tip'); let tipFor=null, tipT=0;
+function showTip(el){ clearTimeout(tipT); tipFor=el;
+  if(el.dataset.src){ const id=el.dataset.lg, v=VM[id], ws=el.dataset.src.split(/\s+/).filter(w=>clean(w)), du=dUrl(id, el.dataset.src);
+    tip.innerHTML = `<div class="tsrc ${v.oc==='syr'?'syr':''}"><b>${v.lang}:</b> ${ws.map(w=>`<a href="${gUrl(id,w)}" target="_blank" rel="noopener">${esc(w)}</a>`).join(' ')}</div>`+
+      (el.dataset.note?`<div>${esc(el.dataset.note)}</div>`:'')+
+      `<div class="tl"><a href="${gUrl(id, el.dataset.src)}" target="_blank" rel="noopener">חיפוש בגוגל</a>${du?` · <a href="${du}" target="_blank" rel="noopener">מילון</a>`:''}</div>`;
+    tip.classList.add('lk');
+  } else { tip.textContent=el.dataset.tip; tip.classList.remove('lk'); }
+  tip.classList.add('on');
+  const r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+  let x=r.left+r.width/2-tw/2; x=Math.max(8,Math.min(innerWidth-tw-8,x));
+  let y=r.bottom+6; if(y+th>innerHeight-8) y=r.top-th-6;
+  tip.style.left=x+'px'; tip.style.top=Math.max(8,y)+'px'; }
+function hideTip(){ clearTimeout(tipT); tipFor=null; tip.classList.remove('on'); }
+if (!touch){
+  document.addEventListener('mouseover', e=>{ if(mv&&mv.on) return;
+    if(e.target.closest('#tip')){ clearTimeout(tipT); return; }
+    const el=e.target.closest('[data-tip]');
+    if(el){ if(el!==tipFor) showTip(el); else clearTimeout(tipT); }
+    else if(tipFor){ clearTimeout(tipT); tipT=setTimeout(hideTip, tip.classList.contains('lk')?400:40); } });
+} else {
+  // thumb: a word or a label explains itself on a touch; a button explains itself only when the thumb rests on it,
+  // and then letting go does not press it
+  let hold=null, held=false;
+  document.addEventListener('touchstart', e=>{ if(e.target.closest('#tip')) return;
+    const el=e.target.closest('[data-tip]'); clearTimeout(hold); held=false;
+    if(!el || el.closest('#wall [data-k]') || help){ hideTip(); return; }
+    if(el.closest('button')||el.classList.contains('grip')){ hideTip(); hold=setTimeout(()=>{ held=true; showTip(el); }, 420); }
+    else if(el!==tipFor) showTip(el); else hideTip(); }, {passive:true});
+  document.addEventListener('touchmove', ()=>clearTimeout(hold), {passive:true});
+  document.addEventListener('touchend', ()=>{ clearTimeout(hold); if(held) setTimeout(hideTip, 1800); }, {passive:true});
+  document.addEventListener('click', e=>{ if(held){ held=false; e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener('scroll', e=>{ if(e.target!==tip) hideTip(); }, {passive:true, capture:true});
+}
+
+// marking a sentence with the mouse or the thumb opens a small bar of actions for it
+const selbar=$('#selbar');
+function selCheck(){ const sel=getSelection(); if(!sel.rangeCount || sel.isCollapsed || (mv&&mv.on)){ selbar.classList.remove('on'); selCtx=null; return; }
+  const r=sel.getRangeAt(0), nd=r.commonAncestorContainer, col=(nd.nodeType===1?nd:nd.parentElement).closest('#wall .col');
+  if(!col){ selbar.classList.remove('on'); selCtx=null; return; }
+  const id=col.dataset.id, v=VM[id], sp=$$('[data-k]',col).filter(x=>r.intersectsNode(x)); if(!sp.length){ selbar.classList.remove('on'); return; }
+  const src = v.tr ? sp.map(x=>x.dataset.src).join(' ') : '';
+  selCtx={id, keys:sp.map(x=>x.dataset.k), heb:sp.map(x=>x.textContent).join(' '), src};
+  const gt = id==='lxx'?'el' : id==='vul'?'la' : '';
+  selbar.innerHTML = (src?`<div class="ssrc ${v.oc}">${esc(src)}</div>`:'') + `<div class="bts">
+    <button class="btn" data-sel="copy" data-tip="מעתיק את מה שסימנתם${src?', יחד עם לשון המקור':''}">העתקה</button>
+    <button class="btn" data-sel="google" data-tip="מחפש את המשפט בגוגל">גוגל</button>
+    ${gt?`<button class="btn" data-sel="gt" data-tip="פותח את לשון המקור בגוגל תרגום, להשוואה">גוגל תרגום</button>`:''}
+    <button class="btn" data-sel="mark" data-tip="מסמן את המילים האלה במרקר הידני. נשמר במכשיר">סימון במרקר</button></div>`;
+  selbar.classList.add('on'); hideTip();
+  const b=r.getBoundingClientRect(), w=selbar.offsetWidth, h=selbar.offsetHeight;
+  let y=b.bottom+8; if(y+h>innerHeight-8) y=Math.max(8,b.top-h-8);
+  selbar.style.left=Math.max(6,Math.min(innerWidth-w-6,b.left+b.width/2-w/2))+'px'; selbar.style.top=y+'px'; }
+function selAct(a){ const c=selCtx; if(!c) return;
+  if(a==='copy'){ navigator.clipboard && navigator.clipboard.writeText(c.src ? c.heb+'\n'+c.src : c.heb); }
+  else if(a==='google') window.open(c.src ? gUrl(c.id,c.src) : 'https://www.google.com/search?q='+encodeURIComponent(c.heb), '_blank', 'noopener');
+  else if(a==='gt') window.open(`https://translate.google.com/?sl=${c.id==='lxx'?'el':'la'}&tl=iw&op=translate&text=`+encodeURIComponent(clean(c.src)), '_blank', 'noopener');
+  else if(a==='mark'){ const all=c.keys.every(k=>S.marks[k]); c.keys.forEach(k=>all?delete S.marks[k]:S.marks[k]=1); getSelection().removeAllRanges(); selbar.classList.remove('on'); render(); return; }
+  getSelection().removeAllRanges(); selbar.classList.remove('on'); }
+selbar.addEventListener('mousedown', e=>e.preventDefault());
+let st; document.addEventListener('selectionchange', ()=>{ clearTimeout(st); st=setTimeout(selCheck, touch?450:180); });
+
+// help mode: a touch on any button explains it and does nothing else
+document.addEventListener('click', e=>{ if(!help) return; const el=e.target.closest('[data-tip]'); if(!el || el.dataset.act==='help') return;
+  e.preventDefault(); e.stopPropagation(); showTip(el); }, true);
+
+render();
+// the chapter before / after this one, also across books
+function step(d){ const bi=IDX.findIndex(b=>b.key===S.b); if(bi<0) return null; let c=S.c+d, i=bi;
+  if(c<1){ i--; if(i<0) return null; c=IDX[i].ch.length; } else if(c>IDX[i].ch.length){ i++; if(i>=IDX.length) return null; c=1; }
+  return [IDX[i].key, c]; }
+// loads one chapter: the originals, and the Hebrew of the translations where it is ready
+function load(bk, ch, a, z){ if(loading) return; loading=true;
+  const j=(u,dflt)=>fetch(u).then(r=>r.ok?r.json():dflt).catch(()=>dflt);
+  return Promise.all([j(`../data/${bk}/${ch}.json`,null), (((IDX.find(x=>x.key===bk)||{}).tr||[]).includes(ch) ? j(`../data/${bk}/${ch}_tr.json`,{}) : {})]).then(([d,t])=>{ loading=false;
+    if(!d) return;
+    D=d; TR=t||{}; N=d.n||d.mt.length; S.b=bk; S.c=ch; CH=ch; REF=bk+ch; BOOK=(IDX.find(x=>x.key===bk)||{name:''}).name;
+    if(a==='end'){ const len=Math.min(N, z||1); go(N-len+1, N); } else if(a) go(a, z||a); else go(1, N);
+    render(); $$('.rowg').forEach(r=>r.scrollTop=0); scrollTo(0,0); }); }
+Promise.all([fetch('../data/index.json').then(r=>r.json()), fetch('../data/special.json').then(r=>r.ok?r.json():[]).catch(()=>[])])
+  .then(([ix,sf])=>{ IDX=ix; SF=sf; const bk=IDX.find(b=>b.key===S.b)?S.b:'gen', ch=Math.max(1, Math.min(S.c||1, IDX.find(b=>b.key===bk).ch.length)); return load(bk, ch, S.a, S.z); });
+</script>
+</body>
+</html>
