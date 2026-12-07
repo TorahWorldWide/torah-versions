@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>נוסחי התורה · שלושה ציורים</title>
+<style>
+@font-face{font-family:'Rubik';src:url('../fonts/Rubik.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo.woff2') format('woff2');font-display:swap}
+:root{--gold:#d4a843;--red:#d81e1e;--ink:#f3e9d2;--dim:rgba(243,233,210,.6);--bd:rgba(255,255,255,.15);--bg:rgba(255,255,255,.05);--panel:#0d1222;--line:rgba(212,168,67,.25);--sep:rgba(212,168,67,.7);--hd:#1a2340;--nm:#f0d488;--mark:#1f9e8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,rgb(8,11,28) 0%,rgb(4,6,15) 55%,rgb(1,2,6) 100%) fixed;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.btn{font-size:14px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 11px;min-height:34px;white-space:nowrap}
+.btn.on{border-color:var(--gold);background:rgba(212,168,67,.22)}
+
+/* which sketch */
+.pick{display:flex;gap:0;background:#000;border-bottom:1px solid var(--line);flex:none}
+.pick button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:7px 2px;font-size:13px;color:var(--dim)}
+.pick button.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:700}
+
+.top{flex:none;background:var(--panel);border-bottom:2px solid var(--sep);padding:4px 8px;display:flex;gap:6px;align-items:center}
+.top .sp{flex:1}
+.loc{font-weight:600}
+.q{width:34px;padding:0;font-weight:800;border-radius:50%}
+body.help .q{background:var(--gold);color:#000;border-color:var(--gold)}
+
+.wall{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0;overflow:hidden}
+@media(min-width:900px){.wall{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}}
+.col{border-inline-start:2px solid var(--sep);border-bottom:2px solid var(--sep);display:flex;flex-direction:column;min-height:0;position:relative}
+.hd{background:var(--hd);border-bottom:2px solid var(--sep);display:flex;align-items:center;gap:4px;padding:4px 8px}
+.hd .nm{font-weight:800;color:var(--nm);font-size:15px;flex:1;line-height:1.15}
+.hd button{background:var(--bg);border:1px solid var(--bd);border-radius:5px;width:28px;height:26px;padding:0;font-size:14px;line-height:1}
+.meta{padding:4px 10px 0;font-size:12px;color:var(--gold)}
+.meta b{color:var(--red);font-size:16px;font-weight:900;display:block}
+.meta span{color:var(--ink);font-weight:600;display:block}
+.tx{padding:6px 10px;font-family:'Rubik';font-size:19px;line-height:1.75;overflow:auto;flex:1}
+.tx .n{font-size:11px;color:var(--gold);margin-inline-end:5px;font-family:'Heebo'}
+.w{cursor:pointer;border-radius:4px;padding:0 1px}
+.w.sel{background:rgba(212,168,67,.35);outline:1px solid var(--gold)}
+.w.same{background:rgba(31,158,143,.35)}
+.w.d1{border-bottom:2px solid var(--mark)}
+.w.d2{background:rgba(31,158,143,.28)}
+.cm{position:absolute;top:36px;inset-inline-end:6px;background:var(--panel);border:1px solid var(--gold);border-radius:8px;z-index:9;display:none;min-width:150px;box-shadow:0 8px 24px #000}
+.cm.on{display:block}
+.cm button{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:14px}
+.cm button:last-child{border-bottom:0}
+
+/* word bar that grows into the study panel */
+.wb{flex:none;background:var(--panel);border-top:2px solid var(--sep);display:none}
+.wb.on{display:block}
+.wb .row{display:flex;align-items:center;gap:10px;padding:7px 12px;min-height:44px}
+.wb .wd{font-family:'Rubik';font-size:20px;font-weight:600;color:var(--nm)}
+.wb .src{font-size:13px;color:var(--dim);flex:1}
+.wb .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}
+.wb.open .more{grid-template-rows:1fr}
+.wb .more>div{overflow:hidden;min-height:0}
+.wb .in{padding:0 12px 10px;max-height:30vh;overflow:auto;font-size:14px;line-height:1.5}
+.wb h4{margin:8px 0 3px;font-size:12px;color:var(--gold);font-weight:700}
+.wb .vl{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.wb .vl i{font-style:normal;color:var(--dim);min-width:92px;font-size:12.5px}
+.wb .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+
+/* sheets and drawers */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:none}
+.shade.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(82vw,330px);background:var(--panel);border-inline-end:2px solid var(--sep);z-index:31;transform:translateX(105%);transition:transform .25s;padding:14px;overflow:auto}
+.drawer.on{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--gold);border-radius:14px 14px 0 0;z-index:31;transform:translateY(105%);transition:transform .25s;padding:14px 14px 22px;max-height:70vh;overflow:auto}
+.sheet.on{transform:none}
+.grp{font-size:13px;color:var(--gold);font-weight:700;margin:12px 0 7px}
+.grp:first-child{margin-top:0}
+.bts{display:flex;flex-wrap:wrap;gap:7px}
+.inp{width:100%;font:inherit;font-size:16px;background:#060914;color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:9px}
+.sug{color:var(--dim);font-size:14px;border-bottom:1px solid var(--line);padding:7px 2px}
+
+/* sketch B: thumb bar */
+.tabs{flex:none;display:none;background:var(--panel);border-top:2px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;padding:9px 2px 10px;font-size:13.5px;font-weight:600}
+.tabs button+button{border-inline-start:1px solid var(--line)}
+body.B .tabs{display:flex}
+/* sketch C: one round button + board of tiles */
+.fab{position:fixed;bottom:16px;inset-inline-start:14px;width:54px;height:54px;border-radius:50%;background:var(--gold);color:#0a0e1a;border:0;font-weight:900;font-size:13px;z-index:25;display:none;box-shadow:0 6px 18px #000}
+body.C .fab{display:block}
+body.C.wopen .fab{bottom:calc(16px + var(--wbh,56px))}
+.board{position:fixed;inset:0;background:#060914;z-index:31;display:none;padding:18px 14px;overflow:auto}
+.board.on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:520px;margin:0 auto}
+.tile{aspect-ratio:1.15;background:var(--bg);border:1px solid var(--bd);border-radius:10px;font-size:14.5px;font-weight:600;padding:4px;line-height:1.25}
+.tile small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:3px}
+.board .cl{display:block;margin:14px auto 0}
+.note{font-size:12px;color:var(--dim);text-align:center;margin-top:10px}
+
+.onlyA,.onlyB,.onlyC{display:none!important}
+body.A .onlyA,body.B .onlyB,body.C .onlyC{display:revert!important}
+.toast{position:fixed;left:12px;right:12px;top:92px;background:#f0d488;color:#0a0e1a;border-radius:10px;padding:11px 14px;font-size:14.5px;font-weight:600;line-height:1.45;z-index:50;display:none;box-shadow:0 8px 26px #000}
+.toast.on{display:block}
+</style>
+</head>
+<body class="A">
+<div class="pick"><button data-k="A" class="on">א׳ · סרגל למעלה</button><button data-k="B">ב׳ · סרגל לאגודל</button><button data-k="C">ג׳ · מסך נקי</button></div>
+
+<div class="top">
+  <button class="btn onlyA" data-open="drawer" data-h="פותח את כל הכלים וההגדרות, מסודרים בקבוצות.">תפריט</button>
+  <button class="btn loc" data-open="place" data-h="בוחרים חומש, פרק ופסוק בקוביות. שלוש נגיעות לכל מקום בתורה.">בראשית ד׳ · ח׳</button>
+  <button class="btn" data-h="הפסוק הקודם.">›</button><button class="btn" data-h="הפסוק הבא.">‹</button>
+  <span class="sp"></span>
+  <button class="btn onlyA" data-open="search" data-h="מחפש מילה או משפט בכל שבעת הנוסחים.">חיפוש</button>
+  <button class="btn q" id="q" data-h="מצב עזרה: כל כפתור שנוגעים בו מסביר את עצמו במקום לפעול. נגיעה נוספת כאן מחזירה למצב רגיל.">?</button>
+</div>
+
+<div class="wall" id="wall"></div>
+
+<div class="wb" id="wb">
+  <div class="row"><span class="wd" id="wbw"></span><span class="src" id="wbs"></span><button class="btn" id="wbo" data-h="פותח את חקר המילה: המילה בכל הנוסחים, פירוש קצר, העתקה ודיווח.">חקר המילה ▴</button><button class="btn" id="wbx" data-h="סוגר את פס המילה.">×</button></div>
+  <div class="more"><div><div class="in">
+    <h4>אותה מילה בכל הנוסחים</h4><div id="wbv"></div>
+    <h4>פירוש קצר</h4><div id="wbd"></div>
+    <div class="acts"><button class="btn" data-h="מעתיק את המילה עם שם הנוסח והמקום.">העתק</button><button class="btn" data-h="כותבים מה לא נכון בתרגום של המילה הזאת, וזה מגיע לתומר.">דיווח על טעות</button></div>
+  </div></div></div>
+</div>
+
+<div class="tabs">
+  <button data-open="search" data-h="מחפש מילה או משפט בכל שבעת הנוסחים.">חיפוש</button>
+  <button data-open="vers" data-h="בוחרים אילו נוסחים מוצגים. ליד כל שם כתובה השפה שלו.">נוסחים</button>
+  <button data-open="mine" data-h="כל מה ששמרת: סימניות, סימונים, סידורי חלונות וקישור למסך.">שלי</button>
+  <button data-open="tools" data-h="מרקר, הבדלים, ממצאים מיוחדים והגדרות.">כלים</button>
+</div>
+<button class="fab" data-open="board" data-h="פותח לוח אחד עם כל הכפתורים. אפשר לסדר אותו לפי הטעם.">לוח</button>
+
+<div class="shade" id="shade"></div>
+
+<div class="drawer" id="drawer">
+  <div class="grp">כלים</div><div class="bts"><button class="btn" data-h="צובע אוטומטית כל הבדל בין הנוסחים. שלושה סימנים: מילה שונה, מילה שנוספה, מילה שחסרה.">הבדלים</button><button class="btn" data-h="מסמנים מילים בעצמך בצבע.">מרקר</button><button class="btn" data-h="ממצאים מיוחדים: מגילת עין גדי, כתף הינום, קטעים חשודים כזיוף.">ממצאים מיוחדים</button></div>
+  <div class="grp">שלי</div><div class="bts"><button class="btn" data-h="כל הסימניות והסימונים שלך במקום אחד.">שלי</button><button class="btn" data-h="שומרים סידור חלונות בשם, וחוזרים אליו בנגיעה.">סידורים</button><button class="btn" data-h="מעתיק קישור שפותח את האתר בדיוק כמו המסך שלך עכשיו: חלונות, מקום והדגשות.">קישור למסך</button></div>
+  <div class="grp">נוסחים</div><div class="bts"><button class="btn" data-open="vers" data-h="בוחרים אילו נוסחים מוצגים. ליד כל שם כתובה השפה שלו.">בחירת נוסחים</button><button class="btn" data-h="דף לכל נוסח: איך תיארכו אותו, מה נמצא, וקישורים למחקרים.">על הנוסחים</button></div>
+  <div class="grp">עוד</div><div class="bts"><button class="btn" data-open="sett" data-h="חלון אחד לכל ההגדרות: רקע כהה או בהיר, גודל אותיות, שפת המקור, ניקוד, סדר הכפתורים.">הגדרות</button></div>
+</div>
+
+<div class="sheet" id="search"><input class="inp" placeholder="מילה או משפט"><div class="bts" style="margin-bottom:8px"><button class="btn on" data-h="מחפש את המילים ברצף, בדיוק כמו שנכתבו.">רצף מדויק</button><button class="btn" data-h="מחפש את המילים גם כשהן רק קרובות זו לזו.">מילים קרובות</button><button class="btn" data-h="מגביל את החיפוש לחומש או לפרק אחד.">כל התורה ▾</button></div><div class="sug">נלכה השדה · התורה השומרונית, בראשית ד׳ ח׳</div><div class="sug">נלכה אל הבקעה · פשיטתא, בראשית ד׳ ח׳</div><div class="sug">נעברה אל השדה · תרגום השבעים, בראשית ד׳ ח׳</div></div>
+
+<div class="sheet" id="vers"><div class="grp">נוסחים</div><div id="vl"></div></div>
+<div class="sheet" id="mine"><div class="bts"><button class="btn" data-h="כל הסימניות והסימונים שלך במקום אחד.">סימניות וסימונים</button><button class="btn" data-h="שומרים סידור חלונות בשם, וחוזרים אליו בנגיעה.">סידורים שמורים</button><button class="btn" data-h="מעתיק קישור שפותח את האתר בדיוק כמו המסך שלך עכשיו.">קישור למסך</button></div></div>
+<div class="sheet" id="tools"><div class="bts"><button class="btn" data-h="צובע אוטומטית כל הבדל בין הנוסחים.">הבדלים</button><button class="btn" data-h="מסמנים מילים בעצמך בצבע.">מרקר</button><button class="btn" data-h="מגילת עין גדי, כתף הינום, קטעים חשודים כזיוף.">ממצאים מיוחדים</button><button class="btn" data-h="דף לכל נוסח: איך תיארכו אותו ומה נמצא.">על הנוסחים</button><button class="btn" data-open="sett" data-h="חלון אחד לכל ההגדרות.">הגדרות</button></div></div>
+<div class="sheet" id="sett"><div class="grp">הגדרות</div><div class="bts"><button class="btn on" data-h="רקע כהה.">כהה</button><button class="btn" data-h="רקע בהיר, קלף.">בהיר</button><button class="btn" data-h="מקטין אותיות.">א-</button><button class="btn" data-h="מגדיל אותיות.">א+</button><button class="btn" data-h="מציג את התרגומים בשפת המקור שלהם: יוונית, ארמית, סורית, לטינית.">שפת המקור</button><button class="btn on" data-h="ניקוד בעברית של התרגומים.">ניקוד בתרגום</button><button class="btn" data-h="כל החלונות נגללים יחד, או כל אחד לבד.">נעול</button><button class="btn" data-h="בוחרים אילו כפתורים מוצגים ובאיזה סדר.">סדר הכפתורים</button><button class="btn" data-h="מפעיל שוב את הסיור הקצר של הביקור הראשון.">סיור</button></div></div>
+<div class="sheet" id="place"><div class="grp">חומש</div><div class="bts"><button class="btn on">בראשית</button><button class="btn">שמות</button><button class="btn">ויקרא</button><button class="btn">במדבר</button><button class="btn">דברים</button></div><div class="grp">פרק</div><div class="bts"><button class="btn">א</button><button class="btn">ב</button><button class="btn">ג</button><button class="btn on">ד</button><button class="btn">ה</button><button class="btn">ו</button><button class="btn">ז</button><button class="btn">ח</button><button class="btn">ט</button><button class="btn">י</button></div><div class="grp">פסוק</div><div class="bts"><button class="btn">ו</button><button class="btn">ז</button><button class="btn on">ח</button><button class="btn">ט</button><button class="btn">י</button></div></div>
+
+<div class="board" id="board"><div class="tiles">
+  <button class="tile" data-open="search" data-h="מחפש מילה או משפט בכל שבעת הנוסחים.">חיפוש</button>
+  <button class="tile" data-open="vers" data-h="בוחרים אילו נוסחים מוצגים.">נוסחים</button>
+  <button class="tile" data-open="mine" data-h="סימניות, סימונים, סידורים וקישור למסך.">שלי</button>
+  <button class="tile" data-h="צובע אוטומטית כל הבדל בין הנוסחים.">הבדלים</button>
+  <button class="tile" data-h="מסמנים מילים בעצמך בצבע.">מרקר</button>
+  <button class="tile" data-h="שומרים סידור חלונות בשם.">סידורים</button>
+  <button class="tile" data-h="מעתיק קישור שפותח את האתר בדיוק כמו המסך שלך.">קישור למסך</button>
+  <button class="tile" data-h="מגילת עין גדי, כתף הינום, קטעים חשודים כזיוף.">ממצאים מיוחדים</button>
+  <button class="tile" data-h="דף לכל נוסח: איך תיארכו אותו ומה נמצא.">על הנוסחים</button>
+  <button class="tile" data-open="sett" data-h="חלון אחד לכל ההגדרות.">הגדרות</button>
+</div><div class="note">לחיצה ארוכה על קובייה מזיזה אותה. כך כל אחד מסדר את הלוח לפי הטעם שלו.</div><button class="btn cl" id="bcl">סגור</button></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const V=[
+ {id:'mt',nm:'נוסח המסורה',lang:'עברית',tr:0,yr:'כתבי יד: המאות 9 עד 11 לספירה',w:['וַיֹּאמֶר','קַיִן','אֶל','הֶבֶל','אָחִיו','וַיְהִי','בִּהְיוֹתָם','בַּשָּׂדֶה','וַיָּקׇם','קַיִן','אֶל','הֶבֶל','אָחִיו','וַיַּהַרְגֵהוּ']},
+ {id:'sp',nm:'התורה השומרונית',lang:'עברית',tr:0,yr:'כתב יד: בערך 1225 לספירה',w:['ויאמר','קין','אל','הבל','אחיו','+נלכה','+השדה','ויהי','בהיותם','בשדה','ויקם','קין','אל','הבל','אחיו','ויהרגהו']},
+ {id:'lxx',nm:'תרגום השבעים',lang:'יוונית',tr:1,yr:'כתבי יד: המאות 4 עד 5 לספירה',w:['וַיֹּאמֶר','קַיִן','אֶל','הֶבֶל','אָחִיו','+נַעְבְּרָה','+אֶל','+הַשָּׂדֶה','וַיְהִי','בִּהְיוֹתָם','בַּשָּׂדֶה','וַיָּקׇם','קַיִן','~עַל','הֶבֶל','אָחִיו','וַיַּהַרְגֵהוּ']},
+ {id:'pes',nm:'פשיטתא',lang:'סורית',tr:1,yr:'כתב יד: המאות 6 עד 7 לספירה',w:['וַיֹּאמֶר','קַיִן','אֶל','הֶבֶל','אָחִיו','+נֵלְכָה','+אֶל','+הַבִּקְעָה','וַיְהִי','~כַּאֲשֶׁר','~הֵם','בַּשָּׂדֶה','קָם','קַיִן','~עַל','הֶבֶל','אָחִיו','וַיַּהַרְגֵהוּ']}];
+const wall=document.getElementById('wall');
+wall.innerHTML=V.map(v=>`<div class="col"><div class="hd"><span class="nm" data-h="נגיעה בשם פותחת את הדף על הנוסח: מתי נכתב ואיך יודעים.">${v.nm}</span><button data-cm="${v.id}" data-h="פעולות על החלון הזה: העתקה, צילום כתב היד, צבע, קיפול.">⋯</button><button data-h="סוגר את החלון. מחזירים אותו דרך נוסחים.">×</button></div><div class="cm" id="cm-${v.id}"><button data-h="מעתיק את הפסוק עם שם הנוסח והמקום. לחיצה ארוכה מעתיקה גם את העברית.">העתק פסוק</button><button data-h="פותח את צילום כתב היד של הפסוק הזה, איפה שיש צילום חופשי.">צילום כתב היד</button><button data-h="צובע את החלון בצבע משלו.">צבע</button><button data-h="מקפל את הפרטים שמתחת לשם.">קיפול</button></div><div class="meta">${v.tr?'<b>תרגום</b>':'<span>מקור עברי</span>'}${v.yr}</div><div class="tx"><span class="n">ח</span>${v.w.map(x=>{let c='w';if(x[0]=='+'){c+=' d2';x=x.slice(1)}else if(x[0]=='~'){c+=' d1';x=x.slice(1)}return `<span class="${c}" data-v="${v.id}">${x}</span>`}).join(' ')}</div></div>`).join('');
+document.getElementById('vl').innerHTML=[['נוסח המסורה','עברית'],['התורה השומרונית','עברית'],['מגילות קומראן','עברית'],['תרגום השבעים','יוונית'],['פשיטתא','סורית'],['וולגטה','לטינית'],['תרגום אונקלוס','ארמית']].map(a=>`<div class="sug" style="display:flex;color:var(--ink)"><b style="flex:1">${a[0]}</b><span style="color:var(--gold)">${a[1]}</span></div>`).join('');
+const $=id=>document.getElementById(id), strip=s=>s.replace(/[֑-ׇ]/g,'');
+const SRC={lxx:'יוונית: εἰς τὸ πεδίον',pes:'סורית: ܠܦܩܥܬܐ',mt:'נוסח המסורה',sp:'התורה השומרונית'};
+let help=false,tt;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)}
+function closeAll(){document.querySelectorAll('.drawer,.sheet,.board,.shade,.cm').forEach(e=>e.classList.remove('on'))}
+document.addEventListener('click',e=>{
+  const pk=e.target.closest('.pick button');
+  if(pk){document.body.classList.remove('A','B','C');document.body.classList.add(pk.dataset.k);document.querySelectorAll('.pick button').forEach(b=>b.classList.toggle('on',b==pk));closeAll();return}
+  const b=e.target.closest('[data-h]');
+  if(b&&b.id=='q'){help=!help;document.body.classList.toggle('help',help);toast(help?'מצב עזרה פועל. גע בכל כפתור והוא יסביר את עצמו.':'מצב עזרה כבוי.');return}
+  if(help&&b){e.preventDefault();toast(b.dataset.h);return}
+  if(e.target.id=='shade'||e.target.id=='bcl'){closeAll();return}
+  const w=e.target.closest('.w');
+  if(w){document.querySelectorAll('.w').forEach(x=>x.classList.remove('sel','same'));w.classList.add('sel');const k=strip(w.textContent);
+    let rows='';V.forEach(v=>{const hit=[...document.querySelectorAll(`.w[data-v="${v.id}"]`)].filter(x=>strip(x.textContent)==k);hit.forEach(x=>x!=w&&x.classList.add('same'));rows+=`<div class="vl"><i>${v.nm}</i><span>${hit.length?hit[0].textContent:'אין כאן המילה הזאת'}</span></div>`});
+    $('wbw').textContent=w.textContent;$('wbs').textContent=SRC[w.dataset.v];$('wbv').innerHTML=rows;$('wbd').textContent='כאן יופיע ערך מילון קצר למילה, עם שם המילון שממנו הוא נלקח.';
+    $('wb').classList.add('on');document.body.classList.add('wopen');document.body.style.setProperty('--wbh',$('wb').offsetHeight+'px');return}
+  if(e.target.id=='wbo'){$('wb').classList.toggle('open');return}
+  if(e.target.id=='wbx'){$('wb').classList.remove('on','open');document.body.classList.remove('wopen');document.querySelectorAll('.w').forEach(x=>x.classList.remove('sel','same'));return}
+  const cm=e.target.closest('[data-cm]');
+  if(cm){const m=$('cm-'+cm.dataset.cm),on=m.classList.contains('on');document.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));if(!on)m.classList.add('on');return}
+  const o=e.target.closest('[data-open]');
+  if(o){closeAll();$(o.dataset.open).classList.add('on');if(o.dataset.open!='board')$('shade').classList.add('on');return}
+  if(!e.target.closest('.cm'))document.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));
+});
+</script>
+</body>
+</html>
