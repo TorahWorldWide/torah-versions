@@ -182,6 +182,37 @@ body.klaf #wb a{color:#4a3206}
 #toast.on{display:block}
 .btn.q{min-width:34px;font-weight:800}
 .accx{padding:0 10px 8px;text-align:left}
+/* three kinds of difference against the Masoretic text: changed (.d), added (.da), missing (.mk). Never red */
+body.mark .da{background:color-mix(in srgb,#3f9e4d 42%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,#3f9e4d 42%,transparent)}
+.mk{display:none;font-family:'Heebo';font-size:.7em;font-weight:800;color:#e07b1a;cursor:help;padding:0 2px;vertical-align:.15em}
+body.mark .mk{display:inline}
+body.klaf .mk{color:#9a4a00}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;padding:2px 2px 8px;border-bottom:1px solid var(--line)}
+.lgd span i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:4px}
+#pins{display:flex;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:none}
+#vwbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 10px;background:var(--panel);border-bottom:2px solid var(--gold);font-size:13px}
+body.view #vwbar{display:flex}
+.inp{font:inherit;font-size:16px;width:100%;padding:9px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);margin-bottom:8px}
+.inp::placeholder{color:var(--dim)}
+.sheet.side.wide{width:min(94vw,430px)}
+.sheet .cls{float:left;position:sticky;top:0;z-index:2;width:32px;height:32px;font-size:18px;margin:-6px 0 0 -4px}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sres{display:block;width:100%;font:inherit;text-align:right;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;cursor:pointer}
+.sres .pl{font-size:12.5px;color:var(--gold);font-weight:600}
+body.klaf .sres .pl{color:#4a3206}
+.sres .sn{font-size:15.5px;line-height:1.55}
+.sres .sn b{background:color-mix(in srgb,var(--gold) 38%,transparent);border-radius:3px;font-weight:inherit}
+.sres .sn.ltr{font-size:14px}
+.mrow{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.mrow .btn{flex:1;text-align:right;white-space:normal}
+.mrow .x{flex:none}
+#tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--wbh,0px) + 16px);z-index:95;width:min(92vw,380px);background:#11172b;color:#f3e9d2;border:2px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tour.on{display:block}
+#tour .tb{display:flex;gap:8px;margin-top:10px;align-items:center}
+#tour .tb .btn{color:#f3e9d2;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+#tour .tb i{font-style:normal;font-size:12.5px;opacity:.7;margin-inline-start:auto}
+.tgt{outline:3px solid var(--gold)!important;outline-offset:2px;border-radius:6px;position:relative;z-index:25}
+#wb textarea{font:inherit;font-size:15px;width:100%;min-height:64px;padding:8px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);margin:8px 0 6px}
 @media(min-width:700px){#wb{max-height:38vh}}
 body.help .top{border-bottom-color:var(--gold)}
 body.help [data-tip]{cursor:help}
@@ -198,6 +229,7 @@ body.klaf .col[data-tint]{background:color-mix(in srgb,var(--tint) 26%,transpare
   <button class="btn loc" data-acc="accPlace" id="loc" data-tip="בוחרים פרק ופסוקים: פסוק אחד, כמה פסוקים או פרק שלם"></button>
   <button class="btn" data-act="prev" data-tip="הפסוקים הקודמים">‹</button>
   <button class="btn" data-act="next" data-tip="הפסוקים הבאים">›</button>
+  <span id="pins"></span>
   <span class="sp"></span>
   <button class="btn q" data-act="help" data-tip="מצב עזרה: מדליקים, ואז כל כפתור שנוגעים בו מסביר את עצמו במקום לפעול. נגיעה נוספת כאן מכבה" aria-label="מצב עזרה">?</button>
 </div>
@@ -206,6 +238,8 @@ body.klaf .col[data-tint]{background:color-mix(in srgb,var(--tint) 26%,transpare
 <div class="acc" id="accVers"><div><div class="in" id="versIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
 <div class="acc" id="accDiff"><div><div class="in" id="diffIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
 <div class="acc" id="accSpec"><div><div class="in" id="specIn"></div><div class="accx"><button class="btn sm" data-act="accx" data-tip="סוגר את הרשימה הזאת">סגירה</button></div></div></div>
+<div id="vwbar"><b>זה מסך שמישהו שיתף איתך.</b><span>ההגדרות שלך לא השתנו.</span>
+  <button class="btn sm on" data-act="viewoff" data-tip="סוגר את המסך המשותף וחוזר למסך שלך, כמו שהשארת אותו">חזרה למסך שלי</button></div>
 <div id="rzbar">
   <b data-tip="גוררים את הפסים הזהובים: פס עומד משנה רוחב, פס שוכב משנה גובה. הכול נשמר במכשיר">גודל חלונות</b>
   <button class="btn sm" data-act="rzreset" data-tip="מחזיר את כל החלונות לגודל ולסדר הרגילים">סידור רגיל</button>
@@ -217,6 +251,9 @@ body.klaf .col[data-tint]{background:color-mix(in srgb,var(--tint) 26%,transpare
 <div class="shade" id="shade"></div>
 <div class="sheet side" id="drawer"></div>
 <div class="sheet side" id="sett"></div>
+<div class="sheet side wide" id="srch"></div>
+<div class="sheet side wide" id="mine"></div>
+<div id="tour"></div>
 <div id="wb"></div>
 <div id="toast"></div>
 <div id="tip"></div>
@@ -258,7 +295,26 @@ const S = Object.assign({bg:'night', hidden:[], shut:[], mark:false, orig:false,
   b:'gen', c:4, a:8, z:8, marks:{}, bm:[], tint:{}, lay:{}},
   (()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})());
 for (const k of ['p','d']){ const l=S.lay[k]||{}; S.lay[k] = {rows:Array.isArray(l.rows)?l.rows:null, wt:l.wt||{}, rh:Array.isArray(l.rh)?l.rh:[]}; }
-const save = () => { try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
+let VIEW=false;   // a shared screen is only looked at: nothing of it is saved over the visitor's own settings
+const save = () => { if(VIEW) return; try{localStorage.setItem(KEY, JSON.stringify(S))}catch{} };
+if(!Array.isArray(S.pins)) S.pins=[]; if(!Array.isArray(S.saved)) S.saved=[];
+const MAIL = 'shaked.apps77@gmail.com';   // where reports of translation mistakes go
+// tools that can be pinned to the top bar, in the order the user likes
+const TOOLS = [
+ {id:'search', t:'חיפוש', at:'data-open="srch"', tip:'מחפש מילה או משפט בכל שבעת הנוסחים'},
+ {id:'mark', t:'מרקר אוטומטי', at:'data-act="mark"', tip:'צובע את ההבדלים מול נוסח המסורה: מילה שונה, מילה שנוספה, מילה שחסרה. קו דק: רק כתיב שונה'},
+ {id:'mm', t:'מרקר ידני', at:'data-act="mm"', tip:'מדליקים, ואז כל נגיעה במילה מסמנת אותה. נשמר במכשיר שלכם'},
+ {id:'diff', t:'הבדלים', at:'data-acc="accDiff"', tip:'רשימה קצרה: מה שונה בין הנוסחים בפסוקים שעל המסך'},
+ {id:'vers', t:'נוסחים', at:'data-acc="accVers"', tip:'בוחרים אילו נוסחים מוצגים. ליד כל שם כתובה השפה שלו'},
+ {id:'bm', t:'סימנייה', at:'data-act="bm"', tip:'שומר את המקום הזה כדי לחזור אליו'},
+ {id:'mine', t:'שלי', at:'data-open="mine"', tip:'הסימניות, הסימונים והסידורים השמורים שלכם, וקישור למסך'},
+ {id:'link', t:'קישור למסך', at:'data-act="link"', tip:'מעתיק קישור שפותח את האתר בדיוק כמו המסך שלכם עכשיו: אותם חלונות, אותו מקום ואותם סימונים'},
+ {id:'orig', t:'שפת המקור', at:'data-act="orig"', tip:'מציג גם את השפה המקורית של כל תרגום'},
+ {id:'lock', t:'נעול', at:'data-act="lock"', tip:'נעול: כל הנוסחים גוללים יחד. משוחרר: כל נוסח גולל לבד'},
+ {id:'bg', t:'רקע', at:'data-act="bg"', tip:'מחליף בין רקע לילה לרקע קלף'},
+];
+const TM = Object.fromEntries(TOOLS.map(t=>[t.id,t]));
+const toolBtn = (id,cls='btn') => { const t=TM[id]; return `<button class="${cls}" ${t.at} data-tip="${t.tip}">${t.t}</button>`; };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const heb = n => { const o='אבגדהוזחט', t='יכלמנסעפצ'; if(n===15)return 'טו'; if(n===16)return 'טז'; return (n>=10?t[Math.floor(n/10)-1]:'')+(n%10?o[n%10-1]:''); };
@@ -267,19 +323,15 @@ const L = () => S.lay[dev()];
 const touch = matchMedia('(hover: none)').matches;
 let D=null, TR={}, SF=[], N=26, pend=null, rz=false, mm=false;
 
-$('#drawer').innerHTML = `<h3>כלים</h3><div class="row">
-  <button class="btn" data-act="mark" data-tip="צובע כל מקום שבו הנוסחים שונים זה מזה. קו דק: רק כתיב שונה">מרקר אוטומטי</button>
-  <button class="btn" data-act="mm" data-tip="מדליקים, ואז כל נגיעה במילה מסמנת אותה. נשמר במכשיר שלכם">מרקר ידני</button>
-  <button class="btn" data-acc="accDiff" data-tip="רשימה קצרה: מה שונה בין הנוסחים בפסוקים שעל המסך">הבדלים</button>
+$('#drawer').innerHTML = `<button class="x cls" data-act="shx" data-tip="סוגר את החלון הזה" aria-label="סגור">×</button><h3>כלים</h3><div class="row">
+  ${toolBtn('search')}${toolBtn('mark')}${toolBtn('mm')}${toolBtn('diff')}
   <button class="btn" data-acc="accSpec" data-tip="כתבים עתיקים מיוחדים שאינם אחד משבעת הנוסחים">ממצאים מיוחדים</button></div>
-  <h3>שלי</h3><div class="row">
-  <button class="btn" data-act="bm" data-tip="שומר את המקום הזה כדי לחזור אליו">סימנייה</button>
-  <button class="btn" data-acc="accPlace" data-tip="רשימת המקומות ששמרתם">הסימניות שלי</button></div>
+  <h3>שלי</h3><div class="row">${toolBtn('bm')}${toolBtn('mine')}${toolBtn('link')}</div>
   <h3>נוסחים</h3><div class="row">
   <button class="btn" data-acc="accVers" data-tip="בוחרים אילו נוסחים מוצגים. ליד כל שם כתובה השפה שלו">בחירת נוסחים</button></div>
   <h3>עוד</h3><div class="row">
-  <button class="btn" data-open="sett" data-tip="חלון אחד לכל ההגדרות: רקע, גודל אותיות, שפת המקור, ניקוד וחלונות">הגדרות</button></div>`;
-$('#sett').innerHTML = `<h3>תצוגה</h3><div class="row">
+  <button class="btn" data-open="sett" data-tip="חלון אחד לכל ההגדרות: רקע, גודל אותיות, שפת המקור, ניקוד, חלונות וסדר הכפתורים">הגדרות</button></div>`;
+$('#sett').innerHTML = `<button class="x cls" data-act="shx" data-tip="סוגר את החלון הזה" aria-label="סגור">×</button><h3>תצוגה</h3><div class="row">
   <button class="btn" data-act="bg" data-tip="מחליף בין רקע לילה לרקע קלף">רקע</button>
   <button class="btn sm" data-act="minus" data-tip="אותיות קטנות יותר">א-</button>
   <button class="btn sm" data-act="plus" data-tip="אותיות גדולות יותר">א+</button>
@@ -289,7 +341,10 @@ $('#sett').innerHTML = `<h3>תצוגה</h3><div class="row">
   <button class="btn" data-act="lock" data-tip="נעול: כל הנוסחים גוללים יחד. משוחרר: כל נוסח גולל לבד">נעול</button>
   <button class="btn" data-act="foldall" data-tip="מסתיר או מציג את השנה ואת סוג הנוסח בכל החלונות יחד">פרטי הנוסחים</button>
   <button class="btn" data-act="rz" data-tip="משנים רוחב וגובה של כל חלון בגרירת פסים זהובים. נשמר במכשיר">גודל חלונות</button>
-  <button class="btn" data-act="rzreset" data-tip="מחזיר את כל החלונות לגודל ולסדר הרגילים">סידור רגיל</button></div>`;
+  <button class="btn" data-act="rzreset" data-tip="מחזיר את כל החלונות לגודל ולסדר הרגילים">סידור רגיל</button></div>
+  <h3 data-tip="בוחרים אילו כפתורים יופיעו בשורה העליונה, ובאיזה סדר. מה שלא נבחר נשאר בתפריט">כפתורים בשורה העליונה</h3><div id="pinIn" style="margin-bottom:16px"></div>
+  <h3>עזרה</h3><div class="row">
+  <button class="btn" data-act="tour" data-tip="מפעיל שוב את הסיור הקצר שמופיע בביקור הראשון">סיור קצר</button></div>`;
 
 const strip = t => t.normalize('NFD').replace(/[־׀׃]/g,' ').replace(/[֑-ׇ]/g,'').replace(/[.:,]/g,' ');
 const words = t => strip(t).split(/\s+/).filter(Boolean);
@@ -306,6 +361,21 @@ function cmp(mtW, xW){ const [A,B]=lcs(mtW,xW); const cx=xW.map(()=>''), cm=mtW.
     if(k>=0){ cx[j]='ds'; cm[freeM[k]]='ds'; freeM.splice(k,1); } else cx[j]='d'; });
   freeM.forEach(i=>cm[i]='d'); return [cx,cm]; }
 
+// aligns a version with the Masoretic words. Every word gets: '' same, 'ds' spelling only, 'd' changed, 'da' added (x) / 'mis' missing in x (m).
+// gapsX = places in x where Masoretic words have no partner; gapsM = places in the Masoretic text where x has extra words
+function align(mW, xW){ const [A,B]=lcs(mW,xW), X=xW.map(()=>({c:''})), M=mW.map(()=>({c:''})), gapsX=[], gapsM=[]; let i=0, j=0; const m=mW.length, n=xW.length;
+  while(i<m||j<n){ if(i<m&&j<n&&A[i]===j){ i++; j++; continue; }
+    let gi=[], gj=[]; while(i<m&&A[i]<0) gi.push(i++); while(j<n&&B[j]<0) gj.push(j++);
+    if(!gi.length&&!gj.length) break;
+    for(const y of gj.slice()){ const k=gi.findIndex(q=>skel(mW[q])===skel(xW[y])); if(k>=0){ X[y]={c:'ds',o:mW[gi[k]]}; M[gi[k]]={c:'ds',o:xW[y]}; gi.splice(k,1); gj.splice(gj.indexOf(y),1); } }
+    const p=Math.min(gi.length,gj.length);
+    for(let k=0;k<p;k++){ X[gj[k]]={c:'d',o:mW[gi[k]]}; M[gi[k]]={c:'d',o:xW[gj[k]]}; }
+    for(let k=p;k<gj.length;k++) X[gj[k]]={c:'da'};
+    for(let k=p;k<gi.length;k++) M[gi[k]]={c:'mis'};
+    if(gj.length>p) gapsM.push({at:i, w:gj.slice(p).map(q=>xW[q])});
+    if(gi.length>p) gapsX.push({at:j, w:gi.slice(p).map(q=>mW[q])}); }
+  return {X,M,gapsX,gapsM}; }
+const mkSpan = t => `<span class="mk" data-tip="${esc(t)}">▾</span>`;
 const clean = w => w.replace(/[.,;:·፡።()\[\]«»]/g,' ').replace(/\s+/g,' ').trim();
 const gUrl = (id,w) => 'https://www.google.com/search?q='+encodeURIComponent(`מה פירוש ${clean(w)} ${LQ[id]||'במקרא'}`);
 const dUrl = (id,w) => { const c=clean(w).split(' ')[0]; if(!c) return '';
@@ -321,13 +391,19 @@ function hebWords(id, vi, raw, cls, tipFor){
 function verseHTML(v, vi){
   const id=v.id, nd=(D.numdiff||[]).includes(id);
   const vn=`<span class="vn${nd?' nd':''}"${nd?` data-tip="בפרק הזה ${v.name} מחלק את הפסוקים אחרת מהמסורה. הטקסט מוצג לפי המספור שלו, ולכן הפסוק המקביל עשוי להיות פסוק אחד או יותר לפני או אחרי"`:''}>${heb(vi+1)}</span>`;
-  if (id==='mt'){ const raw=D.mt[vi]; const [,cm]=cmp(words(raw), words(D.sp[vi]||''));
-    const parts=raw.split(/\s+/); let wi=0; const out=parts.map((p,i)=>{ const n=words(p).length; const cs=cm.slice(wi,wi+n); wi+=n;
-      const c=cs.includes('d')?'d':cs.includes('ds')?'ds':''; const k=`${REF}:${vi+1}:mt:${i}`;
-      return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'בשומרוני המילה הזאת שונה או חסרה':'בשומרוני: כתיב שונה'}"`:''}>${esc(p)}</span>`; }).join(' ');
-    return `<div class="txt">${vn}${out}</div>`; }
-  if (id==='sp'){ const raw=D.sp[vi]||''; const [cx]=cmp(words(D.mt[vi]), words(raw));
-    return `<div class="txt">${vn}${hebWords(id,vi,strip(raw),cx,c=>c==='d'?'במסורה המילה הזאת שונה או חסרה':'במסורה: כתיב שונה')}</div>`; }
+  if (id==='mt'){ const raw=D.mt[vi]; const al=align(words(raw), words(D.sp[vi]||'')), hasSp=!!(D.sp[vi]||'').trim();
+    const parts=raw.split(/\s+/); let wi=0; const out=parts.map((p,i)=>{ const n=words(p).length; const cs=al.M.slice(wi,wi+n);
+      const gm=hasSp&&n?al.gapsM.filter(g=>g.at>=wi&&g.at<wi+n):[]; wi+=n;
+      const hit=!hasSp?null:cs.find(x=>x.c==='d')||cs.find(x=>x.c==='mis')||cs.find(x=>x.c==='ds'), c=hit?(hit.c==='mis'?'d':hit.c):'', k=`${REF}:${vi+1}:mt:${i}`;
+      const tp=!hit?'':hit.c==='d'?`מילה שונה. בשומרוני כאן: ${hit.o}`:hit.c==='mis'?'מילה חסרה בשומרוני: בתורה השומרונית המילה הזאת לא מופיעה':`כתיב שונה. בשומרוני: ${hit.o}`;
+      return gm.map(g=>mkSpan(`מילה שנוספה בשומרוני. בתורה השומרונית יש כאן: ${g.w.join(' ')}`)).join('')+`<span class="w ${c}${hk(k)}" data-k="${k}"${tp?` data-tip="${esc(tp)}"`:''}>${esc(p)}</span>`; }).join(' ');
+    const tail=hasSp?al.gapsM.filter(g=>g.at>=wi).map(g=>mkSpan(`מילה שנוספה בשומרוני. בתורה השומרונית יש כאן: ${g.w.join(' ')}`)).join(''):'';
+    return `<div class="txt">${vn}${out}${tail}</div>`; }
+  if (id==='sp'){ const raw=D.sp[vi]||'', xs=strip(raw).split(/\s+/).filter(Boolean), al=align(words(D.mt[vi]), xs);
+    const out=xs.map((w,i)=>{ const a=al.X[i], k=`${REF}:${vi+1}:sp:${i}`;
+      const tp=a.c==='d'?`מילה שונה. במסורה כאן: ${a.o}`:a.c==='da'?'מילה שנוספה: במסורה המילה הזאת לא מופיעה':a.c==='ds'?`כתיב שונה. במסורה: ${a.o}`:'';
+      return al.gapsX.filter(g=>g.at===i).map(g=>mkSpan(`מילה חסרה. במסורה יש כאן: ${g.w.join(' ')}`)).join('')+`<span class="w ${a.c}${hk(k)}" data-k="${k}"${tp?` data-tip="${esc(tp)}"`:''}>${esc(w)}</span>`; }).join(' ');
+    return `<div class="txt">${vn}${out}${al.gapsX.filter(g=>g.at>=xs.length).map(g=>mkSpan(`מילה חסרה. במסורה יש כאן: ${g.w.join(' ')}`)).join('')}</div>`; }
   if (id==='dss'){ const ls=D.dss[vi]||[];
     if(!ls.length) return `<div class="txt">${vn}<span class="none" data-tip="הפסוק הזה לא שרד באף מגילה">לא שרד</span></div>`;
     const mtW=words(D.mt[vi]);
@@ -337,14 +413,14 @@ function verseHTML(v, vi){
         const c = whole ? (mtW.includes(pl)?'':(mtW.some(m=>skel(m)===skel(pl))?'ds':'d')) : '';
         // a digit after a letter = the editors' degree of doubt about that letter
         const inner = w.replace(/(.)(\d)|(·)|(.)/gu, (m,ch,dg,gp,pl1)=> ch ? `<span class="uq${dg>=3?' u3':''}" data-tip="${UNC_TIP}${UNC_DEG[dg]?'\n'+UNC_DEG[dg]:''}">${ch}</span>` : gp ? `<span class="gap" data-tip="${GAP_TIP}">·</span>` : pl1);
-        return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'במסורה אין מילה כזאת בפסוק':'במסורה: כתיב שונה'}"`:''}>${inner}</span>`; }).join(' ')).join('<br>')}</div>`; }
+        return `<span class="w ${c}${hk(k)}" data-k="${k}"${c?` data-tip="${c==='d'?'מילה שונה: במסורה אין מילה כזאת בפסוק':'כתיב שונה: במסורה המילה כתובה אחרת'}"`:''}>${inner}</span>`; }).join(' ')).join('<br>')}</div>`; }
   const o=(D[id]||[])[vi]||'', t=TR[id]&&TR[id][vi];
   const orig=`<div class="orig ${v.oc}">${esc(o)}</div>`;
   if(!t && !o) return `<div class="txt">${vn}<span class="none" data-tip="במקור של הנוסח הזה אין טקסט תחת מספר הפסוק הזה. ייתכן שהפסוק חסר בנוסח, וייתכן שהוא מופיע בו במקום אחר או במספר אחר">אין במספר הזה</span></div>`;
   if(!t) return `<div class="txt">${vn}<span class="none" data-tip="התרגום העברי של הפסוק הזה עוד לא מוכן">העברית בהכנה</span></div><div class="orig ${v.oc}" style="display:block">${esc(o)}</div>`;
   const notes={}; (t.notes||[]).forEach(n=>notes[n.i]=n.note);
-  return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`;
-    return `<span class="sg ${n?(u?'u':'d'):''}${hk(k)}" data-k="${k}" data-lg="${id}" data-src="${esc(s[0])}"${n?` data-note="${esc(n)}"`:''}>${esc(S.nik&&s[2]||s[1])}</span>`; }).join(' ')}</div>${orig}`;
+  return `<div class="txt">${vn}${t.seg.map((s,i)=>{ const n=notes[i], u=n&&n.startsWith('לא ודאי'), k=`${REF}:${vi+1}:${id}:${i}`, ad=n&&n.startsWith('תוספת'), ms=n&&n.startsWith('חסר');
+    return (ms?mkSpan('מילה חסרה. '+n):'')+`<span class="sg ${n?(u?'u':ad?'da':ms?'':'d'):''}${hk(k)}" data-k="${k}" data-lg="${id}" data-src="${esc(s[0])}"${n?` data-note="${esc(n)}"`:''}>${esc(S.nik&&s[2]||s[1])}</span>`; }).join(' ')}</div>${orig}`;
 }
 const UNC_DEG = {1:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 2:'סימון העורכים: נקודה מעל האות. קריאה סבירה.', 3:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.', 4:'סימון העורכים: עיגול מעל האות. קריאה אפשרית בלבד.'};
 
@@ -358,7 +434,7 @@ function getRows(){ const lay=L(), shown=V.map(v=>v.id).filter(id=>!S.hidden.inc
 
 function render(){
   const keep = $('.rowg') ? $$('.rowg').map(r=>r.scrollTop) : [];
-  document.body.className = (S.bg==='klaf'?'klaf':'night') + (S.mark?' mark':'') + (S.orig?' showorig':'') + (S.lock?'':' free') + (rz?' rz':'') + (mm?' mm':'') + (help?' help':'');
+  document.body.className = (S.bg==='klaf'?'klaf':'night') + (S.mark?' mark':'') + (S.orig?' showorig':'') + (S.lock?'':' free') + (rz?' rz':'') + (mm?' mm':'') + (help?' help':'') + (VIEW?' view':'');
   document.documentElement.style.setProperty('--toph', $('#top').offsetHeight+'px');
   const rows = getRows(), a=S.a, z=S.z, n=z-a+1, lay=L();
   const avail = innerHeight - $('#top').offsetHeight - (rz?44:0);
@@ -395,6 +471,10 @@ function render(){
     ${(f.texts||[]).map(t=>`<div class="tx">${t.label?`<div class="dimt">${esc(t.label)}</div>`:''}${esc(t.text).replace(/\n/g,'<br>')}</div>`).join('')}
     <div>${esc(f.cmp||'')}</div><div class="dimt">${esc(f.src||'')}</div></div>`).join('') : '<div class="dl">בהכנה.</div>';
   const shown = rows.flat();
+  $('#pins').innerHTML = S.pins.filter(id=>TM[id]).map(id=>toolBtn(id)).join('');
+  $('#pinIn').innerHTML = [...S.pins.filter(id=>TM[id]).map(id=>TM[id]), ...TOOLS.filter(t=>!S.pins.includes(t.id))].map(t=>{ const i=S.pins.indexOf(t.id), on=i>=0;
+    return `<div class="mrow"><button class="vrow${on?' on':''}" style="border:0;min-height:36px;padding:2px 0;flex:1" data-pin="${t.id}" data-tip="${on?'מופיע בשורה העליונה. לחיצה מחזירה אותו לתפריט בלבד':'לחיצה מוסיפה אותו לשורה העליונה'}"><span class="st">${on?'✓':'+'}</span><span class="nm" style="font-weight:500">${t.t}</span></button>${on?`<button class="x" data-pinmv="${t.id}" data-d="-1" data-tip="מקדם את הכפתור בשורה">↑</button><button class="x" data-pinmv="${t.id}" data-d="1" data-tip="מרחיק את הכפתור בשורה">↓</button>`:''}</div>`; }).join('');
+  renderMine(); document.body.classList.toggle('view', VIEW);
   $$('[data-act="help"]').forEach(b=>b.classList.toggle('on', help));
   if(SELK){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===SELK); w ? pickWord(w, true) : closeWord(); }
   $$('[data-act="mark"]').forEach(b=>b.classList.toggle('on', S.mark));
@@ -410,13 +490,14 @@ function render(){
   save();
 }
 function diffList(a,z){ const out=[];
-  for(let vi=a-1; vi<z; vi++){ const mtW=words(D.mt[vi]), spW=words(D.sp[vi]||''); const [cx,cm]=cmp(mtW,spW);
-    const add=spW.filter((w,i)=>cx[i]==='d'), mis=mtW.filter((w,i)=>cm[i]==='d');
-    if(add.length||mis.length) out.push(`<div class="dl"><b>${heb(vi+1)}׳ · התורה השומרונית:</b> ${add.length?`בשומרוני: ${esc(add.join(' '))}`:''}${add.length&&mis.length?' · ':''}${mis.length?`במסורה: ${esc(mis.join(' '))}`:''}</div>`);
+  for(let vi=a-1; vi<z; vi++){ const mW=words(D.mt[vi]), xW=words(D.sp[vi]||'');
+    if(xW.length){ const al=align(mW,xW), ch=[], ad=[], mi=[];
+      al.X.forEach((x,i)=>{ if(x.c==='d') ch.push(`${xW[i]} (במסורה ${x.o})`); else if(x.c==='da') ad.push(xW[i]); }); al.M.forEach((x,i)=>{ if(x.c==='mis') mi.push(mW[i]); });
+      if(ch.length||ad.length||mi.length) out.push(`<div class="dl"><b>${heb(vi+1)}׳ · התורה השומרונית:</b> ${[ch.length?'שונה: '+esc(ch.join(', ')):'', ad.length?'נוספה: '+esc(ad.join(' ')):'', mi.length?'חסרה: '+esc(mi.join(' ')):''].filter(Boolean).join(' · ')}</div>`); }
     for(const v of V) if(v.tr && TR[v.id] && TR[v.id][vi]) for(const n of (TR[v.id][vi].notes||[])) if(!n.note.startsWith('לא ודאי'))
       out.push(`<div class="dl"><b>${heb(vi+1)}׳ · ${v.name}:</b> ${esc(n.note)}</div>`); }
-  return out.join('') || '<div class="dl">בפסוקים האלה לא נמצא הבדל של משמעות. הבדלי כתיב מסומנים במרקר האוטומטי.</div>'; }
-
+  const lgd=`<div class="lgd"><span><i style="background:color-mix(in srgb,var(--mark) 55%,transparent)"></i>מילה שונה</span><span><i style="background:color-mix(in srgb,#3f9e4d 60%,transparent)"></i>מילה שנוספה</span><span><b style="color:#e07b1a">▾</b> מילה חסרה</span><span><i style="border-bottom:2px solid var(--mark);border-radius:0"></i>כתיב שונה</span></div>`;
+  return lgd + (out.join('') || '<div class="dl">בפסוקים האלה לא נמצא הבדל של משמעות. הבדלי כתיב מסומנים במרקר האוטומטי.</div>'); }
 function closeAll(){ $$('.sheet.on').forEach(s=>s.classList.remove('on')); $('#shade').classList.remove('on'); $('#pal').classList.remove('on'); }
 function closeAcc(except){ $$('.acc.on').forEach(s=>{ if(s.id!==except) s.classList.remove('on') }); pend=null; }
 function go(a,z){ S.a=Math.max(1,Math.min(N,a)); S.z=Math.max(S.a,Math.min(N,z)); }
@@ -446,6 +527,7 @@ const bareW = t => words(t.replace(/\d/g,'')).filter(x=>!/[·…]/.test(x));
 function fitWall(){ const wb=$('#wb'), h=wb.classList.contains('on')?wb.offsetHeight:0, desk=dev()==='d';
   document.documentElement.style.setProperty('--wbh', h+'px');
   $('#wall').style.height = desk ? (innerHeight - $('#top').offsetHeight - (rz?44:0) - h)+'px' : '';
+  $('#wall').style.flex = desk ? '0 0 auto' : '';   // on a computer the wall is exactly the room left above the word bar
   document.body.style.paddingBottom = desk ? '' : h+'px'; }
 function closeWord(){ SELK=null; $('#wb').classList.remove('on','open'); $$('#wall .sel,#wall .same').forEach(x=>x.classList.remove('sel','same')); fitWall(); }
 function pickWord(w, again){ const p=w.dataset.k.split(':'), vn=p[1], id=p[2], v=VM[id], mine=bareW(w.textContent);
@@ -473,7 +555,10 @@ function pickWord(w, again){ const p=w.dataset.k.split(':'), vn=p[1], id=p[2], v
       ${note?`<div>${esc(note)}</div>`:''}<div class="dimt">נגיעה במילה מחפשת את פירושה בגוגל.${du?` <a href="${du}" target="_blank" rel="noopener">ניתוח המילה באתר פרסאוס</a>`:''} העברית היא תרגום של בינה מלאכותית.</div></details>`:''}
     ${!src&&tipEl?`<details open><summary>הבדל</summary><div>${esc(tipEl)}</div></details>`:''}
     <div class="acts"><button class="btn sm" data-act="wcopy" data-tip="מעתיק את המילה עם שם הנוסח והמקום">העתקה</button>
-      <button class="btn sm${S.marks[SELK]?' on':''}" data-act="wmark" data-tip="מסמן את המילה הזאת במרקר שלכם. נשמר במכשיר">סימון במרקר</button></div></div>`;
+      <button class="btn sm${S.marks[SELK]?' on':''}" data-act="wmark" data-tip="מסמן את המילה הזאת במרקר שלכם. נשמר במכשיר">סימון במרקר</button>
+      ${src?`<button class="btn sm" data-act="wrep" data-tip="מצאתם טעות בתרגום העברי של המילה הזאת? כותבים מה לא נכון, וזה נשלח במייל לבעל האתר">דיווח על טעות</button>`:''}</div>
+    ${src?`<div id="wrepf" hidden><textarea id="wrept" placeholder="מה לא נכון בתרגום של המילה הזאת?"></textarea>
+      <button class="btn sm on" data-act="wsend" data-tip="פותח את תוכנת המייל שלכם עם הדיווח מוכן לשליחה">שליחה במייל</button> <a id="repA" hidden></a></div>`:''}</div>`;
   wb.classList.add('on'); hideTip(); fitWall(); }
 function copyWord(){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===SELK); if(!w) return; const p=SELK.split(':'), v=VM[p[2]];
   copyText(`${w.textContent.replace(/\d/g,'')}${w.dataset.src?' ('+v.lang+': '+w.dataset.src+')':''} · ${v.name} · ${BOOK} ${heb(CH)}׳ ${heb(+p[1])}׳`); }
@@ -499,10 +584,14 @@ document.addEventListener('click', e=>{
       `<div class="tc">`+TINTS.map(([c,nm])=>`<button data-tc="${c}" data-tip="צבע החלון: ${nm}" style="${c?`background:${c}`:''}">${c?'':'×'}</button>`).join('')+`</div>`; pal.classList.add('on');
     const r=t.getBoundingClientRect(), w=pal.offsetWidth; pal.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px'; pal.style.top=(r.bottom+6)+'px'; return; }
   if (t.dataset.cp){ const id=$('#pal').dataset.id; closeAll(); return copyVerses(id, t.dataset.cp==='h'); }
-  if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll(); if(!was){ el.classList.add('on'); $('#shade').classList.add('on'); } return; }
+  if (t.dataset.pin){ const id=t.dataset.pin, i=S.pins.indexOf(id); i<0?S.pins.push(id):S.pins.splice(i,1); return render(); }
+  if (t.dataset.pinmv){ const i=S.pins.indexOf(t.dataset.pinmv), j=i+(+t.dataset.d); if(i>=0&&j>=0&&j<S.pins.length){ [S.pins[i],S.pins[j]]=[S.pins[j],S.pins[i]]; } return render(); }
+  if (t.dataset.sq!==undefined) return srchAct(t);
+  if (t.dataset.my!==undefined) return mineAct(t);
+  if (t.dataset.open){ const el=$('#'+t.dataset.open), was=el.classList.contains('on'); closeAll(); if(!was){ el.classList.add('on'); $('#shade').classList.add('on'); if(t.dataset.open==='srch') srchOpen(); } return; }
   if (t.dataset.acc){ const el=$('#'+t.dataset.acc), was=el.classList.contains('on'); closeAll(); closeAcc(); el.classList.toggle('on', !was); return render(); }
   if (t.dataset.v){ const v=+t.dataset.v; if(pend!==null && v!==pend){ go(Math.min(pend,v), Math.max(pend,v)); pend=null; } else { go(v,v); pend=v; } return render(); }
-  if (t.dataset.bm){ const b=S.bm[+t.dataset.bm]; closeAcc(); return load(b.b||'gen', b.c||4, b.a, b.z); }
+  if (t.dataset.bm){ const b=S.bm[+t.dataset.bm]; closeAcc(); closeAll(); return load(b.b||'gen', b.c||4, b.a, b.z); }
   if (t.dataset.bk){ pend=null; return load(t.dataset.bk, 1); }
   if (t.dataset.ch){ pend=null; return load(S.b, +t.dataset.ch); }
   if (t.dataset.bmx){ S.bm.splice(+t.dataset.bmx,1); return render(); }
@@ -517,6 +606,14 @@ document.addEventListener('click', e=>{
   else if (a==='wopen'){ $('#wb').classList.toggle('open'); t.textContent = $('#wb').classList.contains('open')?'סגירת החקר':'חקר המילה'; return fitWall(); }
   else if (a==='wclose') return closeWord();
   else if (a==='accx') closeAcc();
+  else if (a==='shx') return closeAll();
+  else if (a==='link'){ closeAll(); return copyText(screenLink()); }
+  else if (a==='viewoff'){ location.href = location.pathname; return; }
+  else if (a==='tour'){ closeAll(); return tourGo(0); }
+  else if (a==='tnext') return tourGo(tourI+1);
+  else if (a==='tskip') return tourEnd();
+  else if (a==='wrep'){ const f=$('#wrepf'); f.hidden=!f.hidden; if(!f.hidden) $('#wrept').focus(); return fitWall(); }
+  else if (a==='wsend') return sendReport();
   else if (a==='wcopy') return copyWord();
   else if (a==='wmark'){ if(SELK){ S.marks[SELK]?delete S.marks[SELK]:S.marks[SELK]=1; } }
   else if (a==='rz'){ rz=!rz; closeAll(); }
@@ -645,6 +742,124 @@ function selAct(a){ const c=selCtx; if(!c) return;
 selbar.addEventListener('mousedown', e=>e.preventDefault());
 let st; document.addEventListener('selectionchange', ()=>{ clearTimeout(st); st=setTimeout(selCheck, touch?450:180); });
 
+// ---------- report a translation mistake: an email, ready to send, to the owner of the site
+function sendReport(){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===SELK); if(!w) return; const p=SELK.split(':'), txt=$('#wrept').value.trim();
+  if(!txt){ toast('כתבו קודם מה לא נכון.'); return; }
+  const body=`Place: ${S.b} ${S.c}:${p[1]}\nVersion: ${p[2]}\nSource word: ${w.dataset.src}\nHebrew shown: ${strip(w.textContent).trim()}\n\n${txt}\n`;
+  const a=$('#repA'); a.href=`mailto:${MAIL}?subject=${encodeURIComponent(`Torah versions: translation report ${S.b} ${S.c}:${p[1]} ${p[2]}`)}&body=${encodeURIComponent(body)}`;
+  a.click(); toast('נפתחת תוכנת המייל עם הדיווח. נשאר רק לשלוח.'); }
+
+// ---------- a link to my screen: the whole state travels inside the link itself, so it never expires
+function screenLink(){ const pre=REF+':', st={b:S.b,c:S.c,a:S.a,z:S.z,h:S.hidden,dv:dev(),l:L(),t:S.tint,s:S.shut,bg:S.bg,m:S.mark?1:0,o:S.orig?1:0,n:S.nik?1:0,k:S.lock?1:0,f:S.size,
+    mk:Object.keys(S.marks).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length)), w:SELK&&SELK.startsWith(pre)?SELK.slice(pre.length):''};
+  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(st)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'#s='+enc; }
+let viewWord='';
+function readLink(){ const m=location.hash.match(/^#s=([\w-]+)$/); if(!m) return;
+  try{ const st=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
+    if(typeof st.b!=='string' || !/^[a-z]{3}$/.test(st.b)) return;
+    VIEW=true; const ids=V.map(v=>v.id), okIds=a=>Array.isArray(a)?a.filter(x=>ids.includes(x)):[];
+    S.b=st.b; S.c=+st.c||1; S.a=+st.a||1; S.z=+st.z||S.a; S.hidden=okIds(st.h); S.shut=okIds(st.s);
+    S.tint={}; for(const [k,c] of Object.entries(st.t||{})) if(ids.includes(k) && TINTS.some(t=>t[0]===c)) S.tint[k]=c;
+    S.bg=st.bg==='klaf'?'klaf':'night'; S.mark=!!st.m; S.orig=!!st.o; S.nik=!!st.n; S.lock=!!st.k; S.size=Math.max(15,Math.min(34,+st.f||21));
+    const l=st.l||{}, rows=Array.isArray(l.rows)?l.rows.map(okIds).filter(r=>r.length):null, wt={}; for(const [k,x] of Object.entries(l.wt||{})) if(ids.includes(k)&&+x>0) wt[k]=+x;
+    const same=st.dv===dev(); S.lay={p:{rows:same||st.dv==='p'?rows:null,wt:same?wt:{},rh:same&&Array.isArray(l.rh)?l.rh.map(Number).filter(x=>x>0):[]}, d:{rows,wt:same?wt:{},rh:same&&Array.isArray(l.rh)?l.rh.map(Number).filter(x=>x>0):[]}};
+    S.marks={}; const pre=S.b+S.c+':'; (Array.isArray(st.mk)?st.mk:[]).slice(0,500).forEach(k=>S.marks[pre+String(k)]=1);
+    viewWord = st.w ? pre+String(st.w) : '';
+  }catch(e){ VIEW=false; } }
+readLink();
+
+// ---------- "שלי": bookmarks, my marks, saved arrangements of windows
+const bkName = k => (IDX.find(x=>x.key===k)||{name:k}).name;
+function renderMine(){ const el=$('#mine'); if(!el) return; const groups={};
+  for(const k of Object.keys(S.marks)){ const m=k.match(/^([a-z]+)(\d+):(\d+):/); if(!m) continue; const g=`${m[1]}:${m[2]}:${m[3]}`; groups[g]=(groups[g]||0)+1; }
+  const gl=Object.keys(groups).sort((x,y)=>{ const a=x.split(':'), b=y.split(':'); return (IDX.findIndex(q=>q.key===a[0])-IDX.findIndex(q=>q.key===b[0])) || a[1]-b[1] || a[2]-b[2]; });
+  const here=S.bm.some(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===S.a&&x.z===S.z);
+  el.innerHTML = `<button class="x cls" data-act="shx" data-tip="סוגר את החלון הזה" aria-label="סגור">×</button><h3>סימניות</h3>
+    ${S.bm.map((b,i)=>`<div class="mrow"><button class="btn sm" data-bm="${i}" data-tip="חוזר למקום ששמרתם">${bkName(b.b||'gen')} ${heb(b.c||4)}׳, ${heb(b.a)}׳${b.z>b.a?` עד ${heb(b.z)}׳`:''}</button><button class="x" data-bmx="${i}" data-tip="מוחק את הסימנייה">×</button></div>`).join('') || '<div class="dl">עוד אין סימניות.</div>'}
+    <div class="row" style="margin-top:8px"><button class="btn sm${here?' on':''}" data-act="bm" data-tip="שומר את המקום שעל המסך עכשיו, או מוחק אותו אם הוא כבר שמור">${here?'המקום הזה שמור':'שמירת המקום הזה'}</button></div>
+    <h3>הסימונים שלי במרקר</h3>
+    ${gl.map(g=>{ const [b,c,v]=g.split(':'); return `<div class="mrow"><button class="btn sm" data-my="go" data-g="${g}" data-tip="קופץ לפסוק שסימנתם בו">${bkName(b)} ${heb(+c)}׳, ${heb(+v)}׳ · ${groups[g]} ${groups[g]===1?'מילה':'מילים'}</button><button class="x" data-my="delm" data-g="${g}" data-tip="מוחק את הסימונים בפסוק הזה">×</button></div>`; }).join('') || '<div class="dl">עוד לא סימנתם מילים. מדליקים מרקר ידני בתפריט ונוגעים במילה.</div>'}
+    <h3 style="margin-top:16px">סידורי חלונות שמורים</h3>
+    ${S.saved.map((s,i)=>`<div class="mrow"><button class="btn sm" data-my="lay" data-i="${i}" data-tip="מחזיר את החלונות לסידור הזה: אילו נוסחים פתוחים, איפה, ובאילו צבעים">${esc(s.n)}</button><button class="x" data-my="dell" data-i="${i}" data-tip="מוחק את הסידור השמור">×</button></div>`).join('') || '<div class="dl">עוד אין סידורים שמורים.</div>'}
+    <div style="display:flex;gap:6px;margin-top:8px"><input class="inp" id="layName" maxlength="30" placeholder="שם לסידור של עכשיו" style="margin:0"><button class="btn sm" data-my="save" data-tip="שומר את סידור החלונות של עכשיו בשם שכתבתם">שמירה</button></div>
+    <h3 style="margin-top:16px">שיתוף</h3><div class="row">${toolBtn('link')}</div>`; }
+function mineAct(t){ const a=t.dataset.my;
+  if(a==='go'){ const [b,c,v]=t.dataset.g.split(':'); closeAll(); return load(b,+c,+v,+v); }
+  if(a==='delm'){ const [b,c,v]=t.dataset.g.split(':'), pre=`${b}${c}:${v}:`; Object.keys(S.marks).forEach(k=>{ if(k.startsWith(pre)) delete S.marks[k]; }); return render(); }
+  if(a==='save'){ const n=$('#layName').value.trim(); if(!n){ toast('כתבו קודם שם לסידור.'); return; }
+    const s={n, hidden:[...S.hidden], shut:[...S.shut], tint:{...S.tint}, lock:S.lock, lay:JSON.parse(JSON.stringify(S.lay))}, i=S.saved.findIndex(x=>x.n===n);
+    i<0?S.saved.push(s):S.saved[i]=s; toast(i<0?'הסידור נשמר.':'הסידור עודכן.'); return render(); }
+  if(a==='lay'){ const s=S.saved[+t.dataset.i]; if(!s) return; S.hidden=[...s.hidden]; S.shut=[...s.shut]; S.tint={...s.tint}; S.lock=s.lock; S.lay=JSON.parse(JSON.stringify(s.lay)); closeAll(); toast('הסידור "'+s.n+'" הוחזר.'); return render(); }
+  if(a==='dell'){ S.saved.splice(+t.dataset.i,1); return render(); } }
+
+// ---------- search in all seven versions. The index is loaded only when the search is first opened
+const SX = {data:null, loading:null, q:'', phrase:true, scope:'all', freq:{}, res:[]};
+const SSETS = {he:[['mt','mt',''],['sp','sp',''],['dss','dss',''],['onk','onk','ארמית'],['he_lxx','lxx','העברית'],['he_pes','pes','העברית'],['he_vul','vul','העברית'],['he_onk','onk','העברית']], el:[['lxx','lxx','יוונית']], la:[['vul','vul','לטינית']], sy:[['pes','pes','סורית']]};
+const noMarks = t => t.normalize('NFD').replace(/[̀-֑ͯ-ׇܰ-݊]/g,'');
+function qNorm(t){ const s=noMarks(t).toLowerCase();
+  if(/[א-ת]/.test(s)) return ['he', s.replace(/־/g,' ').replace(/[^א-ת ]/g,' ').split(/\s+/).filter(Boolean)];
+  if(/[α-ω]/.test(s)) return ['el', s.replace(/ς/g,'σ').replace(/[^α-ω ]/g,' ').split(/\s+/).filter(Boolean)];
+  if(/[ܐ-ܯ]/.test(s)) return ['sy', s.replace(/[^ܐ-ܯ ]/g,' ').split(/\s+/).filter(Boolean)];
+  return ['la', s.replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean)]; }
+function srchLoad(){ if(SX.data) return Promise.resolve(); if(SX.loading) return SX.loading;
+  const ks=['mt','sp','dss','onk','lxx','vul','pes','he_lxx','he_pes','he_vul','he_onk'];
+  return SX.loading = Promise.all(ks.map(k=>fetch(`../data/search/${k}.json`).then(r=>r.json()))).then(a=>{ SX.data=Object.fromEntries(ks.map((k,i)=>[k,a[i]])); })
+    .catch(()=>{ SX.loading=null; throw 0; }); }
+function srchOpen(){ srchDraw(); const i=$('#sq'); if(i && !touch) i.focus();
+  srchLoad().then(()=>{ if($('#srch').classList.contains('on')) srchRun(); }, ()=>{ $('#sres').innerHTML='<div class="dl">החיפוש לא נטען. בדקו את החיבור ונסו שוב.</div>'; }); }
+function srchDraw(){ const sc={all:'כל התורה', book:'רק '+BOOK, ch:`רק ${BOOK} ${heb(CH)}׳`};
+  $('#srch').innerHTML = `<button class="x cls" data-act="shx" data-tip="סוגר את החלון הזה" aria-label="סגור">×</button><h3>חיפוש בכל הנוסחים</h3><input class="inp" id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="מילה או משפט, בעברית או בשפת המקור" value="${esc(SX.q)}">
+    <div class="row" style="margin-bottom:8px"><button class="btn sm on" data-sq="phrase" data-tip="רצף מדויק: המילים צמודות ובסדר שכתבתם. מילים קרובות: כל המילים נמצאות באותו פסוק, בכל סדר">${SX.phrase?'רצף מדויק':'מילים קרובות'}</button>
+    <button class="btn sm on" data-sq="scope" data-tip="איפה מחפשים: בכל התורה, רק בחומש הפתוח או רק בפרק הפתוח. כל לחיצה מחליפה">${sc[SX.scope]}</button></div>
+    <div class="sug" id="ssug"></div><div id="sres"><div class="dl">${SX.data?'':'טוען את הטקסטים...'}</div></div>`;
+  $('#sq').addEventListener('input', e=>{ SX.q=e.target.value; clearTimeout(SX.t); SX.t=setTimeout(srchRun, 220); }); }
+function srchFreq(lang){ if(SX.freq[lang]) return SX.freq[lang]; const f=new Map();
+  for(const [k] of SSETS[lang]) for(const chs of Object.values(SX.data[k])) for(const ch of chs) for(const v of ch) if(v) for(const w of v.split(' ')) f.set(w,(f.get(w)||0)+1);
+  return SX.freq[lang]=[...f.entries()].sort((a,b)=>b[1]-a[1]); }
+function srchRun(){ if(!SX.data || !$('#sres')) return; const [lang,qs]=qNorm(SX.q), sres=$('#sres'), ssug=$('#ssug');
+  if(!qs.length){ ssug.innerHTML=''; sres.innerHTML='<div class="dl">כותבים מילה או משפט. אפשר לכתוב גם ביוונית, בלטינית או בסורית.</div>'; SX.res=[]; return; }
+  // suggestions for the word being typed: real words of the texts that contain it, the common ones first
+  const last=qs[qs.length-1], typing=!/\s$/.test(SX.q);
+  const sg = typing && last.length>=2 ? srchFreq(lang).filter(([w])=>w!==last && w.includes(last)).sort((a,b)=>(b[0].startsWith(last)-a[0].startsWith(last)) || b[1]-a[1]).slice(0,6) : [];
+  ssug.innerHTML = sg.map(([w,n])=>`<button class="btn sm" data-sq="sug" data-w="${esc(w)}" data-tip="משלים את המילה. מופיעה ${n} פעמים בטקסטים">${esc(w)}</button>`).join('');
+  const q=' '+qs.join(' ')+' ', res=[]; let total=0;
+  const books = SX.scope==='all' ? IDX.map(b=>b.key) : [S.b];
+  for(const bk of books){ const nch=(IDX.find(b=>b.key===bk)||{ch:[]}).ch.length;
+    for(let c=1;c<=nch;c++){ if(SX.scope==='ch' && c!==S.c) continue;
+      for(const [k,id,tag] of SSETS[lang]){ const ch=(SX.data[k][bk]||[])[c-1]||[];
+        for(let v=0;v<ch.length;v++){ const s=ch[v]; if(!s) continue; const p=' '+s+' ';
+          if(SX.phrase ? p.includes(q) : qs.every(w=>p.includes(' '+w+' '))){ total++; if(res.length<200) res.push({bk,c,v:v+1,id,tag,s}); } } } } }
+  res.sort((a,b)=>(IDX.findIndex(x=>x.key===a.bk)-IDX.findIndex(x=>x.key===b.bk)) || a.c-b.c || a.v-b.v);
+  SX.res=res; SX.qs=qs;
+  const snip = s => { const ws=s.split(' '); let i=SX.phrase ? (()=>{ for(let x=0;x<=ws.length-qs.length;x++) if(qs.every((w,y)=>ws[x+y]===w)) return x; return 0; })() : Math.max(0,ws.findIndex(w=>qs.includes(w)));
+    const a=Math.max(0,i-4), b=Math.min(ws.length,i+qs.length+6); const hit=(w,x)=>SX.phrase ? (x>=i&&x<i+qs.length) : qs.includes(w);
+    return (a>0?'… ':'')+ws.slice(a,b).map((w,x)=>hit(w,x+a)?`<b>${esc(w)}</b>`:esc(w)).join(' ')+(b<ws.length?' …':''); };
+  sres.innerHTML = `<div class="dl"><b>${total===0?'לא נמצא':total===1?'מקום אחד':total+' מקומות'}</b>${total>200?' · מוצגים 200 הראשונים':''}${total===0&&SX.phrase&&qs.length>1?' · אפשר לנסות "מילים קרובות"':''}</div>`+
+    res.map((r,i)=>`<button class="sres" data-sq="go" data-i="${i}"><div class="pl">${bkName(r.bk)} ${heb(r.c)}׳ ${heb(r.v)}׳ · ${VM[r.id].name}${r.tag?' ('+r.tag+')':''}</div><div class="sn${lang==='el'||lang==='la'?' ltr':lang==='sy'?' syr':''}">${snip(r.s)}</div></button>`).join(''); }
+function srchAct(t){ const a=t.dataset.sq;
+  if(a==='phrase'){ SX.phrase=!SX.phrase; srchDraw(); return srchRun(); }
+  if(a==='scope'){ SX.scope={all:'book',book:'ch',ch:'all'}[SX.scope]; srchDraw(); return srchRun(); }
+  if(a==='sug'){ const parts=SX.q.trim().split(/\s+/); parts[parts.length-1]=t.dataset.w; SX.q=parts.join(' ')+' '; srchDraw(); return srchRun(); }
+  if(a==='go'){ const r=SX.res[+t.dataset.i]; if(!r) return; const qs=SX.qs||[], i=S.hidden.indexOf(r.id); if(i>=0) S.hidden.splice(i,1); closeAll();
+    return load(r.bk, r.c, r.v, r.v).then(()=>{ const col=$(`#wall .col[data-id="${r.id}"]`); if(!col) return;
+      $$('[data-k]',col).forEach(x=>{ if(bareW(x.textContent).some(w=>qs.includes(w))) x.classList.add('same'); }); col.scrollIntoView({block:'nearest'}); }); } }
+
+// ---------- the short tour of the first visit
+const TOUR = [
+ ['#loc', 'כאן בוחרים חומש, פרק ופסוקים. החיצים שלידו עוברים לפסוקים הבאים והקודמים.'],
+ ['#wall [data-k]', 'נגיעה במילה מציגה אותה בפס למטה. משם נפתח חקר המילה: אותה מילה בשאר הנוסחים, ומילת המקור בתרגומים.'],
+ ['#wall [data-tn]', 'שלוש הנקודות בכל חלון: העתקה, צבע והסתרת הפרטים. גרירה של כותרת החלון מעבירה אותו למקום אחר.'],
+ ['[data-open="drawer"]', 'בתפריט נמצא כל השאר: חיפוש, מרקר, הבדלים, שלי, בחירת נוסחים והגדרות.'],
+ ['.top [data-act="help"]', 'לא בטוחים מה כפתור עושה? מדליקים את סימן השאלה, ואז כל כפתור שנוגעים בו מסביר את עצמו.'],
+];
+let tourI=-1;
+function tourGo(i){ $$('.tgt').forEach(x=>x.classList.remove('tgt')); if(i>=TOUR.length) return tourEnd(); tourI=i; const [sel,txt]=TOUR[i], el=$(sel);
+  if(el){ el.classList.add('tgt'); el.scrollIntoView({block:'nearest'}); }
+  $('#tour').innerHTML = `<div>${txt}</div><div class="tb"><button class="btn sm" data-act="tnext" data-tip="לשלב הבא בסיור">${i===TOUR.length-1?'סיום':'הבא'}</button><button class="btn sm" data-act="tskip" data-tip="סוגר את הסיור. אפשר להפעיל אותו שוב מההגדרות">דילוג</button><i>${i+1} מתוך ${TOUR.length}</i></div>`;
+  $('#tour').classList.add('on'); }
+function tourEnd(){ tourI=-1; $$('.tgt').forEach(x=>x.classList.remove('tgt')); $('#tour').classList.remove('on'); if(!S.tour){ S.tour=1; save(); } }
+
 // help mode: a touch on any button explains it and does nothing else
 document.addEventListener('click', e=>{ if(!help) return; const el=e.target.closest('[data-tip]'); if(!el || el.dataset.act==='help') return;
   e.preventDefault(); e.stopPropagation(); showTip(el); }, true);
@@ -655,7 +870,7 @@ function step(d){ const bi=IDX.findIndex(b=>b.key===S.b); if(bi<0) return null; 
   if(c<1){ i--; if(i<0) return null; c=IDX[i].ch.length; } else if(c>IDX[i].ch.length){ i++; if(i>=IDX.length) return null; c=1; }
   return [IDX[i].key, c]; }
 // loads one chapter: the originals, and the Hebrew of the translations where it is ready
-function load(bk, ch, a, z){ if(loading) return; loading=true;
+function load(bk, ch, a, z){ if(loading) return Promise.resolve(); loading=true;
   const j=(u,dflt)=>fetch(u).then(r=>r.ok?r.json():dflt).catch(()=>dflt);
   return Promise.all([j(`../data/${bk}/${ch}.json`,null), (((IDX.find(x=>x.key===bk)||{}).tr||[]).includes(ch) ? j(`../data/${bk}/${ch}_tr.json`,{}) : {})]).then(([d,t])=>{ loading=false;
     if(!d) return;
@@ -663,7 +878,8 @@ function load(bk, ch, a, z){ if(loading) return; loading=true;
     if(a==='end'){ const len=Math.min(N, z||1); go(N-len+1, N); } else if(a) go(a, z||a); else go(1, N);
     render(); $$('.rowg').forEach(r=>r.scrollTop=0); scrollTo(0,0); }); }
 Promise.all([fetch('../data/index.json').then(r=>r.json()), fetch('../data/special.json').then(r=>r.ok?r.json():[]).catch(()=>[])])
-  .then(([ix,sf])=>{ IDX=ix; SF=sf; const bk=IDX.find(b=>b.key===S.b)?S.b:'gen', ch=Math.max(1, Math.min(S.c||1, IDX.find(b=>b.key===bk).ch.length)); return load(bk, ch, S.a, S.z); });
+  .then(([ix,sf])=>{ IDX=ix; SF=sf; const bk=IDX.find(b=>b.key===S.b)?S.b:'gen', ch=Math.max(1, Math.min(S.c||1, IDX.find(b=>b.key===bk).ch.length)); return load(bk, ch, S.a, S.z); })
+  .then(()=>{ if(viewWord){ const w=$$('#wall [data-k]').find(x=>x.dataset.k===viewWord); if(w) pickWord(w); } else if(!VIEW && !S.tour) tourGo(0); });
 </script>
 </body>
 </html>

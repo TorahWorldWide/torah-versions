@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>בדיקת עקביות התרגום</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac&family=Noto+Serif&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Heebo';src:url('fonts/Heebo.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:#0a0e1a;color:#f3e9d2;font-size:15px;line-height:1.5}
+header{position:sticky;top:0;background:#0d1222;border-bottom:2px solid rgba(212,168,67,.7);padding:10px 12px;z-index:5}
+h1{margin:0 0 8px;font-size:18px;color:#f0d488}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+button{font:inherit;font-size:14px;color:#f3e9d2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:6px 11px;min-height:34px;cursor:pointer}
+button.on{border-color:#d4a843;background:rgba(212,168,67,.22)}
+input{font:inherit;font-size:16px;flex:1;min-width:150px;padding:7px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f3e9d2}
+#sum{font-size:13px;color:rgba(243,233,210,.65)}
+main{padding:4px 12px 40px}
+.it{border-bottom:1px solid rgba(212,168,67,.25);padding:8px 0;cursor:pointer}
+.src{font-family:'Noto Serif','Noto Sans Syriac',serif;font-size:18px;direction:ltr;unicode-bidi:isolate;color:#e8c872}
+.src.rtl{direction:rtl}
+.n{font-size:12.5px;color:rgba(243,233,210,.6);margin-inline-start:8px}
+.rs{margin-top:2px}
+.r{display:inline-block;margin-inline-end:12px;font-size:16px}
+.r small{color:rgba(243,233,210,.6);font-size:12.5px}
+.pl{display:none;margin-top:6px;font-size:13px;color:rgba(243,233,210,.75)}
+.it.open .pl{display:block}
+.pl div{margin-bottom:3px}
+.pl b{color:#f3e9d2}
+</style>
+</head>
+<body>
+<header>
+  <h1>בדיקת עקביות התרגום</h1>
+  <div class="row" id="langs"></div>
+  <div class="row"><input id="q" placeholder="סינון: מילת מקור או מילה עברית" autocomplete="off">
+    <button id="multi" class="on">רק מילים עם יותר מתרגום אחד</button>
+    <button id="sort">מיון: הכי הרבה תרגומים</button></div>
+  <div id="sum">טוען...</div>
+</header>
+<main id="list"></main>
+<script>
+// A private page, not linked from the site. For every source word (or group of words that was translated together)
+// it lists the Hebrew words it was translated to, and how many times: uneven translation shows at a glance.
+const LANGS=[['lxx','תרגום השבעים · יוונית'],['pes','פשיטתא · סורית'],['vul','וולגטה · לטינית'],['onk','תרגום אונקלוס · ארמית']];
+const heb=n=>{const o='אבגדהוזחט',t='יכלמנסעפצ';if(n===15)return'טו';if(n===16)return'טז';return(n>=10?t[Math.floor(n/10)-1]:'')+(n%10?o[n%10-1]:'')};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const key=s=>s.normalize('NFC').toLowerCase().replace(/[.,;:·፡።()\[\]«»!?܀-܍׃׀]/g,' ').replace(/\s+/g,' ').trim();
+const bare=s=>s.normalize('NFD').replace(/[̀-֑ͯ-ׇܰ-݊]/g,'').toLowerCase();
+let IDX=[], ALL={}, lang='lxx', multi=true, sortBy='kinds';
+function build(){ const m=new Map();
+  for(const {bk,c,t} of ALL.files){ const vs=t[lang]||[]; vs.forEach((v,vi)=>{ if(!v) return; for(const s of v.seg){ const k=key(s[0]); if(!k) continue;
+    let e=m.get(k); if(!e){ e={src:k,total:0,r:new Map()}; m.set(k,e); } e.total++; const h=s[1].trim(); let p=e.r.get(h); if(!p){ p=[]; e.r.set(h,p); } p.push(`${bk} ${heb(c)}׳ ${heb(vi+1)}׳`); } }); }
+  return [...m.values()]; }
+let ITEMS=[];
+function draw(){ const q=bare(document.getElementById('q').value.trim());
+  let its=ITEMS.filter(e=>(!multi||e.r.size>1) && (!q || bare(e.src).includes(q) || [...e.r.keys()].some(h=>bare(h).includes(q))));
+  its.sort(sortBy==='kinds' ? ((a,b)=>b.r.size-a.r.size||b.total-a.total) : ((a,b)=>b.total-a.total));
+  document.getElementById('sum').textContent = `${ITEMS.length} צירופי מקור שונים · ${ITEMS.filter(e=>e.r.size>1).length} מהם תורגמו ביותר מדרך אחת · מוצגים ${Math.min(its.length,400)} מתוך ${its.length} · פרקים: ${ALL.files.length}`;
+  document.getElementById('list').innerHTML = its.slice(0,400).map((e,i)=>{ const rs=[...e.r.entries()].sort((a,b)=>b[1].length-a[1].length);
+    return `<div class="it" data-i="${i}"><span class="src${lang==='onk'||lang==='pes'?' rtl':''}">${esc(e.src)}</span><span class="n">${e.total} פעמים · ${e.r.size} תרגומים</span>
+      <div class="rs">${rs.map(([h,p])=>`<span class="r">${esc(h)} <small>×${p.length}</small></span>`).join('')}</div>
+      <div class="pl">${rs.map(([h,p])=>`<div><b>${esc(h)}:</b> ${p.slice(0,40).join(' · ')}${p.length>40?' · ועוד '+(p.length-40):''}</div>`).join('')}</div></div>`; }).join('') || '<div class="it">אין מה להציג.</div>'; }
+function setLang(l){ lang=l; ITEMS=build(); document.getElementById('langs').innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" class="${k===lang?'on':''}">${n}</button>`).join(''); draw(); }
+document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ if(b.dataset.l) return setLang(b.dataset.l);
+    if(b.id==='multi'){ multi=!multi; b.classList.toggle('on',multi); return draw(); }
+    if(b.id==='sort'){ sortBy=sortBy==='kinds'?'total':'kinds'; b.textContent=sortBy==='kinds'?'מיון: הכי הרבה תרגומים':'מיון: הכי נפוצות'; return draw(); } return; }
+  const it=e.target.closest('.it'); if(it) it.classList.toggle('open'); });
+document.getElementById('q').addEventListener('input',()=>{ clearTimeout(window.qt); window.qt=setTimeout(draw,200); });
+fetch('data/index.json').then(r=>r.json()).then(ix=>{ IDX=ix; const jobs=[];
+  for(const b of ix) for(const c of (b.tr||[])) jobs.push(fetch(`data/${b.key}/${c}_tr.json`).then(r=>r.json()).then(t=>({bk:b.name,c,t})).catch(()=>null));
+  return Promise.all(jobs); }).then(fs=>{ ALL.files=fs.filter(Boolean); setLang('lxx'); })
+  .catch(()=>{ document.getElementById('sum').textContent='הטעינה נכשלה.'; });
+</script>
+</body>
+</html>
