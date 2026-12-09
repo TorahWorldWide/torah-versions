@@ -65,7 +65,7 @@ body.klaf .dl b{color:#4a3206}
 .sf .dimt{color:var(--dim);font-size:12.5px}
 
 /* the wall: rows of windows one above the other, like a building; no gaps */
-#wall{flex:1;display:flex;flex-direction:column}
+#wall{flex:1;display:flex;flex-direction:column;overflow-y:auto}
 .rowg{flex:1 1 auto;display:grid;position:relative;border-bottom:2px solid var(--sep);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 .col{grid-row:1/-1;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0;position:relative;border-inline-end:2px solid var(--sep);padding:0 8px 8px}
 .col[data-tint]{background:color-mix(in srgb,var(--tint) 18%,transparent);color:color-mix(in srgb,var(--tint) 32%,var(--ink))}
@@ -443,8 +443,7 @@ function render(){
   $('#wall').style.setProperty('--fs', S.size+'px');
   $('#wall').innerHTML = !D ? '' : rows.map((row,ri)=>{
     const uh = lay.rh[ri]; let hs='';
-    if(desk) hs = `flex:${uh||defW} 1 0;min-height:110px`;   // computer: the rows always share exactly one screen
-    else { hs = S.lock ? (uh ? `height:${uh}px` : '') : `height:${uh || Math.round(innerHeight*.6)}px`; if(hs) hs+=';flex:1 0 auto'; }
+    hs = `flex:${uh||defW} 1 0;min-height:110px`;   // phone and computer: the rows always share exactly one screen; the text scrolls inside its window
     return `<div class="rowg" data-ri="${ri}" style="grid-template-columns:${row.map(id=>`minmax(0,${lay.wt[id]||1}fr)`).join(' ')};grid-template-rows:max-content max-content repeat(${n},max-content) 1fr;${hs}">`+
     row.map((id,ci)=>{ const v=VM[id], tn=S.tint[id]; return `<section class="col${S.shut.includes(id)?' shut':''}" data-id="${id}"${tn?` data-tint style="--tint:${tn}"`:''}>
       <div class="head"><span class="grip" data-tip="גוררים מכאן כדי להעביר את החלון למקום אחר: ליד חלון אחר או מתחתיו">⠿</span>
@@ -456,7 +455,7 @@ function render(){
         <div class="info"><b>מוצג כאן:</b> ${v.info[0]}<br><b>העתיק ששרד:</b> ${v.info[1]}<br><b>חובר:</b> ${v.info[2]}</div></div></div>
       ${Array.from({length:n},(_,i)=>`<div class="vc">${verseHTML(v,a-1+i)}</div>`).join('')}
       ${ci<row.length-1?`<div class="hx" data-hx="${id}" data-nx="${row[ci+1]}"></div>`:''}
-    </section>`; }).join('') + `</div>` + (desk && ri===rows.length-1 ? '' : `<div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`); }).join('');
+    </section>`; }).join('') + `</div>` + (ri===rows.length-1 ? '' : `<div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`); }).join('');
   fitWall();
   $$('.rowg').forEach((r,i)=>{ if(keep[i]) r.scrollTop=keep[i]; });
   $('#versIn').innerHTML = V.map(v=>{ const on=!S.hidden.includes(v.id);
@@ -526,9 +525,9 @@ let SELK=null;
 const bareW = t => words(t.replace(/\d/g,'')).filter(x=>!/[·…]/.test(x));
 function fitWall(){ const wb=$('#wb'), h=wb.classList.contains('on')?wb.offsetHeight:0, desk=dev()==='d';
   document.documentElement.style.setProperty('--wbh', h+'px');
-  $('#wall').style.height = desk ? (innerHeight - $('#top').offsetHeight - (rz?44:0) - h)+'px' : '';
-  $('#wall').style.flex = desk ? '0 0 auto' : '';   // on a computer the wall is exactly the room left above the word bar
-  document.body.style.paddingBottom = desk ? '' : h+'px'; }
+  $('#wall').style.height = (innerHeight - $('#top').offsetHeight - (rz?44:0) - h)+'px';
+  $('#wall').style.flex = '0 0 auto';   // the wall is exactly the room left above the word bar, so the windows never grow with the text
+  document.body.style.paddingBottom = ''; }
 function closeWord(){ SELK=null; $('#wb').classList.remove('on','open'); $$('#wall .sel,#wall .same').forEach(x=>x.classList.remove('sel','same')); fitWall(); }
 function pickWord(w, again){ const p=w.dataset.k.split(':'), vn=p[1], id=p[2], v=VM[id], mine=bareW(w.textContent);
   SELK=w.dataset.k; $$('#wall .sel,#wall .same').forEach(x=>x.classList.remove('sel','same')); w.classList.add('sel');
@@ -634,8 +633,12 @@ let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(render,
 // locked: the rows of the building scroll together
 let syncing=false;
 $('#wall').addEventListener('scroll', e=>{ const r=e.target; if(!S.lock||syncing||!r.classList||!r.classList.contains('rowg')) return;
-  const m=r.scrollHeight-r.clientHeight; if(m<=0) return; const f=r.scrollTop/m; syncing=true;
-  $$('.rowg').forEach(o=>{ if(o!==r){ const mo=o.scrollHeight-o.clientHeight; if(mo>0) o.scrollTop=f*mo; } });
+  const vt = row => { const rt=row.getBoundingClientRect().top - row.scrollTop; return $$('.col:first-of-type > .vc', row).map(v=>{ const b=v.getBoundingClientRect(); return [b.top-rt, b.height]; }); };
+  const mine=vt(r); if(!mine.length) return; syncing=true;
+  let i=mine.findIndex(([t,h])=>t+h>r.scrollTop); if(i<0) i=mine.length-1;
+  const f=Math.max(0,Math.min(1,(r.scrollTop-mine[i][0])/(mine[i][1]||1))), atEnd=r.scrollTop>=r.scrollHeight-r.clientHeight-2;
+  $$('.rowg').forEach(o=>{ if(o===r) return; const th=vt(o); if(!th[i]) return;
+    o.scrollTop = atEnd ? o.scrollHeight : (r.scrollTop<=0 ? 0 : th[i][0]+f*th[i][1]); });
   requestAnimationFrame(()=>syncing=false); }, true);
 
 // dragging: the dividing lines change sizes; the title band moves a window to another place
@@ -645,7 +648,7 @@ document.addEventListener('pointerdown', e=>{ const hx=e.target.closest('.hx'), 
     if(hx){ const c1=hx.closest('.col'), c2=c1.nextElementSibling, lay=L();
       drag={t:'x', x:e.clientX, row:c1.parentElement, a:hx.dataset.hx, b:hx.dataset.nx, pa:c1.offsetWidth, pb:c2.offsetWidth, tot:(lay.wt[hx.dataset.hx]||1)+(lay.wt[hx.dataset.nx]||1)}; }
     else { const rs=$$('.rowg'), ri=+hy.dataset.hy, row=rs[ri], nx=rs[ri+1];
-      if(dev()==='d' && nx){ L().rh = rs.map(r=>r.offsetHeight); drag={t:'y2', y:e.clientY, ri, row, nx, ha:row.offsetHeight, hb:nx.offsetHeight}; }
+      if(nx){ L().rh = rs.map(r=>r.offsetHeight); drag={t:'y2', y:e.clientY, ri, row, nx, ha:row.offsetHeight, hb:nx.offsetHeight}; }
       else drag={t:'y', y:e.clientY, row, ri, h:row.offsetHeight}; }
     return; }
   const h=e.target.closest('.head'); if(!h || e.button || e.target.closest('.x')) return;
