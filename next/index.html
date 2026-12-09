@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark light">
 <title>נוסחי התורה · ניסיון</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&family=Noto+Sans+Syriac&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'ShmulikCLM';src:url('../fonts/ShmulikCLM.woff2') format('woff2');font-display:swap}
@@ -220,6 +221,44 @@ body.help [data-tip]{cursor:help}
 body.klaf .col[data-tint]{background:color-mix(in srgb,var(--tint) 26%,transparent);color:color-mix(in srgb,var(--tint) 22%,#000)}
 @media(max-width:640px){.name{font-size:14.5px}.x{width:23px;height:23px;font-size:13px}.grip{width:14px}.head{padding:1px 4px;gap:2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* STRIPE-SKIN */
+body.night,body.klaf{--torah:'Noto Serif Hebrew';font-family:'IBM Plex Sans Hebrew','Heebo',system-ui,sans-serif}
+body.night{background:#0a2540;color:#f6f9fc;--ink:#f6f9fc;--dim:#adbdcc;--bd:#24476e;--bg:#12345a;--panel:#0d2b4a;--card:#0d2b4a;--line:#1c3a5c;--sep:#2a4d75;
+  --hd:#12345a;--nm:#f6f9fc;--gold:#8f7cff;--gold-l:#b9adff;--onc:#0a2540;--pop:#061629}
+body.klaf{background:#f6f9fc;color:#061b31;--ink:#061b31;--dim:#64748d;--bd:#d5dce5;--bg:#fff;--panel:#fff;--card:#fff;--line:#e3e8ee;--sep:#d5dce5;
+  --hd:#f6f9fc;--nm:#061b31;--gold:#533afd;--gold-l:#533afd;--onc:#fff;--pop:#0a2540}
+@media(max-width:640px){body.klaf{background-image:none}}
+body.klaf .lbl,body.klaf .dl b,body.klaf .yr,body.klaf .vn,body.klaf .sheet h3,body.klaf #wb summary,body.klaf #wb a,body.klaf .sres .pl{color:var(--gold)}
+body.klaf .yr{font-weight:400}
+.btn{border-radius:6px}
+body.klaf .btn{box-shadow:0 1px 2px rgba(50,50,93,.08)}
+.btn.on,.vb.in,.vrow.on .st{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--bg))}
+.top{border-bottom:1px solid var(--line);box-shadow:0 2px 8px -4px rgba(50,50,93,.18)}
+.top .loc{font-weight:600}
+/* no gaps: one thin line between versions, every window on its own card colour */
+#wall{background:var(--sep)}
+.rowg{border-bottom:1px solid var(--sep);background:var(--sep)}
+.col{background:var(--card);border-inline-end:1px solid var(--sep);--c:var(--gold)}
+.col[data-tint]{--c:var(--tint)}
+body.klaf .col[data-tint],body.night .col[data-tint]{background:color-mix(in srgb,var(--tint) 7%,var(--card));color:var(--ink)}
+/* #2: the whole title bar in the version's colour */
+.head,.col[data-tint] .head{background:var(--c);border-bottom:0}
+.head .name,.head .grip{color:var(--onc)}
+.head .grip{opacity:.8}
+.head .x{background:transparent;border-color:transparent;color:var(--onc)}
+.head .x.tn i{border-color:var(--onc)}
+.vn{color:var(--c)!important;font-weight:700}
+.meta{border-bottom-color:var(--line)}
+.trb{color:var(--c);font-size:15px;letter-spacing:0}
+.yr,body.klaf .yr{color:var(--dim)}
+/* pop-ups: Stripe navy instead of the old gold-on-navy */
+#tip,#selbar,#toast,#tour{background:var(--pop);border-color:var(--gold)}
+#ghost{background:var(--c,var(--gold));color:var(--onc);border-color:transparent}
+#wb{border-top:1px solid var(--line);box-shadow:0 -6px 16px -8px rgba(50,50,93,.25)}
+.sheet{border-color:var(--line);box-shadow:0 13px 27px -5px rgba(50,50,93,.25)}
+body.klaf .col[data-id="mt"]{--c:#533afd}body.klaf .col[data-id="sp"]{--c:#ff8a00}body.klaf .col[data-id="dss"]{--c:#64748d}body.klaf .col[data-id="lxx"]{--c:#c026d3}body.klaf .col[data-id="pes"]{--c:#0ea271}body.klaf .col[data-id="vul"]{--c:#00a3d8}body.klaf .col[data-id="onk"]{--c:#b08900}
+body.night .col[data-id="mt"]{--c:#8f7cff}body.night .col[data-id="sp"]{--c:#ff9f40}body.night .col[data-id="dss"]{--c:#adbdcc}body.night .col[data-id="lxx"]{--c:#f472f0}body.night .col[data-id="pes"]{--c:#3ccf91}body.night .col[data-id="vul"]{--c:#33c8f0}body.night .col[data-id="onk"]{--c:#e6c34a}
+/* /STRIPE-SKIN */
 </style>
 </head>
 <body class="night">
@@ -311,7 +350,7 @@ const TOOLS = [
  {id:'link', t:'קישור למסך', at:'data-act="link"', tip:'מעתיק קישור שפותח את האתר בדיוק כמו המסך שלכם עכשיו: אותם חלונות, אותו מקום ואותם סימונים'},
  {id:'orig', t:'שפת המקור', at:'data-act="orig"', tip:'מציג גם את השפה המקורית של כל תרגום'},
  {id:'lock', t:'נעול', at:'data-act="lock"', tip:'נעול: כל הנוסחים גוללים יחד. משוחרר: כל נוסח גולל לבד'},
- {id:'bg', t:'רקע', at:'data-act="bg"', tip:'מחליף בין רקע לילה לרקע קלף'},
+ {id:'bg', t:'רקע', at:'data-act="bg"', tip:'מחליף בין רקע כהה לרקע בהיר'},
 ];
 const TM = Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 const toolBtn = (id,cls='btn') => { const t=TM[id]; return `<button class="${cls}" ${t.at} data-tip="${t.tip}">${t.t}</button>`; };
@@ -332,7 +371,7 @@ $('#drawer').innerHTML = `<button class="x cls" data-act="shx" data-tip="סוג�
   <h3>עוד</h3><div class="row">
   <button class="btn" data-open="sett" data-tip="חלון אחד לכל ההגדרות: רקע, גודל אותיות, שפת המקור, ניקוד, חלונות וסדר הכפתורים">הגדרות</button></div>`;
 $('#sett').innerHTML = `<button class="x cls" data-act="shx" data-tip="סוגר את החלון הזה" aria-label="סגור">×</button><h3>תצוגה</h3><div class="row">
-  <button class="btn" data-act="bg" data-tip="מחליף בין רקע לילה לרקע קלף">רקע</button>
+  <button class="btn" data-act="bg" data-tip="מחליף בין רקע כהה לרקע בהיר">רקע</button>
   <button class="btn sm" data-act="minus" data-tip="אותיות קטנות יותר">א-</button>
   <button class="btn sm" data-act="plus" data-tip="אותיות גדולות יותר">א+</button>
   <button class="btn" data-act="orig" data-tip="מציג גם את השפה המקורית של כל תרגום">שפת המקור</button>
@@ -484,7 +523,7 @@ function render(){
   $$('.sheet [data-act="rz"]').forEach(b=>b.classList.toggle('on', rz));
   $$('[data-act="bm"]').forEach(b=>b.classList.toggle('on', S.bm.some(x=>(x.b||'gen')===S.b&&(x.c||4)===S.c&&x.a===a&&x.z===z)));
   $$('[data-act="lock"]').forEach(b=>{b.classList.toggle('on', S.lock); b.textContent = S.lock?'נעול':'משוחרר'});
-  $$('[data-act="bg"]').forEach(b=>b.textContent = S.bg==='klaf'?'רקע: קלף':'רקע: לילה');
+  $$('[data-act="bg"]').forEach(b=>b.textContent = S.bg==='klaf'?'רקע: בהיר':'רקע: כהה');
   $$('[data-acc]').forEach(b=>b.classList.toggle('on', $('#'+b.dataset.acc).classList.contains('on')));
   save();
 }
