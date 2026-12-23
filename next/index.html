@@ -497,6 +497,7 @@ function render(){
     </section>`; }).join('') + `</div>` + (ri===rows.length-1 ? '' : `<div class="hyw"><div class="hy" data-hy="${ri}"></div></div>`); }).join('');
   fitWall();
   $$('.rowg').forEach((r,i)=>{ if(keep[i]) r.scrollTop=keep[i]; });
+  watchRows();
   $('#versIn').innerHTML = V.map(v=>{ const on=!S.hidden.includes(v.id);
     return `<button class="vrow${on?' on':''}" data-chip="${v.id}" data-tip="${on?'מוצג עכשיו. לחיצה מסתירה':'לחיצה מוסיפה אותו ליד הנוסחים הפתוחים'}"><span class="st">${on?'✓':'+'}</span><span class="nm">${v.name}</span><span class="lg">${v.lang||'עברית'}</span>${v.tr?'<span class="tg">תרגום</span>':''}<span class="y">${v.yr}</span></button>`; }).join('');
   $('#placeIn').innerHTML = `<div class="arow"><span class="lbl">ספר</span>${IDX.map(b=>`<button class="btn sm${b.key===S.b?' on':''}" data-bk="${b.key}">${b.name}</button>`).join('')}</div>
@@ -669,16 +670,24 @@ document.addEventListener('click', e=>{
 $('#shade').addEventListener('click', closeAll);
 let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(render,120); });
 
-// locked: the rows of the building scroll together
-let syncing=false;
-$('#wall').addEventListener('scroll', e=>{ const r=e.target; if(!S.lock||syncing||!r.classList||!r.classList.contains('rowg')) return;
-  const vt = row => { const rt=row.getBoundingClientRect().top - row.scrollTop; return $$('.col:first-of-type > .vc', row).map(v=>{ const b=v.getBoundingClientRect(); return [b.top-rt, b.height]; }); };
-  const mine=vt(r); if(!mine.length) return; syncing=true;
-  let i=mine.findIndex(([t,h])=>t+h>r.scrollTop); if(i<0) i=mine.length-1;
-  const f=Math.max(0,Math.min(1,(r.scrollTop-mine[i][0])/(mine[i][1]||1))), atEnd=r.scrollTop>=r.scrollHeight-r.clientHeight-2;
-  $$('.rowg').forEach(o=>{ if(o===r) return; const th=vt(o); if(!th[i]) return;
-    o.scrollTop = atEnd ? o.scrollHeight : (r.scrollTop<=0 ? 0 : th[i][0]+f*th[i][1]); });
-  requestAnimationFrame(()=>syncing=false); }, true);
+// locked: the rows of the building scroll together. The place of every verse is measured once, after the windows are drawn or change size, and never while scrolling.
+// lead = the row the reader moves. The other rows only follow it, and nothing ever writes back to the lead, so the thumb is never held back
+let GEO=null, geoT=0, lead=null, leadAt=0, claim=null; const want=new WeakMap();
+function measure(){ clearTimeout(geoT); GEO=new Map($$('#wall .rowg').map(row=>{ const y=row.getBoundingClientRect().top-row.scrollTop;
+  return [row, {max:row.scrollHeight-row.clientHeight, v:$$('.col:first-of-type > .vc', row).map(x=>{ const q=x.getBoundingClientRect(); return [q.top-y, q.height]; })}]; })); }
+const geoRO = new ResizeObserver(()=>{ GEO=null; clearTimeout(geoT); geoT=setTimeout(measure,80); });
+function watchRows(){ geoRO.disconnect(); GEO=null; lead=claim=null; $$('#wall .rowg, #wall .col:first-of-type').forEach(x=>geoRO.observe(x)); }
+for(const t of ['touchstart','wheel','pointerdown']) $('#wall').addEventListener(t, e=>{ claim=e.target.closest('.rowg'); }, {passive:true});
+$('#wall').addEventListener('scroll', e=>{ const r=e.target; if(!S.lock||!r.classList||!r.classList.contains('rowg')) return;
+  const st=r.scrollTop, now=performance.now();
+  if(r!==lead){ if(Math.abs(st-want.get(r))<1.5 || (r!==claim && now-leadAt<150)) return; lead=r; }   // a row that was only moved by the lead does not answer back
+  leadAt=now; claim=null; if(!GEO) measure();
+  const g=GEO.get(r); if(!g||!g.v.length) return; const m=g.v;
+  let lo=0, hi=m.length-1; while(lo<hi){ const k=(lo+hi)>>1; if(m[k][0]+m[k][1]>st) hi=k; else lo=k+1; }
+  const f=Math.max(0,Math.min(1,(st-m[lo][0])/(m[lo][1]||1))), end=Math.max(0,Math.min(1,1-(g.max-2-st)/Math.min(150,g.max/2||1)));   // the last stretch glides to the end of every row together
+  for(const [o,q] of GEO){ if(o===r||!q.v[lo]) continue; const t=q.v[lo];
+    let y = st<m[0][0] ? Math.max(0,st)/m[0][0]*q.v[0][0] : t[0]+f*t[1]; y=Math.min(q.max,y); y+=(q.max-y)*end;
+    want.set(o,y); o.scrollTop=y; } }, {passive:true, capture:true});
 
 // dragging: the dividing lines change sizes; the title band moves a window to another place
 let drag=null, mv=null; const ghost=$('#ghost'), drop=$('#drop');
